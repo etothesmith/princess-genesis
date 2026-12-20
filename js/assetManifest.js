@@ -106,5 +106,7 @@ PG.assetManifest = {
   autoDetectVoiceClips: false,
 
   // Narrator defaults for the built-in Web Speech voice
-  narrator: { rate: 0.92, pitch: 1.25, preferredVoices: ['Samantha', 'Google US English', 'Microsoft Aria', 'Karen', 'Moira', 'Tessa'] }
+  // Built-in device voice (used for any line without a recorded or generated clip).
+  // Higher pitch + bright female voices sound younger; grown-ups can adjust pitch in settings.
+  narrator: { rate: 0.95, pitch: 1.45, preferredVoices: ['Samantha', 'Ava', 'Google US English', 'Microsoft Jenny', 'Microsoft Aria', 'Karen', 'Tessa', 'Moira'] }
 };

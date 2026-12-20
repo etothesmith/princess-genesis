@@ -1,0 +1,54 @@
+name: Gemini narrator voice
+
+# Run from GitHub: Actions → "Gemini narrator voice" → Run workflow.
+# Needs a repository secret named GEMINI_API_KEY (Settings → Secrets and variables → Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "samples = audition 6 voices, full = make the whole voice pack"
+        type: choice
+        options: [samples, full]
+        default: samples
+      voice:
+        description: "Gemini voice for the full pack (Leda, Zephyr, Puck, Aoede, Autonoe, Laomedeia...)"
+        default: Leda
+      pitch:
+        description: "1.0 = natural, 1.06 = a little younger and brighter, 1.12 = higher still"
+        default: "1.06"
+      group:
+        description: "all, or one group: Stories, Songs, Letters, Counting & sorting, Studio & coloring, Home & rewards"
+        default: all
+      style:
+        description: "How she should sound (leave blank for the default storybook-princess style)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: gemini-voice
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Build the list of lines
+        run: node tools/build_voice_lines.js
+      - name: Generate with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 tools/gemini_voice.py --mode "${{ inputs.mode }}" --voice "${{ inputs.voice }}" \
+            --pitch "${{ inputs.pitch }}" --group "${{ inputs.group }}" --style "${{ inputs.style }}"
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/voice
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Gemini voice: ${{ inputs.mode }} (${{ inputs.voice }})"
+          git pull --rebase && git push

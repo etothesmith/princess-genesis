@@ -82,7 +82,8 @@
       root.innerHTML = `<div class="settings-panel">
         <h1>Grown-up Settings</h1>
         <label class="row"><span>Narrator voice</span><input type="checkbox" id="sVoice" ${s.voiceOn ? 'checked' : ''}></label>
-        <label class="row"><span>Voice speed</span><input type="range" id="sRate" min="0.7" max="1.2" step="0.02" value="${s.voiceRate}"></label>
+        <button class="adult-btn voice-btn" id="sVoiceStudio">🎙️ Narrator voice and recording studio</button>
+        <label class="row"><span>Gentle seasonal touches (snow in winter)</span><input type="checkbox" id="sSeason" ${s.seasonal !== false ? 'checked' : ''}></label>
         <label class="row"><span>Music & sound volume</span><input type="range" id="sVol" min="0" max="1" step="0.05" value="${s.musicVolume}"></label>
         <label class="row"><span>Allow Mic Mode on the Sing-Along Stage</span><input type="checkbox" id="sMic" ${s.micMode ? 'checked' : ''}></label>
         <p class="note">Mic Mode only reacts to loudness in real time. Nothing is recorded, saved, or sent anywhere.</p>
@@ -98,7 +99,8 @@
       </div>`;
       const save = () => { PG.store.save(); PG.audio.applyVolumes(); };
       $('#sVoice').onchange = e => { s.voiceOn = e.target.checked; save(); };
-      $('#sRate').oninput = e => { s.voiceRate = +e.target.value; save(); };
+      $('#sVoiceStudio').onclick = () => app.go('voice');
+      $('#sSeason').onchange = e => { s.seasonal = e.target.checked; save(); };
       $('#sVol').oninput = e => { s.musicVolume = +e.target.value; save(); PG.audio.xylo('E5'); };
       $('#sMic').onchange = e => { s.micMode = e.target.checked; save(); };
       $('#sTest').onclick = () => PG.audio.say('Hello! I am the storybook narrator. Let us play and learn together!');
@@ -114,7 +116,7 @@
 
   /* ------------------------- BOOT ------------------------- */
   async function boot() {
-    await PG.probeAssets();
+    await Promise.all([PG.probeAssets(), PG.audio.loadVoicePack(), PG.audio.loadRecordings()]);
     $('#splashHero').innerHTML = PG.char('idle_wave', { cls: 'genesis-xl bob' });
     if (PG.assetOk['scenes.hero']) { const sp = $('#splash'); sp.classList.add('has-hero'); sp.style.backgroundImage = `url('${PG.assetOk['scenes.hero']}')`; }
     $('#startBtn').onclick = () => {
@@ -132,4 +134,6 @@
     }
   }
   document.addEventListener('DOMContentLoaded', boot);
+  PG.voiceData = PG.voiceData || {};
+  PG.voiceData.app = { WORLDS };
 })();

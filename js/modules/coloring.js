@@ -250,4 +250,6 @@
     });
     PG.app.instruct(`Let's color ${p.name}! Tap a crayon, then tap the picture to fill it with color!`, `color_${p.id}`);
   }
+  PG.voiceData = PG.voiceData || {};
+  PG.voiceData.coloring = { NAMES };
 })();

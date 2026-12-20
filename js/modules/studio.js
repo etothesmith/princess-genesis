@@ -127,4 +127,6 @@
     };
     PG.app.instruct('Dress up time! Tap a color to change the dress. Tap a crown to change the crown. Tap the sparkles to twirl!', 'studio_dress');
   }
+  PG.voiceData = PG.voiceData || {};
+  PG.voiceData.studio = { SCENES, CROWN_SAY, DRESS: Object.keys(DRESS_SWATCH) };
 })();

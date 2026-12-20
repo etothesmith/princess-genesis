@@ -120,9 +120,11 @@
       </div>`;
     document.body.appendChild(ov);
     UI.confetti(); PG.audio.fanfare();
-    const cheer = (line || 'Hooray! You did it, Princess Genesis!') + (s ? ` You earned ${s.name} sticker!` : ' You are a superstar!');
-    PG.app.setInstruction(cheer + ' Tap the castle to keep playing!', 'celebrate_generic');
-    await PG.audio.say(cheer);
+    const opener = line || 'Hooray! You did it, Princess Genesis!';
+    const prize = s ? `You earned ${s.name} sticker!` : 'You are a superstar!';
+    PG.app.setInstruction(prize + ' Tap the castle to keep playing!', 'celebrate_generic');
+    await PG.audio.say(opener);
+    await PG.audio.say(prize, { queue: true });
     // little sing-along cheer
     PG.audio.playMelody([['C5', .5], ['E5', .5], ['G5', 1], ['E5', .5], ['G5', 1.5]], { bpm: 140, drums: false });
     return new Promise(res => {

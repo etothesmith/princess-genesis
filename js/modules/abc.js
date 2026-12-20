@@ -295,7 +295,8 @@
           await A.say(`${spell}. ${word}! You spelled ${word}!`);
           res();
         } else {
-          setTimeout(() => A.say(`Now find ${letters[next]}!`, { queue: false }), 500);
+          const want = next;
+          setTimeout(() => { if (next === want && next < letters.length && alive) A.say(`Now find ${letters[want]}!`, { queue: false }); }, 500);
         }
         return true;
       };

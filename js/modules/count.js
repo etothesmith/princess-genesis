@@ -299,4 +299,6 @@
       });
     });
   }
+  PG.voiceData = PG.voiceData || {};
+  PG.voiceData.count = { NUM, THINGS, COLORS, PAIRS, THIRD, MEM, SHAPES: Object.keys(SHAPE_SVG) };
 })();

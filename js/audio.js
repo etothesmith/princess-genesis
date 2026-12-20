@@ -8,6 +8,49 @@
   let ctx = null, master = null, musicGain = null, sfxGain = null;
   let voice = null;
   const clipSet = new Set(M.voiceClips || []);
+  /* ---- Voice packs ----
+     Every spoken line has a key made from its text (PG.voiceKey). A clip for that key can come from:
+       1. the in-app Voice Studio (recorded on this device, stored in IndexedDB)  — highest priority
+       2. a generated voice pack in assets/audio/voice/<key>.mp3, listed in assets/audio/voice/index.json
+       3. the older per-id clips (voiceClips in assetManifest.js)
+     Anything without a clip is spoken by the built-in device voice. */
+  PG.voiceKey = function (text) {
+    const t = String(text).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
+    return t.split(' ').slice(0, 7).join('_').slice(0, 48) + '_' + h.toString(36);
+  };
+  const packKeys = new Set(); let packFolder = 'assets/audio/voice/';
+  A.packSize = () => packKeys.size;
+  A.loadVoicePack = function () {
+    return fetch(packFolder + 'index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && Array.isArray(j.keys)) j.keys.forEach(k => packKeys.add(k)); }).catch(() => {});
+  };
+  // ---- Voice Studio storage (IndexedDB, on this device only) ----
+  const DB = 'princessGenesisVoice', STORE = 'clips';
+  let dbp = null; const recKeys = new Set(); const recUrls = {};
+  function db() {
+    if (dbp) return dbp;
+    dbp = new Promise((res, rej) => { try { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+    return dbp;
+  }
+  A.loadRecordings = () => db().then(d => new Promise(res => { const tx = d.transaction(STORE).objectStore(STORE).getAllKeys(); tx.onsuccess = () => { tx.result.forEach(k => recKeys.add(k)); res(); }; tx.onerror = () => res(); })).catch(() => {});
+  A.hasRecording = k => recKeys.has(k);
+  A.recordingCount = () => recKeys.size;
+  A.saveRecording = (k, blob) => db().then(d => new Promise(res => { const tx = d.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(blob, k); tx.oncomplete = () => { recKeys.add(k); if (recUrls[k]) { URL.revokeObjectURL(recUrls[k]); delete recUrls[k]; } res(); }; }));
+  A.deleteRecording = k => db().then(d => new Promise(res => { const tx = d.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(k); tx.oncomplete = () => { recKeys.delete(k); delete recUrls[k]; res(); }; }));
+  A.exportRecordings = () => db().then(d => new Promise(res => { const out = {}; const st = d.transaction(STORE).objectStore(STORE); const c = st.openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else res(out); }; }));
+  function recordingUrl(k) {
+    if (recUrls[k]) return Promise.resolve(recUrls[k]);
+    return db().then(d => new Promise(res => { const g = d.transaction(STORE).objectStore(STORE).get(k); g.onsuccess = () => { if (g.result) { recUrls[k] = URL.createObjectURL(g.result); res(recUrls[k]); } else res(null); }; g.onerror = () => res(null); }));
+  }
+  function clipSource(text, id) {
+    const k = PG.voiceKey(text);
+    if (recKeys.has(k)) return recordingUrl(k);
+    if (packKeys.has(k)) return Promise.resolve(packFolder + k + '.mp3');
+    if (id && clipSet.has(id)) return Promise.resolve(M.voiceFolder + id + '.mp3');
+    return Promise.resolve(null);
+  }
+  A.clipSource = clipSource;
   let currentClip = null;
   let speakToken = 0;
 
@@ -81,15 +124,17 @@
     document.body.classList.add('speaking');
     const done = () => { if (token === speakToken) document.body.classList.remove('speaking'); };
 
-    if (opts.id && clipSet.has(opts.id)) {
-      return new Promise(res => {
-        const a = new Audio(M.voiceFolder + opts.id + '.mp3');
+    const k = PG.voiceKey(text);
+    if (recKeys.has(k) || packKeys.has(k) || (opts.id && clipSet.has(opts.id))) {
+      return clipSource(text, opts.id).then(src => new Promise(res => {
+        if (!src || token !== speakToken) { if (!src) ttsSay(text, opts, token).then(() => { done(); res(); }); else res(); return; }
+        const a = new Audio(src);
         currentClip = a;
         if (opts.onWord) fakeBoundaries(text, a, opts.onWord, token);
         a.onended = () => { done(); res(); };
-        a.onerror = () => { clipSet.delete(opts.id); ttsSay(text, opts, token).then(res); };
-        a.play().catch(() => { ttsSay(text, opts, token).then(res); });
-      });
+        a.onerror = () => { packKeys.delete(k); ttsSay(text, opts, token).then(() => { done(); res(); }); };
+        a.play().catch(() => { ttsSay(text, opts, token).then(() => { done(); res(); }); });
+      }));
     }
     return ttsSay(text, opts, token).then(done);
   };
@@ -101,7 +146,7 @@
       const u = new SpeechSynthesisUtterance(text);
       if (voice) u.voice = voice;
       u.rate = (A.settings().voiceRate || M.narrator.rate);
-      u.pitch = opts.pitch || M.narrator.pitch;
+      u.pitch = opts.pitch || A.settings().voicePitch || M.narrator.pitch;
       let gotBoundary = false, fallbackTimer = null;
       if (opts.onWord) {
         u.onboundary = e => { if (e.name === 'word' || e.charIndex != null) { gotBoundary = true; if (token === speakToken) opts.onWord(e.charIndex); } };
