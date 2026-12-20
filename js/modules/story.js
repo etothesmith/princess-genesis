@@ -14,9 +14,9 @@
       pages: [
         { scene: 'castle', pose: 'idle_wave', text: 'Once upon a time, Princess Genesis woke up in her sunny castle. She stretched up high and sang, la la la!',
           taps: [T('☀️', null, 82, 14, 'chime', 'Good morning, sunshine!', 1.3, 'spin'), T('🌷', 'flower', 14, 74, 'sparkle', 'A pretty flower!'), T('🐱', 'kitty', 80, 72, 'giggle', 'Meow! Good morning, Princess!')] },
-        { scene: 'castle', pose: 'thinking', choice: { q: 'Today is a special day! Should Princess Genesis wear the sunny yellow cape, or the starry blue cape?', key: 'cape',
-            opts: [{ v: 'yellow', icon: '🌞', color: '#FFE08A', say: 'The sunny yellow cape! So bright and happy!' }, { v: 'blue', icon: '✨', color: '#86BDE6', say: 'The starry blue cape! It twinkles like the night sky!' }] },
-          text: 'Today is a special day! Which cape should Princess Genesis wear?', taps: [T('👑', 'crown', 16, 20, 'chime', 'A shiny crown!')] },
+        { scene: 'castle', pose: 'thinking', choice: { q: 'Today is a special day! Should Princess Genesis wear the sunny yellow gown, or the starry blue gown?', key: 'dress',
+            opts: [{ v: 'yellow', icon: '🌞', color: '#FFE08A', say: 'The sunny yellow gown! So bright and happy!' }, { v: 'blue', icon: '✨', color: '#86BDE6', say: 'The starry blue gown! It twinkles like the night sky!' }] },
+          text: 'Today is a special day! Which gown should Princess Genesis wear?', taps: [T('👑', 'crown', 16, 20, 'chime', 'A shiny crown!')] },
         { scene: 'garden', pose: 'thinking', text: 'In the garden, Genesis heard a tiny sound. Tweet... tweet... It was a little songbird. She lost her song!',
           taps: [T('🐦', 'songbird', 76, 40, 'tweet', 'Tweet... I lost my song...', 1.3, 'hop'), T('🦋', 'butterfly', 20, 24, 'sparkle', 'Flutter flutter!'), T('🌸', 'flower', 86, 76, 'chime', 'Sniff sniff! It smells sweet!')] },
         { scene: 'forest', pose: 'idle_wave', text: '"Do not worry, little bird," said Genesis. "I will help you find your song!" They followed the sparkly music notes.',
@@ -26,7 +26,7 @@
           text: 'How should Genesis sing to the shy songbird?', taps: [T('🐦', 'songbird', 78, 44, 'tweet', 'Tweet?', 1.1, 'hop')] },
         { scene: 'stage', pose: 'singing', text: st => st.voice === 'loud' ? 'Genesis sang LOUD like a brave lion! The songbird flapped her wings... and she sang too! Tweet tweet tweee!' : 'Genesis sang soft like a lullaby. The songbird listened... and she sang too! Tweet tweet tweee!',
           taps: [T('🐦', 'songbird', 76, 30, 'tweet', 'Tweet tweet tweee! I found my song!', 1.3, 'hop'), T('🎤', 'microphone', 20, 30, 'notes', 'La la laaa!'), T('⭐', 'star', 86, 76, 'chime', 'Twinkle twinkle!')] },
-        { scene: 'garden', pose: 'dancing', text: 'All the forest friends came to dance! The songbird found her song, because Princess Genesis was kind and brave.',
+        { scene: 'garden', pose: 'hug', text: 'All the forest friends came to dance! The songbird found her song, because Princess Genesis was kind and brave.',
           taps: [T('🐰', 'bunny', 14, 70, 'giggle', 'Dance, dance!'), T('🦉', 'owl', 84, 26, 'hoot', 'Hooray, hooray!'), T('🐦', 'songbird', 80, 64, 'tweet', 'Thank you, Princess Genesis!', 1.2, 'hop'), T('🦋', 'butterfly', 18, 22, 'sparkle', 'Twirl, twirl!')] },
         { scene: 'castle', pose: 'celebrate', feelings: true, text: 'How did Genesis feel when she helped her friend?' }
       ]
@@ -61,13 +61,75 @@
         { scene: 'stage', pose: 'celebrate', feelings: true, text: 'How did Genesis feel when she sang on the big stage?' }
       ]
     }
+
+    ,{
+      id: 'story4', title: 'Princess Genesis and the Rainbow Bridge', cover: '🌈', color: 'var(--mint)',
+      pages: [
+        { scene: 'rainbow', pose: 'idle_wave', text: 'After the rain, Princess Genesis looked up at the sky. The rainbow bridge was there, but all of its colors were gone!',
+          taps: [T('☁️', 'cloud', 18, 18, 'sparkle', 'Drip, drop! The rain is all done!'), T('☀️', null, 82, 14, 'chime', 'Peekaboo, sunshine!', 1.3, 'spin')] },
+        { scene: 'rainbow', pose: 'thinking', find: { q: 'Let us find the colors to fix the bridge! First, red. Tap the red strawberry!', opts: [{ e: '🍓', ok: true, n: 'strawberry' }, { e: '🫐', n: 'blueberry' }, { e: '🍌', n: 'banana' }], yes: 'Red! The bridge is getting its red stripe back!', hint: 'That one is not red. Look for the red strawberry!' },
+          text: 'Find red!' },
+        { scene: 'rainbow', pose: 'thinking', find: { q: 'Next, yellow! Tap the yellow sunflower!', opts: [{ e: '🌻', ok: true, n: 'sunflower' }, { e: '🍀', n: 'clover' }, { e: '🍇', n: 'grapes' }], yes: 'Yellow! Bright like the sun!', hint: 'Hmm, that is not yellow. Find the yellow sunflower!' },
+          text: 'Find yellow!' },
+        { scene: 'rainbow', pose: 'thinking', find: { q: 'Now blue! Tap the blue whale!', opts: [{ e: '🐳', ok: true, n: 'whale' }, { e: '🦊', n: 'fox' }, { e: '🐸', n: 'frog' }], yes: 'Blue! Splash splash!', hint: 'Ooh, that one is not blue. Find the big blue whale!' },
+          text: 'Find blue!' },
+        { scene: 'rainbow', pose: 'celebrate', text: 'Sparkle, sparkle! Red, orange, yellow, green, blue, and purple! The rainbow bridge was beautiful again!',
+          taps: [T('🌈', 'rainbow', 50, 18, 'twinkle', 'Thank you, Princess Genesis!', 1.6, 'spin'), T('🦄', 'unicorn', 84, 66, 'giggle', 'Neigh! Hooray!')] },
+        { scene: 'rainbow', pose: 'thinking', choice: { q: 'How should Genesis cross the rainbow bridge? Walk with tiny steps, or slide down? Wheee!', key: 'way',
+            opts: [{ v: 'walk', icon: '👣', color: '#B6EBD3', say: 'Tiptoe, tiptoe, one step at a time!' }, { v: 'slide', icon: '🛝', color: '#FFE08A', say: 'Wheeeee! Slide all the way down!' }] },
+          text: 'How should Genesis cross the bridge?' },
+        { scene: 'garden', pose: 'dancing', text: st => st.way === 'slide' ? 'Wheee! Genesis slid down the rainbow and landed in a pile of soft flowers. Everyone laughed and clapped!' : 'Tiptoe, tiptoe! Genesis walked across the rainbow and waved to all her friends below!',
+          taps: [T('🐰', 'bunny', 14, 70, 'giggle', 'Again! Again!'), T('🦋', 'butterfly', 82, 24, 'sparkle', 'So many colors!')] },
+        { scene: 'rainbow', pose: 'celebrate', feelings: true, text: 'How did Genesis feel when the rainbow came back?' }
+      ]
+    },
+    {
+      id: 'story5', title: 'Genesis and the Missing Crown', cover: '👑', color: 'var(--butter)',
+      pages: [
+        { scene: 'castle', pose: 'detective', text: 'Oh no! Princess Genesis woke up, and her sparkly tiara was gone! Where could it be? Let us be detectives!',
+          taps: [T('🔍', null, 82, 22, 'sparkle', 'Let us look for clues!', 1.2, 'spin'), T('🐱', 'kitty', 16, 72, 'giggle', 'Meow? Hee hee!')] },
+        { scene: 'castle', pose: 'detective', find: { q: 'Genesis found sparkly footprints! They were shaped like stars. Tap the star!', opts: [{ e: '🔺', n: 'triangle' }, { e: '⭐', ok: true, n: 'star' }, { e: '🟦', n: 'square' }], yes: 'A star! Let us follow the star footprints!', hint: 'That is not a star. Find the pointy twinkly star!' },
+          text: 'Find the star footprint!' },
+        { scene: 'garden', pose: 'idle_wave', text: 'The star footprints went to the garden. "Bunny, have you seen my tiara?" asked Genesis. "Hop hop! Look by the flowers!"',
+          taps: [T('🐰', 'bunny', 80, 66, 'giggle', 'Hop, hop! Look by the flowers!', 1.2, 'hop'), T('🌷', 'flower', 16, 72, 'chime', 'Not here!')] },
+        { scene: 'garden', pose: 'thinking', find: { q: 'Which flower has the sparkle? Tap the flower with the twinkle!', opts: [{ e: '🌷', n: 'tulip' }, { e: '🌻', n: 'sunflower' }, { e: '🌸', ok: true, n: 'flower', badge: '✨' }], yes: 'Peek! Behind the pink flower was... Kitty! Wearing the tiara!', hint: 'Look for the flower with the little sparkle!' },
+          text: 'Find the sparkly flower!' },
+        { scene: 'garden', pose: 'thinking', choice: { q: 'Kitty was playing dress up! Should Genesis take turns with the tiara, or make Kitty a flower crown?', key: 'share',
+            opts: [{ v: 'turns', icon: '🤝', color: '#C9B6F2', say: 'Taking turns! First Kitty, then Genesis!' }, { v: 'make', icon: '🌼', color: '#FFE08A', say: 'A flower crown for Kitty! What a kind idea!' }] },
+          text: 'What should Genesis do?' },
+        { scene: 'castle', pose: 'hug', text: st => st.share === 'make' ? 'Genesis made the prettiest flower crown for Kitty. Now they both looked like royal princesses!' : 'Genesis and Kitty took turns wearing the tiara. Taking turns makes playing even more fun!',
+          taps: [T('🐱', 'kitty', 80, 68, 'giggle', 'Thank you, Princess! Purrrr!', 1.2, 'hop'), T('👑', 'crown', 18, 22, 'chime', 'Sparkle sparkle!')] },
+        { scene: 'castle', pose: 'celebrate', feelings: true, text: 'How did Genesis feel when she shared with Kitty?' }
+      ]
+    },
+    {
+      id: 'story6', title: 'Princess Genesis and the Sleepy Moon', cover: '🌙', color: 'var(--lav)',
+      pages: [
+        { scene: 'bedroom', pose: 'idle_wave', text: 'The stars were twinkling over the castle. Yawn! It was almost bedtime for Princess Genesis.',
+          taps: [T('🌙', 'moon', 80, 16, 'chime', 'Goodnight, little princess!', 1.3, 'spin'), T('🦉', 'owl', 18, 22, 'hoot', 'Hoo hoo, sleepy time!')] },
+        { scene: 'bedroom', pose: 'thinking', choice: { q: 'First, bath time! Should Genesis play with the rubber duck, or the bubbly bubbles?', key: 'bath',
+            opts: [{ v: 'duck', icon: '🦆', color: '#FFE08A', say: 'Quack quack! The rubber duck!' }, { v: 'bubbles', icon: '🫧', color: '#A9D6F5', say: 'Pop pop pop! Bubbly bubbles!' }] },
+          text: 'Bath time!' },
+        { scene: 'bedroom', pose: 'celebrate', text: st => (st.bath === 'duck' ? 'Splish splash, quack quack! ' : 'Pop, pop, pop went the bubbles! ') + 'Next, Genesis brushed her teeth. Top teeth, bottom teeth, brush brush brush!',
+          taps: [T('🪥', null, 80, 30, 'brush', 'Brush, brush, brush! Sparkly clean!', 1.2, 'wiggle'), T(st => st.bath === 'duck' ? '🦆' : '🫧', 'duck', 18, 70, 'pop', 'Splish splash!')] },
+        { scene: 'bedroom', pose: 'thinking', choice: { q: 'Which pajamas should Genesis wear? Twinkly stars, or little hearts?', key: 'pj',
+            opts: [{ v: 'stars', icon: '🌟', color: '#C9B6F2', say: 'Twinkly star pajamas!' }, { v: 'hearts', icon: '💜', color: '#F9C6D8', say: 'Little heart pajamas!' }] },
+          text: 'Pick the pajamas!' },
+        { scene: 'bedroom', pose: 'reading', text: st => `In her cozy ${st.pj === 'hearts' ? 'heart' : 'star'} pajamas, Genesis picked a bedtime book and snuggled her teddy bear.`,
+          taps: [T('🧸', 'teddy', 18, 70, 'giggle', 'Snuggle, snuggle!', 1.2, 'hop'), T('📖', null, 82, 30, 'pour', 'Once upon a time...')] },
+        { scene: 'bedroom', pose: 'singing', text: 'Then she sang a soft lullaby. Goodnight moon. Goodnight stars. Goodnight castle. Goodnight, everyone.',
+          taps: [T('🌙', 'moon', 80, 16, 'lullaby', 'Goodnight, Genesis.', 1.3), T('⭐', 'star', 20, 20, 'twinkle', 'Twinkle, twinkle.')] },
+        { scene: 'bedroom', pose: 'sleepy', feelings: [{ v: 'cozy', icon: '🧸', say: 'Cozy! Warm and snuggly!' }, { v: 'sleepy', icon: '😴', say: 'Sleepy! Time to close our eyes!' }, { v: 'happy', icon: '😊', say: 'Happy! What a lovely day!' }],
+          text: 'How does Genesis feel at bedtime?' }
+      ]
+    }
   ];
 
-  const SCENE_CLASS = { castle: 'scene-castle', garden: 'scene-garden', forest: 'scene-forest', stage: 'scene-stage', tea: 'scene-tea' };
-  const SCENE_ASSET = { castle: 'castle_hub', garden: 'garden', forest: 'forest', stage: 'stage', tea: 'tea_party' };
+  const SCENE_CLASS = { castle: 'scene-castle', garden: 'scene-garden', forest: 'scene-forest', stage: 'scene-stage', tea: 'scene-tea', rainbow: 'scene-rainbow', bedroom: 'scene-tea' };
+  const SCENE_ASSET = { castle: 'castle_hub', garden: 'garden', forest: 'forest', stage: 'stage', tea: 'tea_party', rainbow: 'rainbow', bedroom: 'bedroom' };
   const SCENE_DECOR = {
     castle: ['🏰', '☁️', '🌈'], garden: ['🌼', '🌿', '🍄', '🌷'], forest: ['🌳', '🌲', '🍄', '🌳'],
-    stage: ['✨', '💫', '✨', '🎀'], tea: ['🌙', '✨', '⭐', '🕯️']
+    stage: ['✨', '💫', '✨', '🎀'], tea: ['🌙', '✨', '⭐', '🕯️'], rainbow: ['🌈', '☁️', '🌼', '☁️'], bedroom: ['✨', '⭐', '🛏️', '💤']
   };
 
   let state = {}, story = null, pageIdx = 0, alive = true;
@@ -86,6 +148,8 @@
       case 'clap': return [0, .25, .5].forEach(w => A.clap(w));
       case 'whoosh': return A.whoosh();
       case 'breathe': return ['C4', 'E4', 'G4', 'C5'].forEach((n, i) => A.harp(n, i * 0.25, 0.18));
+      case 'brush': return [0, .12, .24, .36].forEach(w => A.tamb(w, 0.12));
+      case 'lullaby': return A.playMelody([['E5', 1], ['D5', 1], ['C5', 2], ['G4', 2]], { bpm: 70, inst: 'harp', drums: false });
       case 'loud': return A.playMelody([['C5', .5], ['E5', .5], ['G5', .5], ['C6', 1.5]], { bpm: 150 });
       case 'soft': return A.playMelody([['G4', 1], ['E4', 1], ['G4', 1], ['C4', 2]], { bpm: 80, inst: 'harp', drums: false });
     }
@@ -120,7 +184,7 @@
 
   async function renderPage(root) {
     const p = story.pages[pageIdx];
-    const text = p.choice ? p.choice.q : (typeof p.text === 'function' ? p.text(state) : p.text);
+    const text = p.choice ? p.choice.q : p.find ? p.find.q : (typeof p.text === 'function' ? p.text(state) : p.text);
     const lineId = `${story.id}_p${pageIdx + 1}`;
     root.className = 'screen screen-story ' + (SCENE_CLASS[p.scene] || '');
     root.setAttribute('style', PG.sceneBg(SCENE_ASSET[p.scene]));
@@ -133,7 +197,7 @@
       <div class="story-stage">
         ${decor}
         ${taps}
-        <div class="story-hero">${PG.char(p.pose, { cls: 'genesis-lg bob tappable', cape: state.cape })}</div>
+        <div class="story-hero">${PG.char(p.pose, { cls: 'genesis-lg bob tappable', dress: state.dress })}</div>
       </div>
       <div class="story-text"><p class="karaoke">${wordsHTML(text)}</p></div>
       <div class="story-choices"></div>
@@ -156,6 +220,7 @@
     if (!alive) return;
 
     if (p.choice) return showChoice(root, p);
+    if (p.find) return showFind(root, p);
     if (p.feelings) return showFeelings(root);
     showNext(root);
   }
@@ -184,9 +249,24 @@
       const o = c.opts.find(x => x.v === b.dataset.v); state[c.key] = o.v;
       $$('.choice-btn', box).forEach(x => x.disabled = true); b.classList.add('chosen');
       A.sparkle(); PG.burst(b, 14); if (o.fx) fx(o.fx);
-      if (c.key === 'cape') PG.setPose($('.story-hero', root), 'celebrate', { cape: o.v, cls: 'genesis-lg bob' });
-      else PG.setPose($('.story-hero', root), 'singing', { cape: state.cape, cls: 'genesis-lg bob' });
+      PG.setPose($('.story-hero', root), c.key === 'dress' ? 'dancing' : 'celebrate', { dress: state.dress, cls: 'genesis-lg bob' });
       await A.say(o.say);
+      if (!alive) return;
+      pageIdx++; renderPage(root);
+    });
+  }
+
+  function showFind(root, p) {
+    const f = p.find, box = $('.story-choices', root);
+    box.innerHTML = f.opts.map((o, i) => `<button class="choice-btn find pop-in" data-i="${i}" aria-label="${o.n}">${o.e}${o.badge ? `<span class="find-badge">${o.badge}</span>` : ''}</button>`).join('');
+    const tries = PG.ui.tries(); const btns = $$('.choice-btn', box); const right = btns[f.opts.findIndex(o => o.ok)];
+    PG.app.setInstruction(f.q, `${story.id}_p${pageIdx + 1}`);
+    btns.forEach(b => b.onclick = async () => {
+      const o = f.opts[+b.dataset.i];
+      if (!o.ok) { tries.miss(b, f.hint, right); return; }
+      btns.forEach(x => x.disabled = true); b.classList.add('chosen'); PG.burst(b, 16); A.chime();
+      PG.setPose($('.story-hero', root), 'celebrate', { dress: state.dress, cls: 'genesis-lg bob' });
+      await A.say(f.yes);
       if (!alive) return;
       pageIdx++; renderPage(root);
     });
@@ -194,10 +274,12 @@
 
   async function showFeelings(root) {
     const box = $('.story-choices', root);
-    const F = [{ v: 'happy', icon: '😊', say: 'Happy! Genesis felt so happy!' }, { v: 'kind', icon: '💜', say: 'Kind! Genesis has a kind heart!' }, { v: 'proud', icon: '🌟', say: 'Proud! Genesis felt proud of herself!' }];
+    const pg = story.pages[pageIdx];
+    const F = Array.isArray(pg.feelings) ? pg.feelings : [{ v: 'happy', icon: '😊', say: 'Happy! Genesis felt so happy!' }, { v: 'kind', icon: '💜', say: 'Kind! Genesis has a kind heart!' }, { v: 'proud', icon: '🌟', say: 'Proud! Genesis felt proud of herself!' }];
     box.innerHTML = F.map(o => `<button class="choice-btn feel pop-in" data-v="${o.v}" aria-label="${o.v}">${o.icon}</button>`).join('');
-    PG.app.setInstruction('How did Genesis feel? Happy? Kind? Or proud? Tap a feeling!', `${story.id}_feelings`);
-    await A.say('Was she happy? Kind? Or proud? Tap a feeling!', { id: `${story.id}_feelings` });
+    const ask = 'Was she ' + F.map(f => f.v).join('? ') + '? Tap a feeling!';
+    PG.app.setInstruction(ask, `${story.id}_feelings`);
+    await A.say(ask, { id: `${story.id}_feelings` });
     $$('.choice-btn', box).forEach(b => b.onclick = async () => {
       const o = F.find(x => x.v === b.dataset.v); $$('.choice-btn', box).forEach(x => x.disabled = true);
       b.classList.add('chosen'); PG.burst(b, 16); A.chime();

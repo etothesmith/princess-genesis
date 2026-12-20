@@ -115,7 +115,7 @@
     ov.innerHTML = `
       <div class="celebrate-card pop-in">
         ${PG.char('celebrate', { cls: 'genesis-lg bounce' })}
-        ${s ? `<div class="reward-sticker spin-in">${PG.prop(s.id, s.e)}</div>` : '<div class="reward-sticker spin-in">🌟</div>'}
+        ${s ? `<div class="reward-sticker spin-in">${PG.prop(s.prop || s.id, s.e)}</div>` : '<div class="reward-sticker spin-in">🌟</div>'}
         <button class="big-btn btn-go" aria-label="Yay! Keep playing">🏰</button>
       </div>`;
     document.body.appendChild(ov);

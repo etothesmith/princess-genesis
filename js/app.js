@@ -8,6 +8,7 @@
 
   app.setInstruction = (text, id) => { instruction = { text, id }; if (id && !PG.ALL_LINE_IDS.includes(id)) PG.ALL_LINE_IDS.push(id); };
   app.speakInstruction = () => instruction.text && PG.audio.say(instruction.text, { id: instruction.id });
+  app.instruction = () => instruction;
   app.instruct = (text, id) => { app.setInstruction(text, id); return PG.audio.say(text, { id }); };
 
   const WORLDS = [
@@ -15,7 +16,8 @@
     { id: 'stage', icon: '🎤', sub: '🎵', label: 'Sing-Along', color: 'var(--peach)', say: "The Sing-Along Stage! Let's sing together!" },
     { id: 'abc', icon: '🔤', sub: '🌸', label: 'Sparkle ABCs', color: 'var(--mint)', say: "The Letter Garden! Let's play with letters!" },
     { id: 'count', icon: '💎', sub: '🔺', label: 'Count & Sort', color: 'var(--sky)', say: "The Counting Castle! Let's count and sort!" },
-    { id: 'studio', icon: '👑', sub: '🎨', label: 'Creation Castle', color: 'var(--butter)', say: "The Creation Castle! Let's make something beautiful!" }
+    { id: 'studio', icon: '👑', sub: '🎨', label: 'Creation Castle', color: 'var(--butter)', say: "The Creation Castle! Let's make something beautiful!" },
+    { id: 'color', icon: '🖍️', sub: '🌈', label: 'Coloring', color: 'var(--pink)', say: "The Coloring Castle! Let's color a picture!" }
   ];
 
   app.go = function (name, params = {}) {
@@ -86,7 +88,7 @@
         <p class="note">Mic Mode only reacts to loudness in real time. Nothing is recorded, saved, or sent anywhere.</p>
         <h2>Progress</h2>
         <p>Stickers collected: <b>${st.stickers.length}</b> of ${PG.STICKERS.length}</p>
-        <div class="sticker-row">${st.stickers.map(id => { const x = PG.STICKERS.find(s => s.id === id); return x ? PG.prop(x.id, x.e) : ''; }).join('')}</div>
+        <div class="sticker-row">${st.stickers.map(id => { const x = PG.STICKERS.find(s => s.id === id); return x ? PG.prop(x.prop || x.id, x.e) : ''; }).join('')}</div>
         <ul class="progress-list">${done.length ? done.map(([k, v]) => `<li>${k.replace(/_/g, ' ')} — ${v}×</li>`).join('') : '<li>No activities finished yet.</li>'}</ul>
         <h2>Assets</h2>
         <p class="note">Custom art found: ${Object.keys(PG.assetOk).length} file(s). Missing files use the built-in drawings.</p>
@@ -114,6 +116,7 @@
   async function boot() {
     await PG.probeAssets();
     $('#splashHero').innerHTML = PG.char('idle_wave', { cls: 'genesis-xl bob' });
+    if (PG.assetOk['scenes.hero']) { const sp = $('#splash'); sp.classList.add('has-hero'); sp.style.backgroundImage = `url('${PG.assetOk['scenes.hero']}')`; }
     $('#startBtn').onclick = () => {
       PG.audio.unlock(); PG.audio.chime();
       $('#splash').classList.add('fade-out'); setTimeout(() => $('#splash').remove(), 400);

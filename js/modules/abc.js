@@ -1,7 +1,8 @@
 /* MODULE 3 — LETTER & PHONICS GARDEN: "Sparkle ABCs"
-   (a) Sound Match: drag the letter to the picture that starts with its sound
-   (b) Star Tracing: forgiving finger tracing along glowing star-trails
-   (c) Word Builder: drag letters into the treasure chest to spell CAT, SUN, DOG, STAR, SING */
+   (a) Sound Match: drag the letter to the picture that starts with its sound (2–3 cards by level)
+   (b) Star Tracing: shapes, A–Z and 1–5 on forgiving star-trails; play a session or pick any letter
+   (c) Word Builder: drag letters into the treasure chest (3-letter words, then 4-letter words)
+   Levels rise 1 → 3 each time an activity is finished (PG.store.level). */
 (function () {
   const { $, $$, wait, shuffle, pick } = PG.ui;
   const A = PG.audio;
@@ -12,15 +13,30 @@
     { L: 'B', s: 'buh', w: 'butterfly', e: '🦋', w2: 'bear', e2: '🐻' },
     { L: 'C', s: 'kuh', w: 'cat', e: '🐱', w2: 'cupcake', e2: '🧁' },
     { L: 'D', s: 'duh', w: 'dog', e: '🐶', w2: 'drum', e2: '🥁' },
+    { L: 'E', s: 'eh', w: 'egg', e: '🥚', w2: 'elephant', e2: '🐘' },
     { L: 'F', s: 'fff', w: 'flower', e: '🌸', w2: 'fish', e2: '🐟' },
     { L: 'G', s: 'guh', w: 'gem', e: '💎', w2: 'grapes', e2: '🍇' },
     { L: 'H', s: 'hhh', w: 'heart', e: '💜', w2: 'hat', e2: '🎩' },
+    { L: 'I', s: 'ih', w: 'inchworm', e: '🐛', w2: 'inchworm', e2: '🐛' },
+    { L: 'J', s: 'juh', w: 'jellyfish', e: '🪼', w2: 'juice', e2: '🧃' },
+    { L: 'K', s: 'kuh', w: 'kite', e: '🪁', w2: 'koala', e2: '🐨' },
+    { L: 'L', s: 'lll', w: 'lion', e: '🦁', w2: 'leaf', e2: '🍃' },
     { L: 'M', s: 'mmm', w: 'moon', e: '🌙', w2: 'mouse', e2: '🐭' },
+    { L: 'N', s: 'nnn', w: 'nest', e: '🪺', w2: 'nose', e2: '👃' },
+    { L: 'O', s: 'ah', w: 'octopus', e: '🐙', w2: 'otter', e2: '🦦' },
     { L: 'P', s: 'puh', w: 'pig', e: '🐷', w2: 'pizza', e2: '🍕' },
+    { L: 'Q', s: 'kwuh', w: 'queen', e: '👸', w2: 'queen', e2: '👸' },
+    { L: 'R', s: 'rrr', w: 'rainbow', e: '🌈', w2: 'rabbit', e2: '🐰' },
     { L: 'S', s: 'sss', w: 'star', e: '⭐', w2: 'sun', e2: '☀️' },
     { L: 'T', s: 'tuh', w: 'tiger', e: '🐯', w2: 'teapot', e2: '🫖' },
-    { L: 'R', s: 'rrr', w: 'rainbow', e: '🌈', w2: 'rabbit', e2: '🐰' }
+    { L: 'U', s: 'uh', w: 'umbrella', e: '☂️', w2: 'umbrella', e2: '☔' },
+    { L: 'V', s: 'vvv', w: 'violin', e: '🎻', w2: 'volcano', e2: '🌋' },
+    { L: 'W', s: 'wuh', w: 'whale', e: '🐳', w2: 'watermelon', e2: '🍉' },
+    { L: 'Y', s: 'yuh', w: 'yarn', e: '🧶', w2: 'yo-yo', e2: '🪀' },
+    { L: 'Z', s: 'zzz', w: 'zebra', e: '🦓', w2: 'zebra', e2: '🦓' }
   ];
+  // Level 1 sticks to the friendliest letters
+  const EASY = ['A', 'B', 'C', 'D', 'F', 'G', 'H', 'M', 'P', 'S', 'T', 'R'];
 
   PG.modules.abc = {
     render(root) { alive = true; menu(root); },
@@ -33,49 +49,48 @@
     root.innerHTML = `<div class="sub-menu">
       <div class="sub-hero">${PG.char('idle_wave', { cls: 'genesis-lg bob' })}</div>
       <div class="sub-grid">
-        <button class="sub-btn" data-a="sounds" style="--c:var(--mint)" aria-label="Letter sounds"><span>🅱️</span><small>🦋</small></button>
-        <button class="sub-btn" data-a="trace" style="--c:var(--lav)" aria-label="Star tracing"><span>✍️</span><small>⭐</small></button>
-        <button class="sub-btn" data-a="words" style="--c:var(--butter)" aria-label="Word builder"><span>🧰</span><small>🐱</small></button>
+        <button class="sub-btn" data-a="sounds" style="--c:var(--mint)" aria-label="Letter sounds"><span>🅱️</span><small>🦋</small>${PG.levelBadge('abc_sounds')}</button>
+        <button class="sub-btn" data-a="trace" style="--c:var(--lav)" aria-label="Star tracing"><span>✍️</span><small>⭐</small>${PG.levelBadge('abc_trace')}</button>
+        <button class="sub-btn" data-a="words" style="--c:var(--butter)" aria-label="Word builder"><span>🧰</span><small>🐱</small>${PG.levelBadge('abc_words')}</button>
       </div></div>`;
-    const go = { sounds: soundMatch, trace: tracing, words: wordBuilder };
+    const go = { sounds: soundMatch, trace: tracePicker, words: wordBuilder };
     $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); go[b.dataset.a](root); });
     PG.app.instruct("Welcome to the Letter Garden! Tap the butterfly to hear letter sounds, the star to trace letters, or the treasure chest to build words!", 'abc_menu');
   }
 
   /* ---------------- (a) SOUND MATCH ---------------- */
   async function soundMatch(root) {
-    const rounds = shuffle(PG.PHONICS).slice(0, 4);
-    for (let r = 0; r < rounds.length && alive; r++) {
-      await soundRound(root, rounds[r], r, rounds.length);
-    }
+    const lvl = PG.level('abc_sounds');
+    const pool = lvl === 1 ? PG.PHONICS.filter(p => EASY.includes(p.L)) : PG.PHONICS;
+    const rounds = shuffle(pool).slice(0, lvl === 3 ? 5 : 4);
+    for (let r = 0; r < rounds.length && alive; r++) await soundRound(root, rounds[r], r, rounds.length, lvl);
     if (!alive) return;
     await PG.ui.celebrate('abc_sounds', { line: 'You know your letter sounds!' });
     alive && menu(root);
   }
-  function soundRound(root, p, r, total) {
+  function soundRound(root, p, r, total, lvl) {
     return new Promise(async res => {
-      const other = pick(PG.PHONICS.filter(x => x.L !== p.L));
+      const others = shuffle(PG.PHONICS.filter(x => x.L !== p.L && x.s !== p.s)).slice(0, lvl === 1 ? 1 : 2);
       const useAlt = Math.random() < 0.5;
       const right = { w: useAlt ? p.w2 : p.w, e: useAlt ? p.e2 : p.e };
-      const wrong = { w: other.w, e: other.e, L: other.L };
-      const cards = shuffle([{ ...right, ok: true }, { ...wrong, ok: false }]);
+      const cards = shuffle([{ ...right, ok: true }, ...others.map(o => ({ w: o.w, e: o.e, s: o.s, ok: false }))]);
       root.innerHTML = `<div class="activity">
         ${progress(r, total)}
         <div class="act-hero">${PG.char('thinking', { cls: 'genesis-md bob' })}</div>
         <button class="letter-tile big drag" aria-label="Letter ${p.L}">${p.L}</button>
-        <div class="pic-row">${cards.map((c, i) => `<button class="pic-card drop" data-i="${i}" aria-label="${c.w}"><span class="emoji">${c.e}</span></button>`).join('')}</div>
+        <div class="pic-row ${cards.length > 2 ? 'three' : ''}">${cards.map((c, i) => `<button class="pic-card drop" data-i="${i}" aria-label="${c.w}"><span class="emoji">${c.e}</span></button>`).join('')}</div>
       </div>`;
       const tile = $('.letter-tile', root), targets = $$('.pic-card', root);
       const correctEl = targets[cards.findIndex(c => c.ok)];
       const tries = PG.ui.tries();
-      const instr = `${p.L} says ${p.s}! ${p.L} is for ${p.w} and ${p.w2}! Which picture starts with ${p.s}? Drag the letter to it!`;
+      const instr = `${p.L} says ${p.s}! ${p.L} is for ${p.w}${p.w2 !== p.w ? ' and ' + p.w2 : ''}! Which picture starts with ${p.s}? Drag the letter to it!`;
       PG.app.setInstruction(instr, `abc_sound_${p.L}`);
       A.say(instr, { id: `abc_sound_${p.L}` });
       let done = false;
       const choose = async (el) => {
         if (done) return false;
         const c = cards[+el.dataset.i];
-        if (!c.ok) { tries.miss(el, `Ooh, that's a ${c.w}! ${c.w} starts with ${PG.PHONICS.find(x => x.L === wrong.L).s}. Let's find the one that says ${p.s}!`, correctEl); return false; }
+        if (!c.ok) { tries.miss(el, `Ooh, that's a ${c.w}! ${c.w} starts with ${c.s}. Let's find the one that says ${p.s}!`, correctEl); return false; }
         done = true; el.classList.add('correct'); PG.burst(el, 14); A.chime();
         tile.classList.add('hidden'); el.insertAdjacentHTML('beforeend', `<span class="letter-badge">${p.L}</span>`);
         PG.setPose($('.act-hero', root), 'celebrate', { cls: 'genesis-md bob' });
@@ -88,19 +103,46 @@
   }
 
   /* ---------------- (b) STAR TRACING ---------------- */
-  // strokes in a 0-100 box; arcs written as point lists
-  const circlePts = (cx, cy, r, a0 = -90, a1 = 270) => { const p = []; for (let a = a0; a <= a1; a += 15) p.push([cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]); return p; };
+  const arc = (cx, cy, r, a0, a1) => { const p = [], st = a1 > a0 ? 15 : -15; for (let a = a0; st > 0 ? a <= a1 : a >= a1; a += st) p.push([cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]); return p; };
+  const circle = arc(50, 50, 36, -90, 270);
+  const S = (name, strokes) => ({ name, strokes });
   const SHAPES = {
-    line: { name: 'a straight line', strokes: [[[50, 12], [50, 88]]] },
-    circle: { name: 'a circle', strokes: [circlePts(50, 50, 36)] },
-    L: { name: 'the letter L', strokes: [[[32, 12], [32, 88]], [[32, 88], [72, 88]]] },
-    T: { name: 'the letter T', strokes: [[[20, 14], [80, 14]], [[50, 14], [50, 88]]] },
-    I: { name: 'the letter I', strokes: [[[50, 12], [50, 88]], [[30, 12], [70, 12]], [[30, 88], [70, 88]]] },
-    V: { name: 'the letter V', strokes: [[[20, 12], [50, 88]], [[50, 88], [80, 12]]] },
-    A: { name: 'the letter A', strokes: [[[50, 10], [20, 88]], [[50, 10], [80, 88]], [[32, 60], [68, 60]]] },
-    O: { name: 'the letter O', strokes: [circlePts(50, 50, 36)] },
-    H: { name: 'the letter H', strokes: [[[28, 12], [28, 88]], [[72, 12], [72, 88]], [[28, 50], [72, 50]]] }
+    line: S('a straight line', [[[50, 12], [50, 88]]]),
+    circle: S('a circle', [circle]),
+    zigzag: S('a zig zag', [[[14, 30], [32, 70], [50, 30], [68, 70], [86, 30]]]),
+    A: S('the letter A', [[[50, 10], [20, 88]], [[50, 10], [80, 88]], [[32, 60], [68, 60]]]),
+    B: S('the letter B', [[[30, 12], [30, 88]], [[30, 12], [52, 12], ...arc(52, 31, 19, -90, 90), [30, 50]], [[30, 50], [55, 50], ...arc(55, 69, 19, -90, 90), [30, 88]]]),
+    C: S('the letter C', [arc(54, 50, 36, -45, -315)]),
+    D: S('the letter D', [[[30, 12], [30, 88]], arc(30, 50, 38, -90, 90)]),
+    E: S('the letter E', [[[70, 12], [30, 12], [30, 88], [70, 88]], [[30, 50], [62, 50]]]),
+    F: S('the letter F', [[[70, 12], [30, 12], [30, 88]], [[30, 50], [62, 50]]]),
+    G: S('the letter G', [[...arc(54, 50, 36, -40, -360), [62, 50]]]),
+    H: S('the letter H', [[[28, 12], [28, 88]], [[72, 12], [72, 88]], [[28, 50], [72, 50]]]),
+    I: S('the letter I', [[[50, 12], [50, 88]], [[30, 12], [70, 12]], [[30, 88], [70, 88]]]),
+    J: S('the letter J', [[[40, 12], [80, 12]], [[66, 12], [66, 66], ...arc(48, 66, 18, 0, 180)]]),
+    K: S('the letter K', [[[30, 12], [30, 88]], [[72, 12], [30, 56]], [[44, 44], [74, 88]]]),
+    L: S('the letter L', [[[32, 12], [32, 88]], [[32, 88], [72, 88]]]),
+    M: S('the letter M', [[[22, 88], [22, 12], [50, 60], [78, 12], [78, 88]]]),
+    N: S('the letter N', [[[28, 88], [28, 12], [72, 88], [72, 12]]]),
+    O: S('the letter O', [circle]),
+    P: S('the letter P', [[[30, 88], [30, 12]], [[30, 12], [52, 12], ...arc(52, 32, 20, -90, 90), [30, 52]]]),
+    Q: S('the letter Q', [circle, [[58, 66], [82, 90]]]),
+    R: S('the letter R', [[[30, 88], [30, 12]], [[30, 12], [52, 12], ...arc(52, 32, 20, -90, 90), [30, 52]], [[48, 52], [74, 88]]]),
+    S: S('the letter S', [[...arc(50, 31, 19, -20, -270), ...arc(50, 69, 19, -90, 160)]]),
+    T: S('the letter T', [[[20, 14], [80, 14]], [[50, 14], [50, 88]]]),
+    U: S('the letter U', [[[28, 12], [28, 60], ...arc(50, 60, 22, 180, 0), [72, 12]]]),
+    V: S('the letter V', [[[20, 12], [50, 88]], [[50, 88], [80, 12]]]),
+    W: S('the letter W', [[[16, 12], [32, 88], [50, 40], [68, 88], [84, 12]]]),
+    X: S('the letter X', [[[24, 12], [76, 88]], [[76, 12], [24, 88]]]),
+    Y: S('the letter Y', [[[24, 12], [50, 48]], [[76, 12], [50, 48]], [[50, 48], [50, 88]]]),
+    Z: S('the letter Z', [[[24, 12], [76, 12], [24, 88], [76, 88]]]),
+    '1': S('the number one', [[[38, 26], [52, 12], [52, 88]]]),
+    '2': S('the number two', [[...arc(50, 32, 20, -170, 30), [26, 88], [76, 88]]]),
+    '3': S('the number three', [[...arc(48, 31, 19, -150, 90), ...arc(48, 69, 19, -90, 150)]]),
+    '4': S('the number four', [[[60, 88], [60, 12], [24, 64], [80, 64]]]),
+    '5': S('the number five', [[[72, 12], [34, 12], [31, 47], ...arc(48, 64, 24, -135, 150)]])
   };
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   function densify(stroke) {
     const out = [];
     for (let i = 0; i < stroke.length - 1; i++) {
@@ -110,8 +152,29 @@
     out.push(stroke[stroke.length - 1]); return out;
   }
 
+  function tracePicker(root) {
+    root.innerHTML = `<div class="activity trace-pick">
+      <button class="play-session" aria-label="Play tracing">▶<small>✍️</small></button>
+      <div class="letter-grid">${[...LETTERS, '1', '2', '3', '4', '5'].map(k => `<button class="lg-btn ${PG.store.get().completed['trace_' + k] ? 'done' : ''}" data-k="${k}" aria-label="Trace ${k}">${k}</button>`).join('')}
+        <button class="lg-btn shape" data-k="circle" aria-label="Trace a circle">◯</button><button class="lg-btn shape" data-k="zigzag" aria-label="Trace a zigzag">〰️</button></div>
+    </div>`;
+    $('.play-session', root).onclick = () => { A.sparkle(); tracing(root); };
+    $$('.lg-btn', root).forEach(b => b.onclick = async () => {
+      A.xylo('E6'); const k = b.dataset.k;
+      await traceRound(root, k, 0, 1);
+      if (!alive) return;
+      PG.store.complete('trace_' + k);
+      A.fanfare(); PG.ui.confetti(50);
+      tracePicker(root);
+    });
+    PG.app.instruct('Tap the big play button to trace with me, or pick any letter or number to trace!', 'abc_trace_pick');
+  }
+
   async function tracing(root) {
-    const keys = ['line', 'circle', ...shuffle(['L', 'T', 'I', 'V', 'A', 'H']).slice(0, 2)];
+    const lvl = PG.level('abc_trace');
+    const keys = lvl === 1 ? ['line', 'circle', ...shuffle(['L', 'T', 'I', 'V', 'O']).slice(0, 2)]
+      : lvl === 2 ? shuffle(['A', 'E', 'F', 'H', 'K', 'M', 'N', 'W', 'X', 'Y', 'Z', '1', '4']).slice(0, 4)
+        : shuffle(['B', 'C', 'D', 'G', 'J', 'P', 'Q', 'R', 'S', 'U', '2', '3', '5']).slice(0, 4);
     for (let r = 0; r < keys.length && alive; r++) await traceRound(root, keys[r], r, keys.length);
     if (!alive) return;
     await PG.ui.celebrate('abc_trace', { line: 'Your tracing made the whole garden sparkle!' });
@@ -140,6 +203,7 @@
         dot.style.left = toPx(p0.x) + 'px'; dot.style.top = toPx(p0.y) + 'px';
       };
       placeDot();
+      const ph = PG.PHONICS.find(x => x.L === key);
       const instr = `Let's trace ${shape.name}! Put your finger on the glowing dot and follow the stars!`;
       PG.app.setInstruction(instr, `abc_trace_${key}`); A.say(instr, { id: `abc_trace_${key}` });
 
@@ -171,29 +235,32 @@
       async function complete() {
         dot.classList.add('hidden'); svg.classList.add('done'); A.fanfare(); PG.burst(box, 18);
         PG.setPose($('.act-hero', root), 'celebrate', { cls: 'genesis-sm bob' });
-        await A.say(`Wow! You traced ${shape.name}! Magic sparkles everywhere!`);
+        await A.say(`Wow! You traced ${shape.name}!` + (ph ? ` ${ph.L} says ${ph.s}, like ${ph.w}!` : ' Magic sparkles everywhere!'));
         res();
       }
-      // gentle nudge if idle
       setTimeout(() => { if (alive && !finished && box.isConnected && !all.some(q => q.hit)) A.say('Touch the glowing dot to start!', { id: 'abc_trace_nudge' }); }, 9000);
     });
   }
+  PG.TRACE_SHAPES = SHAPES;
 
   /* ---------------- (c) WORD BUILDER ---------------- */
-  const WORDS = [
-    { w: 'CAT', e: '🐱' }, { w: 'SUN', e: '☀️' }, { w: 'DOG', e: '🐶' }, { w: 'STAR', e: '⭐' }, { w: 'SING', e: '🎤' }
-  ];
+  const WORDS3 = [{ w: 'CAT', e: '🐱' }, { w: 'SUN', e: '☀️' }, { w: 'DOG', e: '🐶' }, { w: 'HAT', e: '🎩' }, { w: 'BEE', e: '🐝' }, { w: 'CUP', e: '🥤' }, { w: 'PIG', e: '🐷' }, { w: 'BUS', e: '🚌' }];
+  const WORDS4 = [{ w: 'STAR', e: '⭐' }, { w: 'SING', e: '🎤' }, { w: 'MOON', e: '🌙' }, { w: 'FISH', e: '🐟' }, { w: 'CAKE', e: '🎂' }, { w: 'BOOK', e: '📖' }, { w: 'FROG', e: '🐸' }];
+  PG.WORDS = [...WORDS3, ...WORDS4];
   async function wordBuilder(root) {
-    const list = [...shuffle(WORDS.filter(x => x.w.length === 3)).slice(0, 2), pick(WORDS.filter(x => x.w.length === 4))];
-    for (let r = 0; r < list.length && alive; r++) await wordRound(root, list[r], r, list.length);
+    const lvl = PG.level('abc_words');
+    const list = lvl === 1 ? shuffle(WORDS3).slice(0, 3) : lvl === 2 ? [...shuffle(WORDS3).slice(0, 2), pick(WORDS4)] : [pick(WORDS3), ...shuffle(WORDS4).slice(0, 2)];
+    for (let r = 0; r < list.length && alive; r++) await wordRound(root, list[r], r, list.length, lvl);
     if (!alive) return;
     await PG.ui.celebrate('abc_words', { line: 'You are a super word builder!' });
     alive && menu(root);
   }
-  function wordRound(root, item, r, total) {
+  function wordRound(root, item, r, total, lvl) {
     return new Promise(res => {
       const letters = item.w.split('');
-      const tiles = shuffle(letters.map((L, i) => ({ L, i })));
+      // level 3 adds one gentle extra letter to choose from
+      const extra = lvl === 3 ? [pick('AEIOU'.split('').filter(x => !letters.includes(x)))] : [];
+      const tiles = shuffle([...letters, ...extra].map((L, i) => ({ L, i })));
       root.innerHTML = `<div class="activity">
         ${progress(r, total)}
         <div class="word-pic"><span class="emoji">${item.e}</span></div>
@@ -232,10 +299,7 @@
         }
         return true;
       };
-      tileEls.forEach(el => PG.ui.makeDraggable(el, {
-        targets: () => [chest], onDrop: () => place(el),
-        onTap: () => place(el) // tapping also works for little fingers
-      }));
+      tileEls.forEach(el => PG.ui.makeDraggable(el, { targets: () => [chest], onDrop: () => place(el), onTap: () => place(el) }));
     });
   }
 

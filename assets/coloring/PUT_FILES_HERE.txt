@@ -1,0 +1,1 @@
+Drop Gemini coloring pages here (black line art on white, 1024x1024). See ASSET_CHECKLIST.md for filenames.

@@ -3,7 +3,7 @@
   const KEY = 'princessGenesis.v1';
   const defaults = () => ({
     settings: { voiceOn: true, musicVolume: 0.6, voiceRate: 0.92, micMode: false },
-    stickers: ['star', 'heart', 'crown'],          // starter stickers
+    stickers: ['genesis_wave', 'star', 'heart', 'crown'],   // starter stickers
     completed: {},                                  // activityId -> times completed
     outfit: { dress: 'lavender', crown: 'tiara' },
     studioScene: 'castle', studioItems: []
@@ -19,6 +19,8 @@
     reset() { data = defaults(); this.save(); },
     complete(id) { data.completed[id] = (data.completed[id] || 0) + 1; this.save(); },
     // award the next locked sticker; returns sticker id or null
+    // difficulty grows each time an activity is finished: 1 → 2 → 3
+    level(id) { return Math.min(3, 1 + (data.completed[id] || 0)); },
     award() {
       const next = PG.STICKERS.find(s => !data.stickers.includes(s.id));
       if (!next) return null;
@@ -28,6 +30,7 @@
 
   // Sticker catalog: id, emoji fallback, prop key, spoken name
   PG.STICKERS = [
+    { id: 'genesis_wave', e: '👸', prop: 'genesis.idle_wave', name: 'a Princess Genesis' },
     { id: 'star', e: '⭐', name: 'a twinkly star' },
     { id: 'heart', e: '💜', name: 'a purple heart' },
     { id: 'crown', e: '👑', name: 'a royal crown' },
@@ -47,6 +50,19 @@
     { id: 'rainbow', e: '🌈', name: 'a rainbow' },
     { id: 'harp', e: '🪕', name: 'a golden harp' },
     { id: 'drum', e: '🥁', name: 'a little drum' },
-    { id: 'moon', e: '🌙', name: 'a sleepy moon' }
+    { id: 'moon', e: '🌙', name: 'a sleepy moon' },
+    { id: 'genesis_dance', e: '💃', prop: 'genesis.dancing', name: 'a dancing Princess Genesis' },
+    { id: 'teddy', e: '🧸', name: 'a teddy bear' },
+    { id: 'duck', e: '🦆', name: 'a rubber duck' },
+    { id: 'frog', e: '🐸', name: 'a hoppy frog' },
+    { id: 'genesis_sing', e: '🎤', prop: 'genesis.singing', name: 'a singing Princess Genesis' },
+    { id: 'fox', e: '🦊', name: 'a little fox' },
+    { id: 'whale', e: '🐳', name: 'a happy whale' },
+    { id: 'genesis_cheer', e: '🎉', prop: 'genesis.celebrate', name: 'a cheering Princess Genesis' },
+    { id: 'sun', e: '☀️', name: 'a sunny sun' },
+    { id: 'icecream', e: '🍦', name: 'an ice cream' }
   ];
+  if (!data.stickers.includes('genesis_wave')) data.stickers.unshift('genesis_wave');
+  PG.level = id => PG.store.level(id);
+  PG.levelBadge = id => { const l = PG.store.level(id); return `<span class="lvl" aria-hidden="true">${'👑'.repeat(l)}</span>`; };
 })();

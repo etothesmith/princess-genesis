@@ -17,10 +17,22 @@
   PG.CROWNS = ['tiara', 'crown', 'flowers', 'star'];
 
   PG.assetOk = {};
+  const clean = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== undefined && v !== null));
+
+  /* Line-art version of the drawn princess (for the coloring book) */
+  PG.genesisLineArt = function (pose = 'idle_wave') {
+    let svg = PG.genesisSVG(pose, { dress: 'lavender', crown: 'tiara' });
+    svg = svg.replace(/<[^>]*opacity="\.55"[^>]*\/>/g, '');
+    const toWhite = [SKIN, SKIN_SH, HAIR, '#C9B6F2', '#AE97E3', '#F7D774', '#FFE08A', '#F29BA8', '#7A2E2E', '#F2C75C', '#E9C46A', '#BFE3F7', '#F9C6D8', '#FFE08A', '#fff'];
+    toWhite.forEach(c => { svg = svg.split(`fill="${c}"`).join('fill="#FFFFFF"'); svg = svg.split(`stroke="${c}"`).join('stroke="#FFFFFF"'); });
+    svg = svg.split(`stroke="${HAIR_HI}"`).join(`stroke="${OUT}"`).split('stroke="#D9A93E"').join(`stroke="${OUT}"`);
+    svg = svg.replace(/<g fill="#FFFFFF">/, `<g fill="#FFFFFF">`).replace(/class="[^"]*"/g, '');
+    return svg;
+  };
   // Probe every manifest image; mark the ones that exist
   PG.probeAssets = function () {
     const M = PG.assetManifest; const jobs = [];
-    ['genesis', 'scenes', 'props'].forEach(group => {
+    ['genesis', 'scenes', 'props', 'coloring'].forEach(group => {
       Object.entries(M[group]).forEach(([k, src]) => {
         jobs.push(new Promise(res => {
           const img = new Image();
@@ -33,7 +45,7 @@
     return Promise.all(jobs);
   };
   PG.prop = function (key, emoji, cls = '') {
-    const src = PG.assetOk['props.' + key];
+    const src = key && key.startsWith('genesis.') ? PG.assetOk[key] : PG.assetOk['props.' + key];
     return src ? `<img class="prop-img ${cls}" src="${src}" alt="" draggable="false">` : `<span class="emoji ${cls}">${emoji}</span>`;
   };
   PG.sceneBg = function (key) {
@@ -75,7 +87,7 @@
   }
 
   PG.genesisSVG = function (pose = 'idle_wave', o = {}) {
-    const outfit = Object.assign({}, PG.store ? PG.store.get().outfit : {}, o);
+    const outfit = Object.assign({}, PG.store ? PG.store.get().outfit : {}, clean(o));
     const [D, DS] = DRESS[outfit.dress] || DRESS.lavender;
     const cape = outfit.cape; // 'yellow' | 'blue' | undefined
     const P = pose;
@@ -181,10 +193,29 @@
     </svg>`;
   };
 
-  /* Main component: <div class="genesis ..."> with PNG or SVG inside */
+  /* Main component: <div class="genesis ..."> with Gemini PNG (layered for dress color + crown) or SVG fallback */
+  const DRESS_HEX = { lavender: null, yellow: '#FFE08A', blue: '#A9D6F5', mint: '#B6EBD3', peach: '#FFC9A8', pink: '#F9C6D8' };
+  PG.DRESS_HEX = DRESS_HEX;
+  const DRESS_LAYER = 'assets/genesis/genesis_POSE_dress.png';
+  function crownOverlay(pose, type) {
+    const m = PG.POSE_META && PG.POSE_META[pose]; if (!m || type === 'tiara') return '';
+    const [x, y, w, h] = m.tiara; const cw = Math.max(w, 16) * 1.45, cx = x + w / 2, cy = y + h / 2;
+    return `<svg class="g-crown" viewBox="66 8 68 46" style="left:${cx - cw / 2}%;top:${cy - cw * 0.42}%;width:${cw}%">${crown(type)}</svg>`;
+  }
+  // new poses fall back to the nearest existing one until their art is added
+  const POSE_FALLBACK = { sleepy: 'reading', detective: 'thinking', hug: 'celebrate' };
   PG.char = function (pose = 'idle_wave', opts = {}) {
+    if (!PG.assetOk['genesis.' + pose] && POSE_FALLBACK[pose]) pose = POSE_FALLBACK[pose];
     const src = PG.assetOk['genesis.' + pose];
-    const inner = (src && !opts.forceSvg && !opts.cape) ? `<img src="${src}" alt="Princess Genesis" draggable="false">` : PG.genesisSVG(pose, opts);
+    const outfit = Object.assign({}, PG.store ? PG.store.get().outfit : {}, clean(opts));
+    let inner;
+    if (src && !opts.forceSvg) {
+      const hex = DRESS_HEX[outfit.dress];
+      const layer = DRESS_LAYER.replace('POSE', pose);
+      inner = `<div class="g-img"><img src="${src}" alt="Princess Genesis" draggable="false">` +
+        (hex && PG.POSE_META && PG.POSE_META[pose] ? `<div class="g-dress" style="background:${hex};-webkit-mask-image:url(${layer});mask-image:url(${layer})"></div><img class="g-shade" src="${layer}" alt="" draggable="false">` : '') +
+        crownOverlay(pose, outfit.crown) + `</div>`;
+    } else inner = PG.genesisSVG(pose, opts);
     return `<div class="genesis ${opts.cls || ''}" data-pose="${pose}">${inner}<div class="genesis-sparkles"></div></div>`;
   };
 

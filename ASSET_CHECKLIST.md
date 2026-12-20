@@ -12,21 +12,24 @@ Drop each file into the folder shown, using the **exact filename**. No code chan
 
 ## 1. Princess Genesis poses — `assets/genesis/`
 
-Size: **1100 × 1400 px** (4:5 portrait, transparent). The app shows her from about 120 px tall (activity corner) up to 300 px tall (home screen), so 1100 × 1400 stays sharp on retina tablets.
+Size: **720 × 900 px** (4:5 portrait, transparent), feet near the bottom edge, same scale in every pose. For each pose the app also uses a **dress layer** (`genesis_<pose>_dress.png`) and a tiara position (`poses.js`), so dress-up can recolor the gown and swap crowns. I generate both from your art, so you never have to make them.
 
-| ✓ | Filename | Used on | Description |
+| ✓ | Filename | Used on | Status |
 |---|---|---|---|
-| ☐ | `genesis_idle_wave.png` | Home hub, splash, menus, story pages | Big warm smile, lavender princess dress, tiny gold tiara, one hand waving hello |
-| ☐ | `genesis_singing.png` | Sing-Along Stage, story singing pages | Holding a sparkly pastel-gold microphone, mouth open singing, a few soft gold music notes |
-| ☐ | `genesis_celebrate.png` | Every reward screen, correct answers | Jumping or clapping with both arms up, big proud smile, sparkles |
-| ☐ | `genesis_thinking.png` | Activity corners, story choice pages | Curious face, one hand on her chin, eyes looking up |
-| ☐ | `genesis_reading.png` | Royal library bookshelf | Holding an open pastel storybook with tiny golden sparkles |
-| ☐ | `genesis_dancing.png` | Stage (when instruments are tapped), story ending | Mid-twirl, dress flaring, arms out |
-| ☐ | `genesis_idle_loop.gif` *(optional)* | Reserved for the home hero | 2–4 s looping breathe/wave clip, same framing as the idle PNG |
+| ✅ | `genesis_idle_wave.png` | Home hub, menus, story pages | From your Gemini pack |
+| ✅ | `genesis_singing.png` | Sing-Along Stage, story singing pages | From your Gemini pack |
+| ✅ | `genesis_celebrate.png` | Reward screens, correct answers | From your Gemini pack |
+| ✅ | `genesis_thinking.png` | Activity corners, story choices | From your Gemini pack |
+| ✅ | `genesis_reading.png` | Royal library bookshelf | From your Gemini pack |
+| ✅ | `genesis_dancing.png` | Stage, dress-up, story endings | From your Gemini pack |
+| ☐ | `genesis_sleepy.png` | Bedtime story (pajamas, yawning, teddy) | Uses *reading* until added |
+| ☐ | `genesis_detective.png` | Crown-hunt story (magnifying glass) | Uses *thinking* until added |
+| ☐ | `genesis_hug.png` | Friendship pages (hugging the songbird) | Uses *celebrate* until added |
+| ☐ | `genesis_idle_loop.gif` *(optional)* | Reserved for the home hero | |
 
-> **Note on outfits:** the Dress-Up studio and the story's cape choice recolor the *built-in* drawing. Your PNG poses are used everywhere else. Dress-Up always shows the drawn version so the color switcher keeps working. If you'd like PNG outfit variants later (for example `genesis_idle_wave_yellow.png`), I can add those slots.
+`assets/scenes/genesis_hero_illustration.jpg` ✅ is the title-screen art.
 
-**Exporting from a magenta sprite sheet:** crop each pose to the same 4:5 box, remove #FF00FF with a color-key at about 10–15% tolerance, then defringe 1 px so no pink edge stays around her hair puffs.
+The prompts for every open slot are in **GEMINI_ASSET_SCRIPT.md**.
 
 ---
 
@@ -42,6 +45,8 @@ Size: **2048 × 2048 px**, no transparency. The app fills the screen with them (
 | ☐ | `story_forest.png` | Friendly sunny forest with mushrooms and glowing music notes (Songbird story) |
 | ☐ | `starlight_stage.png` | Royal stage with curtains, soft spotlights, gentle purple night (Sing-Along Stage) |
 | ☐ | `story_tea_party.png` | Starry-night garden tea party with lanterns (Tea Party story, sticker "night" scene) |
+| ☐ | `story_rainbow_bridge.png` | Pastel rainbow bridge over clouds (Rainbow Bridge story) |
+| ☐ | `story_bedroom_night.png` | Princess bedroom at night, canopy bed, moon in the window (Sleepy Moon story) |
 | ☐ | `counting_castle.png` | Bright castle courtyard with treasure and gems (Count & Sort) |
 | ☐ | `creation_castle.png` | Art studio in a castle tower with paints and ribbons (Creation Castle) |
 
@@ -75,18 +80,40 @@ Size: **512 × 512 px**, transparent, one object centered. Each one replaces the
 | ☐ | `magic_wand.png` | 🪄 | Sticker |
 | ☐ | `royal_basket.png` | 🧺 | Counting basket (shown about 150 px) |
 | ☐ | `treasure_chest.png` | 🧰 | Word Builder chest (shown about 130 px) |
+| ☐ | `rainbow.png` | 🌈 | Rainbow story, sticker |
+| ☐ | `sleepy_moon.png` | 🌙 | Bedtime story, sticker |
+| ☐ | `teddy_bear.png` | 🧸 | Bedtime story, sticker |
+| ☐ | `frog.png` | 🐸 | Sticker |
+| ☐ | `duck.png` | 🦆 | Bedtime story, sticker |
 
-The sticker IDs `rainbow` and `moon` have no prop slot yet and use their emoji. Add `rainbow` / `moon` keys to `props` in `js/assetManifest.js` if you make art for them.
+Sticker extras (fox, whale, sun, ice cream) use their emoji. The four Princess Genesis stickers use your pose art.
 
 ---
 
-## 4. Audio — `assets/audio/`
+## 4. Coloring pages — `assets/coloring/`
+
+Size: **1024 × 1024 px**, **pure black line art on pure white**, thick even lines, closed shapes, no gray or shading. Each page already has built-in line art, so these are optional upgrades.
+
+| ✓ | Filename | Subject |
+|---|---|---|
+| ☐ | `coloring_01_princess.png` | Princess Genesis waving |
+| ☐ | `coloring_02_castle.png` | Castle with towers and flags |
+| ☐ | `coloring_03_songbird.png` | Songbird on a branch with notes |
+| ☐ | `coloring_04_crown.png` | Royal crown with gems |
+| ☐ | `coloring_05_butterfly.png` | Butterfly and flowers |
+| ☐ | `coloring_06_cupcake.png` | Cupcake with hearts |
+| ☐ | `coloring_07_rainbow.png` | Rainbow, clouds and sun |
+| ☐ | `coloring_08_microphone.png` | Sparkle microphone with stars |
+| ☐ | `coloring_09_bunny.png` | Bunny with a carrot |
+| ☐ | `coloring_10_unicorn.png` | Unicorn face with stars |
+
+## 5. Audio — `assets/audio/`
 
 | Folder | Format | Notes |
 |---|---|---|
 | `voice/` | MP3, mono, 44.1 kHz, −16 LUFS | One file per line ID in `AUDIO_SCRIPT.md` (example: `story1_p1.mp3`). Trim the silence at the start. |
 | `music/` | MP3, stereo | Optional slots: `hub_theme.mp3`, `abc_song.mp3`, `count_march.mp3`, `rainbow_song.mp3`, `feelings_song.mp3`. These are registered in the manifest for future use. The app's built-in synth melodies play today. |
 
-## 5. App icons — `icons/`
+## 6. App icons — `icons/`
 
 `icon-192.png` and `icon-512.png` are already generated from the built-in drawing. You can replace them with Gemini art: a square with Genesis's face and crown centered on lavender, important parts inside the middle 80% (Android crops icons into a circle).

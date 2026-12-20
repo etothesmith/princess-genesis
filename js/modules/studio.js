@@ -44,7 +44,7 @@
       </div>
       <div class="tray">${PG.STICKERS.map(s => {
         const own = st.stickers.includes(s.id);
-        return `<button class="tray-st ${own ? '' : 'locked'}" data-id="${s.id}" aria-label="${s.name}">${PG.prop(s.id, s.e)}${own ? '' : '<span class="lock">🔒</span>'}</button>`;
+        return `<button class="tray-st ${own ? '' : 'locked'}" data-id="${s.id}" aria-label="${s.name}">${PG.prop(s.prop || s.id, s.e)}${own ? '' : '<span class="lock">🔒</span>'}</button>`;
       }).join('')}</div>
     </div>`;
     const area = $('.canvas-area', root), tools = $('.sel-tools', root);
@@ -74,7 +74,7 @@
 
     function addItem(area, it) {
       const s = PG.STICKERS.find(x => x.id === it.id); if (!s) return;
-      const el = document.createElement('div'); el.className = 'placed'; el.innerHTML = `<div class="inner">${PG.prop(s.id, s.e)}</div>`;
+      const el = document.createElement('div'); el.className = 'placed'; el.innerHTML = `<div class="inner">${PG.prop(s.prop || s.id, s.e)}</div>`;
       area.appendChild(el); applyT(el, it);
       let sx, sy, ox, oy, moved = false, pid = null;
       el.addEventListener('pointerdown', e => {
@@ -106,12 +106,12 @@
   function dress(root) {
     const o = PG.store.get().outfit;
     root.innerHTML = `<div class="dressup">
-      <div class="dress-hero">${PG.char('dancing', { cls: 'genesis-xl bob', forceSvg: true })}</div>
+      <div class="dress-hero">${PG.char('dancing', { cls: 'genesis-xl bob' })}</div>
       <div class="swatches">${Object.entries(DRESS_SWATCH).map(([k, c]) => `<button class="swatch ${o.dress === k ? 'on' : ''}" data-d="${k}" style="--c:${c}" aria-label="${k} dress">👗</button>`).join('')}</div>
       <div class="crowns">${PG.CROWNS.map(k => `<button class="crown-btn ${o.crown === k ? 'on' : ''}" data-c="${k}" aria-label="${k}">${CROWN_ICON[k]}</button>`).join('')}</div>
       <button class="mirror-btn" aria-label="Twirl">✨💃✨</button>
     </div>`;
-    const refresh = (pose = 'celebrate') => { $('.dress-hero', root).innerHTML = PG.char(pose, { cls: 'genesis-xl bob', forceSvg: true }); PG.burst($('.dress-hero', root), 12); };
+    const refresh = (pose = 'celebrate') => { $('.dress-hero', root).innerHTML = PG.char(pose, { cls: 'genesis-xl bob' }); PG.burst($('.dress-hero', root), 12); };
     $$('.swatch', root).forEach(b => b.onclick = () => {
       o.dress = b.dataset.d; PG.store.save(); $$('.swatch', root).forEach(x => x.classList.toggle('on', x === b));
       refresh('celebrate'); A.sparkle(); A.say(`The ${b.dataset.d} dress! So beautiful!`);

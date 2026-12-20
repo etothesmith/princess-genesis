@@ -22,7 +22,10 @@ PG.assetManifest = {
     thinking:   'assets/genesis/genesis_thinking.png',
     reading:    'assets/genesis/genesis_reading.png',
     dancing:    'assets/genesis/genesis_dancing.png',
-    idle_loop:  'assets/genesis/genesis_idle_loop.gif'   // optional animated home clip
+    idle_loop:  'assets/genesis/genesis_idle_loop.gif',  // optional animated home clip
+    sleepy:     'assets/genesis/genesis_sleepy.png',     // bedtime story (falls back to reading)
+    detective:  'assets/genesis/genesis_detective.png',  // crown hunt story (falls back to thinking)
+    hug:        'assets/genesis/genesis_hug.png'         // friendship moments (falls back to celebrate)
   },
 
   // Backgrounds — assets/scenes/  (used as CSS cover backgrounds)
@@ -34,7 +37,10 @@ PG.assetManifest = {
     counting:    'assets/scenes/counting_castle.png',
     studio:      'assets/scenes/creation_castle.png',
     forest:      'assets/scenes/story_forest.png',
-    tea_party:   'assets/scenes/story_tea_party.png'
+    tea_party:   'assets/scenes/story_tea_party.png',
+    hero:        'assets/scenes/genesis_hero_illustration.jpg',   // splash / title art
+    rainbow:     'assets/scenes/story_rainbow_bridge.png',
+    bedroom:     'assets/scenes/story_bedroom_night.png'
   },
 
   // Props & stickers — assets/props/  (any missing one uses its emoji/SVG fallback)
@@ -60,7 +66,26 @@ PG.assetManifest = {
     wand:         'assets/props/magic_wand.png',
     cloud:        'assets/props/cloud.png',
     flower:       'assets/props/flower.png',
-    butterfly:    'assets/props/butterfly.png'
+    butterfly:    'assets/props/butterfly.png',
+    rainbow:      'assets/props/rainbow.png',
+    moon:         'assets/props/sleepy_moon.png',
+    teddy:        'assets/props/teddy_bear.png',
+    frog:         'assets/props/frog.png',
+    duck:         'assets/props/duck.png'
+  },
+
+  // Coloring pages — assets/coloring/  (black line art on white, 1024x1024 PNG). Missing pages use built-in line art.
+  coloring: {
+    page01: 'assets/coloring/coloring_01_princess.png',
+    page02: 'assets/coloring/coloring_02_castle.png',
+    page03: 'assets/coloring/coloring_03_songbird.png',
+    page04: 'assets/coloring/coloring_04_crown.png',
+    page05: 'assets/coloring/coloring_05_butterfly.png',
+    page06: 'assets/coloring/coloring_06_cupcake.png',
+    page07: 'assets/coloring/coloring_07_rainbow.png',
+    page08: 'assets/coloring/coloring_08_microphone.png',
+    page09: 'assets/coloring/coloring_09_bunny.png',
+    page10: 'assets/coloring/coloring_10_unicorn.png'
   },
 
   // Music beds (optional) — assets/audio/music/

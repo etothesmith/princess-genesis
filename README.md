@@ -19,11 +19,17 @@ js/genesis.js         Animated Princess Genesis component (6 poses, outfits, cro
 js/ui.js              confetti, drag-or-tap, gentle hints, celebrations, parent gate
 js/store.js           localStorage save: stickers, progress, outfit, settings
 js/app.js             router, Castle Map hub, grown-up settings
-js/modules/           story · stage · abc · count · studio
+js/modules/           story · stage · abc · count · studio · coloring
 assets/               genesis/ scenes/ props/ audio/  (your Gemini art + voice go here)
 AUDIO_SCRIPT.md       every spoken line + lyric with its line ID
 ASSET_CHECKLIST.md    every image slot with filename, size, description
+GEMINI_ASSET_SCRIPT.md copy-paste prompts for the remaining Gemini art
 ```
+
+## What's in it
+- **6 worlds:** Storytime (6 stories), Sing-Along Stage (4 songs), Sparkle ABCs (sounds, A–Z and 1–5 tracing, word builder), Count & Sort (counting, number find, shapes, colors, patterns, memory match), Creation Castle (stickers and dress-up), and the Coloring Castle (10 pages).
+- **Levels:** each activity gets a little harder every time it's finished, up to level 3, shown as 👑 crowns on its button. Level 1 has fewer choices and smaller numbers; level 3 adds more letters, 4-letter words, ABC patterns, new shapes and 8-card memory.
+- **Art:** Princess Genesis is Gemini's art everywhere. Dress-up recolors her gown live and swaps crowns over the tiara.
 
 ## Toddler rules built in
 - Every screen speaks its own instructions. The big glowing 🔊 button repeats them.
