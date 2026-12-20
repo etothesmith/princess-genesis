@@ -1,0 +1,84 @@
+/* =====================================================================
+   Princess Genesis: Sing & Learn — ASSET MANIFEST
+   ---------------------------------------------------------------------
+   Drop your Gemini PNGs / WebPs / GIFs / MP3s into the matching folder
+   with the EXACT filename below. No code changes needed: the app tries
+   each file at startup and silently falls back to the built-in SVG art
+   and synth/voice audio if a file is missing.
+
+   To turn on a recorded voice line, put the MP3 in assets/audio/voice/
+   named <line-id>.mp3 (ids are listed in AUDIO_SCRIPT.md) and add the
+   id to `voiceClips` below — or set `autoDetectVoiceClips: true` to let
+   the app probe every id automatically.
+   ===================================================================== */
+window.PG = window.PG || {};
+
+PG.assetManifest = {
+  // Character poses — assets/genesis/
+  genesis: {
+    idle_wave:  'assets/genesis/genesis_idle_wave.png',
+    singing:    'assets/genesis/genesis_singing.png',
+    celebrate:  'assets/genesis/genesis_celebrate.png',
+    thinking:   'assets/genesis/genesis_thinking.png',
+    reading:    'assets/genesis/genesis_reading.png',
+    dancing:    'assets/genesis/genesis_dancing.png',
+    idle_loop:  'assets/genesis/genesis_idle_loop.gif'   // optional animated home clip
+  },
+
+  // Backgrounds — assets/scenes/  (used as CSS cover backgrounds)
+  scenes: {
+    castle_hub:  'assets/scenes/castle_hub.png',
+    garden:      'assets/scenes/enchanted_garden.png',
+    stage:       'assets/scenes/starlight_stage.png',
+    library:     'assets/scenes/royal_library.png',
+    counting:    'assets/scenes/counting_castle.png',
+    studio:      'assets/scenes/creation_castle.png',
+    forest:      'assets/scenes/story_forest.png',
+    tea_party:   'assets/scenes/story_tea_party.png'
+  },
+
+  // Props & stickers — assets/props/  (any missing one uses its emoji/SVG fallback)
+  props: {
+    songbird:     'assets/props/songbird.png',
+    microphone:   'assets/props/sparkle_microphone.png',
+    xylophone:    'assets/props/xylophone.png',
+    tambourine:   'assets/props/tambourine.png',
+    harp:         'assets/props/harp.png',
+    drum:         'assets/props/drum.png',
+    crown:        'assets/props/crown.png',
+    gem:          'assets/props/gem.png',
+    cupcake:      'assets/props/cupcake.png',
+    star:         'assets/props/star.png',
+    heart:        'assets/props/heart.png',
+    note:         'assets/props/music_note.png',
+    bunny:        'assets/props/bunny.png',
+    kitty:        'assets/props/kitty.png',
+    owl:          'assets/props/owl.png',
+    unicorn:      'assets/props/unicorn.png',
+    basket:       'assets/props/royal_basket.png',
+    chest:        'assets/props/treasure_chest.png',
+    wand:         'assets/props/magic_wand.png',
+    cloud:        'assets/props/cloud.png',
+    flower:       'assets/props/flower.png',
+    butterfly:    'assets/props/butterfly.png'
+  },
+
+  // Music beds (optional) — assets/audio/music/
+  music: {
+    hub_theme:     'assets/audio/music/hub_theme.mp3',
+    abc_song:      'assets/audio/music/abc_song.mp3',
+    count_march:   'assets/audio/music/count_march.mp3',
+    rainbow_song:  'assets/audio/music/rainbow_song.mp3',
+    feelings_song: 'assets/audio/music/feelings_song.mp3'
+  },
+
+  // Recorded voice lines — assets/audio/voice/<id>.mp3
+  voiceFolder: 'assets/audio/voice/',
+  voiceClips: [
+    // e.g. 'hub_welcome', 'story1_p1'
+  ],
+  autoDetectVoiceClips: false,
+
+  // Narrator defaults for the built-in Web Speech voice
+  narrator: { rate: 0.92, pitch: 1.25, preferredVoices: ['Samantha', 'Google US English', 'Microsoft Aria', 'Karen', 'Moira', 'Tessa'] }
+};

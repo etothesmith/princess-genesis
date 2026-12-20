@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Princess Genesis: Sing &amp; Learn!</title>
+  <meta name="claude:search" content="A gentle, ad-free learning game for toddlers starring a cartoon princess who sings. Children tap through a castle map to hear read-aloud stories, sing call-and-response songs, trace letters, build words, count, sort shapes and colors, and decorate sticker scenes. Soft pastel storybook look with big rounded buttons and spoken instructions, like a preschool learning app.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#C9B6F2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Genesis">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Splash: first tap unlocks audio on iOS/Android -->
+  <div id="splash" class="overlay splash">
+    <div class="splash-inner">
+      <div class="splash-title">Princess Genesis</div>
+      <div class="splash-sub">Sing &amp; Learn!</div>
+      <div id="splashHero"></div>
+      <button id="startBtn" class="start-btn" aria-label="Start playing">▶</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <button id="homeBtn" class="top-btn home hidden" aria-label="Back to the castle">🏰</button>
+    <div class="top-spacer"></div>
+    <button id="replayBtn" class="top-btn replay" aria-label="Hear it again"><span class="speaker">🔊</span></button>
+  </header>
+
+  <main id="screen" class="screen"></main>
+
+  <!-- small, low-contrast grown-up gear (needs a 3-second hold + a sum) -->
+  <button id="gearBtn" class="gear-btn" aria-label="Grown-up settings">⚙️</button>
+
+  <script src="js/assetManifest.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/genesis.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/modules/story.js"></script>
+  <script src="js/modules/stage.js"></script>
+  <script src="js/modules/abc.js"></script>
+  <script src="js/modules/count.js"></script>
+  <script src="js/modules/studio.js"></script>
+</body>
+</html>
