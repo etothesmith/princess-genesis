@@ -30,17 +30,17 @@ PG.assetManifest = {
 
   // Backgrounds — assets/scenes/  (used as CSS cover backgrounds)
   scenes: {
-    castle_hub:  'assets/scenes/castle_hub.png',
-    garden:      'assets/scenes/enchanted_garden.png',
-    stage:       'assets/scenes/starlight_stage.png',
-    library:     'assets/scenes/royal_library.png',
-    counting:    'assets/scenes/counting_castle.png',
-    studio:      'assets/scenes/creation_castle.png',
-    forest:      'assets/scenes/story_forest.png',
-    tea_party:   'assets/scenes/story_tea_party.png',
+    castle_hub:  'assets/scenes/castle_hub.jpg',
+    garden:      'assets/scenes/enchanted_garden.jpg',
+    stage:       'assets/scenes/starlight_stage.jpg',
+    library:     'assets/scenes/royal_library.jpg',
+    counting:    'assets/scenes/counting_castle.jpg',
+    studio:      'assets/scenes/creation_castle.jpg',
+    forest:      'assets/scenes/story_forest.jpg',
+    tea_party:   'assets/scenes/story_tea_party.jpg',
     hero:        'assets/scenes/genesis_hero_illustration.jpg',   // splash / title art
-    rainbow:     'assets/scenes/story_rainbow_bridge.png',
-    bedroom:     'assets/scenes/story_bedroom_night.png'
+    rainbow:     'assets/scenes/story_rainbow_bridge.jpg',
+    bedroom:     'assets/scenes/story_bedroom_night.jpg'
   },
 
   // Props & stickers — assets/props/  (any missing one uses its emoji/SVG fallback)
@@ -71,7 +71,8 @@ PG.assetManifest = {
     moon:         'assets/props/sleepy_moon.png',
     teddy:        'assets/props/teddy_bear.png',
     frog:         'assets/props/frog.png',
-    duck:         'assets/props/duck.png'
+    duck:         'assets/props/duck.png',
+    fox:          'assets/props/fox.png'
   },
 
   // Coloring pages — assets/coloring/  (black line art on white, 1024x1024 PNG). Missing pages use built-in line art.

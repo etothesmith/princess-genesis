@@ -1,7 +1,7 @@
 # GEMINI_ASSET_SCRIPT.md: what to ask Gemini for next
 
-Your first pack is already in the app: 6 poses, the hero illustration and dress-color layers I built from them.
-This file lists **everything else the app has a slot for**, as copy-paste prompts.
+**Status (Dec 20): done.** Both Gemini packs are in the app: 9 poses, 28 props, 10 scenes, 10 coloring pages and the hero illustration.
+Keep this file for adding more later. The same style anchor and sheet rules work for any new pose, sticker or scene.
 
 **How to use it**
 1. Start each Gemini chat by attaching your **Princess Genesis sprite sheet** (the magenta one) plus the 3 reference photos, and paste the **Style anchor** below first.

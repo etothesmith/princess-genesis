@@ -171,10 +171,11 @@
 
   /* ---------------- AB PATTERNS ---------------- */
   const PAIRS = [
-    [{ e: '⭐', n: 'star', note: 'G5' }, { e: '💜', n: 'heart', note: 'C5' }],
-    [{ e: '👑', n: 'crown', note: 'E5' }, { e: '🎵', n: 'note', note: 'A5' }],
-    [{ e: '🌸', n: 'flower', note: 'D5' }, { e: '🦋', n: 'butterfly', note: 'G5' }],
-    [{ e: '🐰', n: 'bunny', note: 'C5' }, { e: '🥕', n: 'carrot', note: 'E5' }]
+    [{ e: '⭐', n: 'star', k: 'star', note: 'G5' }, { e: '💜', n: 'heart', k: 'heart', note: 'C5' }],
+    [{ e: '👑', n: 'crown', k: 'crown', note: 'E5' }, { e: '🎵', n: 'note', k: 'note', note: 'A5' }],
+    [{ e: '🌸', n: 'flower', k: 'flower', note: 'D5' }, { e: '🦋', n: 'butterfly', k: 'butterfly', note: 'G5' }],
+    [{ e: '🦆', n: 'duck', k: 'duck', note: 'F5' }, { e: '🐸', n: 'frog', k: 'frog', note: 'C6' }],
+    [{ e: '🐰', n: 'bunny', k: 'bunny', note: 'C5' }, { e: '🥕', n: 'carrot', note: 'E5' }]
   ];
   async function pattern(root) {
     const lvl = PG.level('count_patterns');
@@ -185,7 +186,7 @@
     await PG.ui.celebrate('count_patterns', { line: 'You are a pattern princess!' });
     alive && menu(root);
   }
-  const THIRD = [{ e: '🌙', n: 'moon', note: 'B5' }, { e: '🎀', n: 'bow', note: 'F5' }, { e: '💎', n: 'gem', note: 'C6' }];
+  const THIRD = [{ e: '🌙', n: 'moon', k: 'moon', note: 'B5' }, { e: '🎀', n: 'bow', note: 'F5' }, { e: '💎', n: 'gem', k: 'gem', note: 'C6' }];
   function patternRound(root, [a, b], r, total, kind = 'AB') {
     return new Promise(async res => {
       const c = pick(THIRD);
@@ -196,8 +197,8 @@
       const choices = kind === 'ABC' ? [a, b, c] : [a, b];
       root.innerHTML = `<div class="activity">
         ${PG.progressDots(r, total)}
-        <div class="pattern-row">${seq.map((s, i) => `<span class="pat" data-i="${i}">${s.e}</span>`).join('')}<span class="pat mystery drop">❔</span></div>
-        <div class="pick-row">${shuffle(choices).map(o => `<button class="pick-btn" data-n="${o.n}" aria-label="${o.n}">${o.e}</button>`).join('')}</div>
+        <div class="pattern-row">${seq.map((s, i) => `<span class="pat" data-i="${i}" data-n="${s.n}">${PG.prop(s.k, s.e)}</span>`).join('')}<span class="pat mystery drop">❔</span></div>
+        <div class="pick-row">${shuffle(choices).map(o => `<button class="pick-btn" data-n="${o.n}" aria-label="${o.n}">${PG.prop(o.k, o.e)}</button>`).join('')}</div>
         <div class="act-hero small">${PG.char('thinking', { cls: 'genesis-sm bob' })}</div>
       </div>`;
       const instr = seq.map(x => x.n).join(', ') + '... what comes next?';
@@ -211,7 +212,7 @@
       $$('.pick-btn', root).forEach(btn => btn.onclick = async () => {
         if (btn.dataset.n !== answer.n) { tries.miss(btn, `Hmm, listen again: ${seq.slice(-unit.length).map(x => x.n).join(', ')}... what comes next?`, rightBtn); return; }
         $$('.pick-btn', root).forEach(x => x.disabled = true);
-        mys.textContent = answer.e; mys.classList.add('correct'); PG.burst(mys, 14); A.xylo(answer.note, 0, 0.35); A.chime(0.3);
+        mys.innerHTML = PG.prop(answer.k, answer.e); mys.classList.add('correct'); PG.burst(mys, 14); A.xylo(answer.note, 0, 0.35); A.chime(0.3);
         PG.setPose($('.act-hero', root), 'celebrate', { cls: 'genesis-sm bob' });
         await A.say(`${answer.n}! ${[...seq, answer].map(x => x.n).join(', ')}! You got it!`);
         res();
@@ -256,7 +257,7 @@
   }
 
   /* ---------------- MEMORY MATCH ---------------- */
-  const MEM = [{ e: '🐰', n: 'bunny' }, { e: '🦋', n: 'butterfly' }, { e: '👑', n: 'crown' }, { e: '🐱', n: 'kitty' }, { e: '🌸', n: 'flower' }, { e: '⭐', n: 'star' }, { e: '🦄', n: 'unicorn' }, { e: '🧁', n: 'cupcake' }];
+  const MEM = [{ e: '🐰', n: 'bunny' }, { e: '🦋', n: 'butterfly' }, { e: '👑', n: 'crown' }, { e: '🐱', n: 'kitty' }, { e: '🌸', n: 'flower' }, { e: '⭐', n: 'star' }, { e: '🦄', n: 'unicorn' }, { e: '🧁', n: 'cupcake' }, { e: '🦊', n: 'fox', k: 'fox' }, { e: '🐸', n: 'frog', k: 'frog' }, { e: '🦉', n: 'owl', k: 'owl' }, { e: '🧸', n: 'teddy bear', k: 'teddy' }];
   async function memory(root) {
     const lvl = PG.level('count_memory');
     const pairs = lvl === 1 ? 2 : lvl === 2 ? 3 : 4;
@@ -272,7 +273,7 @@
       const cards = shuffle([...set, ...set]);
       root.innerHTML = `<div class="activity">
         ${PG.progressDots(r, total)}
-        <div class="mem-grid p${pairs}">${cards.map((c, i) => `<button class="mem-card" data-i="${i}" aria-label="card"><span class="back">👑</span><span class="front">${c.e}</span></button>`).join('')}</div>
+        <div class="mem-grid p${pairs}">${cards.map((c, i) => `<button class="mem-card" data-i="${i}" data-n="${c.n}" aria-label="card"><span class="back">👑</span><span class="front">${PG.prop(c.k || ({ bunny: 'bunny', butterfly: 'butterfly', crown: 'crown', kitty: 'kitty', flower: 'flower', star: 'star', unicorn: 'unicorn', cupcake: 'cupcake' })[c.n], c.e)}</span></button>`).join('')}</div>
         <div class="act-hero small">${PG.char('thinking', { cls: 'genesis-sm bob' })}</div>
       </div>`;
       const els = $$('.mem-card', root); let open = [], matched = 0, busy = false;
@@ -288,7 +289,7 @@
         if (cards[+x.dataset.i].n === cards[+y.dataset.i].n) {
           x.classList.add('matched'); y.classList.add('matched'); PG.burst(y, 10); A.chime(0.15);
           matched++;
-          await wait(500); await A.say(`Two ${cards[+x.dataset.i].n === 'bunny' ? 'bunnies' : cards[+x.dataset.i].n + 's'}! A match!`);
+          await wait(500); { const nm = cards[+x.dataset.i].n; await A.say(`Two ${nm === 'bunny' ? 'bunnies' : nm === 'fox' ? 'foxes' : nm + 's'}! A match!`); }
           busy = false;
           if (matched === pairs) { PG.setPose($('.act-hero', root), 'celebrate', { cls: 'genesis-sm bob' }); await A.say('You found them all!'); res(); }
         } else {

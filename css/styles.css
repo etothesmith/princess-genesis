@@ -337,6 +337,16 @@ body.speaking .genesis .mouth { animation: lipsync .22s ease-in-out infinite alt
 .crayon.on { transform: scale(1.2) translateY(-4px); box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--ink); }
 @media (min-width: 900px) and (orientation: landscape) { .color-page { flex-direction: row; flex-wrap: wrap; justify-content: center; } }
 
+/* ---------- v3: real Gemini scenes behind every world ---------- */
+.screen[style*="background-image"] .hub-castle, .screen[style*="background-image"] .rainbow-arc,
+.screen[style*="background-image"] .decor, .screen[style*="background-image"] .stage-floor { display: none; }
+.screen[style*="background-image"] .spot { opacity: calc(.18 + var(--mic, 0) * .6); }
+.screen[style*="background-image"] .round-dots { background: rgba(255,255,255,.75); padding: 4px 12px; border-radius: 20px; }
+.screen[style*="background-image"] .tap-thing { background: radial-gradient(circle, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 70%); }
+.screen[style*="background-image"] .count-item { background: radial-gradient(circle, rgba(255,255,255,.9) 35%, rgba(255,255,255,0) 70%); }
+.pat .prop-img { width: 1.1em; height: 1.1em; } .mem-card .front .prop-img { width: 1.4em; height: 1.4em; }
+.cg-thumb img { filter: contrast(1.1); }
+
 /* ---------- tablets / landscape ---------- */
 @media (min-width: 820px) {
   .world-grid { grid-template-columns: repeat(6, 1fr); max-width: 980px; }

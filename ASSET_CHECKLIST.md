@@ -22,69 +22,69 @@ Size: **720 × 900 px** (4:5 portrait, transparent), feet near the bottom edge, 
 | ✅ | `genesis_thinking.png` | Activity corners, story choices | From your Gemini pack |
 | ✅ | `genesis_reading.png` | Royal library bookshelf | From your Gemini pack |
 | ✅ | `genesis_dancing.png` | Stage, dress-up, story endings | From your Gemini pack |
-| ☐ | `genesis_sleepy.png` | Bedtime story (pajamas, yawning, teddy) | Uses *reading* until added |
-| ☐ | `genesis_detective.png` | Crown-hunt story (magnifying glass) | Uses *thinking* until added |
-| ☐ | `genesis_hug.png` | Friendship pages (hugging the songbird) | Uses *celebrate* until added |
+| ✅ | `genesis_sleepy.png` | Bedtime story (pajamas, yawning, teddy) | From your Gemini pack |
+| ✅ | `genesis_detective.png` | Crown-hunt story (magnifying glass) | From your Gemini pack |
+| ✅ | `genesis_hug.png` | Friendship pages (hugging the songbird) | From your Gemini pack |
 | ☐ | `genesis_idle_loop.gif` *(optional)* | Reserved for the home hero | |
 
 `assets/scenes/genesis_hero_illustration.jpg` ✅ is the title-screen art.
 
-The prompts for every open slot are in **GEMINI_ASSET_SCRIPT.md**.
+Every image slot is filled with Gemini art. The only open slots are the optional animated idle clip and optional music/voice MP3s.
 
 ---
 
 ## 2. Scenes — `assets/scenes/`
 
-Size: **2048 × 2048 px**, no transparency. The app fills the screen with them (`cover`) on both phones (portrait) and tablets (landscape), so keep the important parts in the **middle 60%** and keep the bottom third calm, because Genesis and the buttons sit there.
+Size: square (your Gemini scenes are 1024 × 1024, saved as JPEG), no transparency. The app fills the screen with them (`cover`) on both phones (portrait) and tablets (landscape), so keep the important parts in the **middle 60%** and keep the bottom third calm, because Genesis and the buttons sit there.
 
 | ✓ | Filename | Description |
 |---|---|---|
-| ☐ | `castle_hub.png` | Pastel castle on a hill, rainbow, soft clouds (Home Hub, Storytime castle pages) |
-| ☐ | `royal_library.png` | Cozy royal library with tall bookshelves and a window seat (story picker) |
-| ☐ | `enchanted_garden.png` | Flower garden, butterflies, little path (Letter Garden, story garden pages) |
-| ☐ | `story_forest.png` | Friendly sunny forest with mushrooms and glowing music notes (Songbird story) |
-| ☐ | `starlight_stage.png` | Royal stage with curtains, soft spotlights, gentle purple night (Sing-Along Stage) |
-| ☐ | `story_tea_party.png` | Starry-night garden tea party with lanterns (Tea Party story, sticker "night" scene) |
-| ☐ | `story_rainbow_bridge.png` | Pastel rainbow bridge over clouds (Rainbow Bridge story) |
-| ☐ | `story_bedroom_night.png` | Princess bedroom at night, canopy bed, moon in the window (Sleepy Moon story) |
-| ☐ | `counting_castle.png` | Bright castle courtyard with treasure and gems (Count & Sort) |
-| ☐ | `creation_castle.png` | Art studio in a castle tower with paints and ribbons (Creation Castle) |
+| ✅ | `castle_hub.png` | Pastel castle on a hill, rainbow, soft clouds (Home Hub, Storytime castle pages) |
+| ✅ | `royal_library.png` | Cozy royal library with tall bookshelves and a window seat (story picker) |
+| ✅ | `enchanted_garden.png` | Flower garden, butterflies, little path (Letter Garden, story garden pages) |
+| ✅ | `story_forest.png` | Friendly sunny forest with mushrooms and glowing music notes (Songbird story) |
+| ✅ | `starlight_stage.png` | Royal stage with curtains, soft spotlights, gentle purple night (Sing-Along Stage) |
+| ✅ | `story_tea_party.png` | Starry-night garden tea party with lanterns (Tea Party story, sticker "night" scene) |
+| ✅ | `story_rainbow_bridge.png` | Pastel rainbow bridge over clouds (Rainbow Bridge story) |
+| ✅ | `story_bedroom_night.png` | Princess bedroom at night, canopy bed, moon in the window (Sleepy Moon story) |
+| ✅ | `counting_castle.png` | Bright castle courtyard with treasure and gems (Count & Sort) |
+| ✅ | `creation_castle.png` | Art studio in a castle tower with paints and ribbons (Creation Castle) |
 
 ---
 
 ## 3. Props & stickers — `assets/props/`
 
-Size: **512 × 512 px**, transparent, one object centered. Each one replaces the emoji shown in parentheses, wherever it appears: story tap surprises, counting items, instruments, the sticker tray and rewards.
+Size: **256 × 256 px**, transparent, one object centered (cut from your magenta sheets). Each one replaces the emoji shown in parentheses, wherever it appears: story tap surprises, counting items, instruments, the sticker tray and rewards.
 
 | ✓ | Filename | Replaces | Used in |
 |---|---|---|---|
-| ☐ | `songbird.png` | 🐦 | Story 1 hero bird, sticker |
-| ☐ | `sparkle_microphone.png` | 🎤 | Stage instrument, story, sticker |
-| ☐ | `xylophone.png` | 🎹 | Stage instrument |
-| ☐ | `tambourine.png` | 🪘 | Stage instrument |
-| ☐ | `harp.png` | 🪕 | Stage instrument, sticker |
-| ☐ | `drum.png` | 🥁 | Stage instrument, sticker |
-| ☐ | `crown.png` | 👑 | Story, sticker |
-| ☐ | `gem.png` | 💎 | Counting, sticker |
-| ☐ | `cupcake.png` | 🧁 | Counting, sticker |
-| ☐ | `star.png` | ⭐ | Counting, story, sticker |
-| ☐ | `heart.png` | 💜 | Sticker |
-| ☐ | `music_note.png` | 🎵 | Story notes, sticker |
-| ☐ | `bunny.png` | 🐰 | Stories, sticker |
-| ☐ | `kitty.png` | 🐱 | Stories, sticker |
-| ☐ | `owl.png` | 🦉 | Stories, sticker |
-| ☐ | `unicorn.png` | 🦄 | Sticker |
-| ☐ | `flower.png` | 🌸 | Stories, counting, sticker |
-| ☐ | `butterfly.png` | 🦋 | Stories, sticker |
-| ☐ | `cloud.png` | ☁️ | Sticker |
-| ☐ | `magic_wand.png` | 🪄 | Sticker |
-| ☐ | `royal_basket.png` | 🧺 | Counting basket (shown about 150 px) |
-| ☐ | `treasure_chest.png` | 🧰 | Word Builder chest (shown about 130 px) |
-| ☐ | `rainbow.png` | 🌈 | Rainbow story, sticker |
-| ☐ | `sleepy_moon.png` | 🌙 | Bedtime story, sticker |
-| ☐ | `teddy_bear.png` | 🧸 | Bedtime story, sticker |
-| ☐ | `frog.png` | 🐸 | Sticker |
-| ☐ | `duck.png` | 🦆 | Bedtime story, sticker |
+| ✅ | `songbird.png` | 🐦 | Story 1 hero bird, sticker |
+| ✅ | `sparkle_microphone.png` | 🎤 | Stage instrument, story, sticker |
+| ✅ | `xylophone.png` | 🎹 | Stage instrument |
+| ✅ | `tambourine.png` | 🪘 | Stage instrument |
+| ✅ | `harp.png` | 🪕 | Stage instrument, sticker |
+| ✅ | `drum.png` | 🥁 | Stage instrument, sticker |
+| ✅ | `crown.png` | 👑 | Story, sticker |
+| ✅ | `gem.png` | 💎 | Counting, sticker |
+| ✅ | `cupcake.png` | 🧁 | Counting, sticker |
+| ✅ | `star.png` | ⭐ | Counting, story, sticker |
+| ✅ | `heart.png` | 💜 | Sticker |
+| ✅ | `music_note.png` | 🎵 | Story notes, sticker |
+| ✅ | `bunny.png` | 🐰 | Stories, sticker |
+| ✅ | `kitty.png` | 🐱 | Stories, sticker |
+| ✅ | `owl.png` | 🦉 | Stories, sticker |
+| ✅ | `unicorn.png` | 🦄 | Sticker |
+| ✅ | `flower.png` | 🌸 | Stories, counting, sticker |
+| ✅ | `butterfly.png` | 🦋 | Stories, sticker |
+| ✅ | `cloud.png` | ☁️ | Sticker |
+| ✅ | `magic_wand.png` | 🪄 | Sticker |
+| ✅ | `royal_basket.png` | 🧺 | Counting basket (shown about 150 px) |
+| ✅ | `treasure_chest.png` | 🧰 | Word Builder chest (shown about 130 px) |
+| ✅ | `rainbow.png` | 🌈 | Rainbow story, sticker |
+| ✅ | `sleepy_moon.png` | 🌙 | Bedtime story, sticker |
+| ✅ | `teddy_bear.png` | 🧸 | Bedtime story, sticker |
+| ✅ | `frog.png` | 🐸 | Sticker |
+| ✅ | `duck.png` | 🦆 | Bedtime story, sticker |
 
 Sticker extras (fox, whale, sun, ice cream) use their emoji. The four Princess Genesis stickers use your pose art.
 
@@ -96,16 +96,16 @@ Size: **1024 × 1024 px**, **pure black line art on pure white**, thick even lin
 
 | ✓ | Filename | Subject |
 |---|---|---|
-| ☐ | `coloring_01_princess.png` | Princess Genesis waving |
-| ☐ | `coloring_02_castle.png` | Castle with towers and flags |
-| ☐ | `coloring_03_songbird.png` | Songbird on a branch with notes |
-| ☐ | `coloring_04_crown.png` | Royal crown with gems |
-| ☐ | `coloring_05_butterfly.png` | Butterfly and flowers |
-| ☐ | `coloring_06_cupcake.png` | Cupcake with hearts |
-| ☐ | `coloring_07_rainbow.png` | Rainbow, clouds and sun |
-| ☐ | `coloring_08_microphone.png` | Sparkle microphone with stars |
-| ☐ | `coloring_09_bunny.png` | Bunny with a carrot |
-| ☐ | `coloring_10_unicorn.png` | Unicorn face with stars |
+| ✅ | `coloring_01_princess.png` | Princess Genesis waving |
+| ✅ | `coloring_02_castle.png` | Castle with towers and flags |
+| ✅ | `coloring_03_songbird.png` | Songbird on a branch with notes |
+| ✅ | `coloring_04_crown.png` | Royal crown with gems |
+| ✅ | `coloring_05_butterfly.png` | Butterfly and flowers |
+| ✅ | `coloring_06_cupcake.png` | Cupcake with hearts |
+| ✅ | `coloring_07_rainbow.png` | Rainbow, clouds and sun |
+| ✅ | `coloring_08_microphone.png` | Sparkle microphone with stars |
+| ✅ | `coloring_09_bunny.png` | Bunny with a carrot |
+| ✅ | `coloring_10_unicorn.png` | Unicorn face with stars |
 
 ## 5. Audio — `assets/audio/`
 
