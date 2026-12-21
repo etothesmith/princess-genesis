@@ -41,7 +41,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 tools/gemini_voice.py --mode "${{ inputs.mode }}" --voice "${{ inputs.voice }}" \
-            --pitch "${{ inputs.pitch }}" --group "${{ inputs.group }}" --style "${{ inputs.style }}"
+            --pitch "${{ inputs.pitch }}" --group "${{ inputs.group }}" --style "${{ inputs.style }}" \
+            --delay 1.5 --max-minutes 320
       - name: Save to the repo
         if: always()
         run: |

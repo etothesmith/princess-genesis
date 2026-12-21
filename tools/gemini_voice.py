@@ -87,6 +87,7 @@ def main():
     ap.add_argument('--model', default='auto')
     ap.add_argument('--group', default='all', help='only lines in this group, e.g. Stories')
     ap.add_argument('--limit', type=int, default=0, help='stop after this many new clips (0 = no limit)')
+    ap.add_argument('--max-minutes', type=float, default=0, help='stop cleanly (and save) after this many minutes')
     ap.add_argument('--delay', type=float, default=4.5, help='seconds between requests (free tier is ~10-15 per minute)')
     ap.add_argument('--force', action='store_true', help='remake clips that already exist (e.g. after changing voice)')
     a = ap.parse_args()
@@ -116,8 +117,10 @@ def main():
     have = set(idx['keys'])
     todo = [l for l in lines if (a.group == 'all' or l['g'] == a.group) and l['k'] not in have]
     print(f'{len(todo)} lines to make ({len(have)} already done) with voice {a.voice}', flush=True)
-    made = 0
+    made = 0; t_start = time.time()
     for l in todo:
+        if a.max_minutes and time.time() - t_start > a.max_minutes * 60:
+            print('time limit reached, saving progress', flush=True); break
         try:
             (pcm, mime), m = call(key, models, a.voice, style, l['t'])
         except Empty as e:
