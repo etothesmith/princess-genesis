@@ -28,6 +28,8 @@ for (const f of ['js/app.js', 'js/ui.js', ...fs.readdirSync(path.join(ROOT, 'js/
 PG.voiceData.app.WORLDS.forEach(w => add('Home & rewards', w.say));
 add('Home & rewards', 'Hooray! You did it, Princess Genesis!');
 add('Home & rewards', 'You are a superstar!');
+['Flutter, flutter! Hello, butterfly!', 'Tweet tweet! I love to sing with you!', 'Hop, hop, hop! Hee hee!'].forEach(t => add('Home & rewards', t));
+for (let n = 1; n <= PG.STICKERS.length; n++) add('Home & rewards', `You have ${n} stickers! Let's play with them!`);
 PG.STICKERS.forEach(s => { add('Home & rewards', `You earned ${s.name} sticker!`); add('Home & rewards', `You earned ${s.name} sticker! Tap the castle to keep playing!`); });
 add('Home & rewards', 'You are a superstar! Tap the castle to keep playing!');
 add('Stories', 'Tap the big arrow to turn the page!');

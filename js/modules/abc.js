@@ -49,9 +49,9 @@
     root.innerHTML = `<div class="sub-menu">
       <div class="sub-hero">${PG.char('idle_wave', { cls: 'genesis-lg bob' })}</div>
       <div class="sub-grid">
-        <button class="sub-btn" data-a="sounds" style="--c:var(--mint)" aria-label="Letter sounds"><span>🅱️</span><small>🦋</small>${PG.levelBadge('abc_sounds')}</button>
-        <button class="sub-btn" data-a="trace" style="--c:var(--lav)" aria-label="Star tracing"><span>✍️</span><small>⭐</small>${PG.levelBadge('abc_trace')}</button>
-        <button class="sub-btn" data-a="words" style="--c:var(--butter)" aria-label="Word builder"><span>🧰</span><small>🐱</small>${PG.levelBadge('abc_words')}</button>
+        <button class="sub-btn" data-a="sounds" style="--c:var(--mint)" aria-label="Letter sounds"><span>🅱️</span><small>${PG.prop('butterfly', '🦋')}</small>${PG.levelBadge('abc_sounds')}</button>
+        <button class="sub-btn" data-a="trace" style="--c:var(--lav)" aria-label="Star tracing"><span>✍️</span><small>${PG.prop('star', '⭐')}</small>${PG.levelBadge('abc_trace')}</button>
+        <button class="sub-btn" data-a="words" style="--c:var(--butter)" aria-label="Word builder"><span>${PG.prop('chest', '🧰')}</span><small>${PG.prop('kitty', '🐱')}</small>${PG.levelBadge('abc_words')}</button>
       </div></div>`;
     const go = { sounds: soundMatch, trace: tracePicker, words: wordBuilder };
     $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); go[b.dataset.a](root); });

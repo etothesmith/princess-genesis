@@ -7,7 +7,11 @@
     { k: 'castle', e: '🏰', cls: 'scene-castle', say: 'The castle!' },
     { k: 'garden', e: '🌷', cls: 'scene-garden', say: 'The garden!' },
     { k: 'stage', e: '🎤', cls: 'scene-stage', say: 'The starlight stage!' },
-    { k: 'night', e: '🌙', cls: 'scene-tea', say: 'A starry night!' }
+    { k: 'night', e: '🌙', cls: 'scene-tea', say: 'A starry night!' },
+    { k: 'winter', e: '❄️', cls: 'scene-winter', say: 'A snowy winter castle!' },
+    { k: 'sea', e: '🐠', cls: 'scene-sea', say: 'Under the sea!' },
+    { k: 'space', e: '🚀', cls: 'scene-space', say: 'Outer space!' },
+    { k: 'beach', e: '🏖️', cls: 'scene-beach', say: 'The sunny beach!' }
   ];
   const CHIMES = ['C6', 'D6', 'E6', 'G6', 'A6'];
   let selected = null;
@@ -22,8 +26,8 @@
     root.innerHTML = `<div class="sub-menu">
       <div class="sub-hero">${PG.char('celebrate', { cls: 'genesis-lg bob' })}</div>
       <div class="sub-grid">
-        <button class="sub-btn" data-a="stickers" style="--c:var(--butter)" aria-label="Sticker castle"><span>🖼️</span><small>⭐</small></button>
-        <button class="sub-btn" data-a="dress" style="--c:var(--lav)" aria-label="Dress up"><span>👗</span><small>👑</small></button>
+        <button class="sub-btn" data-a="stickers" style="--c:var(--butter)" aria-label="Sticker castle"><span>🖼️</span><small>${PG.prop('star', '⭐')}</small></button>
+        <button class="sub-btn" data-a="dress" style="--c:var(--lav)" aria-label="Dress up"><span>👗</span><small>${PG.prop('crown', '👑')}</small></button>
       </div></div>`;
     $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); (b.dataset.a === 'stickers' ? stickers : dress)(root); });
     PG.app.instruct("It's the Creation Castle! Tap the picture frame to play with your stickers, or the dress to dress up Princess Genesis!", 'studio_menu');

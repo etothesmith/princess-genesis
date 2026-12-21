@@ -18,12 +18,12 @@
     root.innerHTML = `<div class="sub-menu">
       <div class="sub-hero">${PG.char('idle_wave', { cls: 'genesis-lg bob' })}</div>
       <div class="sub-grid six">
-        <button class="sub-btn" data-a="count" style="--c:var(--sky)" aria-label="Counting"><span>🧺</span><small>💎</small>${PG.levelBadge('count_counting')}</button>
-        <button class="sub-btn" data-a="numbers" style="--c:var(--butter)" aria-label="Find the number"><span>🔢</span><small>✨</small>${PG.levelBadge('count_numbers')}</button>
+        <button class="sub-btn" data-a="count" style="--c:var(--sky)" aria-label="Counting"><span>${PG.prop('basket', '🧺')}</span><small>${PG.prop('gem', '💎')}</small>${PG.levelBadge('count_counting')}</button>
+        <button class="sub-btn" data-a="numbers" style="--c:var(--butter)" aria-label="Find the number"><span>🔢</span><small>${PG.prop('star', '✨')}</small>${PG.levelBadge('count_numbers')}</button>
         <button class="sub-btn" data-a="shapes" style="--c:var(--lav)" aria-label="Shapes"><span>🔺</span><small>⭕</small>${PG.levelBadge('count_shapes')}</button>
-        <button class="sub-btn" data-a="colors" style="--c:var(--peach)" aria-label="Colors"><span>🎨</span><small>🍎</small>${PG.levelBadge('count_colors')}</button>
-        <button class="sub-btn" data-a="pattern" style="--c:var(--mint)" aria-label="Patterns"><span>⭐</span><small>💜</small>${PG.levelBadge('count_patterns')}</button>
-        <button class="sub-btn" data-a="memory" style="--c:var(--pink)" aria-label="Memory match"><span>🃏</span><small>🐰</small>${PG.levelBadge('count_memory')}</button>
+        <button class="sub-btn" data-a="colors" style="--c:var(--peach)" aria-label="Colors"><span>🎨</span><small>${PG.prop('flower', '🍎')}</small>${PG.levelBadge('count_colors')}</button>
+        <button class="sub-btn" data-a="pattern" style="--c:var(--mint)" aria-label="Patterns"><span>${PG.prop('star', '⭐')}</span><small>${PG.prop('heart', '💜')}</small>${PG.levelBadge('count_patterns')}</button>
+        <button class="sub-btn" data-a="memory" style="--c:var(--pink)" aria-label="Memory match"><span>🃏</span><small>${PG.prop('bunny', '🐰')}</small>${PG.levelBadge('count_memory')}</button>
       </div></div>`;
     const go = { count: counting, numbers, shapes, colors, pattern, memory };
     $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); go[b.dataset.a](root); });

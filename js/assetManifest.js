@@ -40,7 +40,11 @@ PG.assetManifest = {
     tea_party:   'assets/scenes/story_tea_party.jpg',
     hero:        'assets/scenes/genesis_hero_illustration.jpg',   // splash / title art
     rainbow:     'assets/scenes/story_rainbow_bridge.jpg',
-    bedroom:     'assets/scenes/story_bedroom_night.jpg'
+    bedroom:     'assets/scenes/story_bedroom_night.jpg',
+    winter:      'assets/scenes/winter_castle.jpg',     // home screen Dec–Feb + sticker scene
+    sea:         'assets/scenes/under_the_sea.jpg',
+    space:       'assets/scenes/outer_space.jpg',
+    beach:       'assets/scenes/sunny_beach.jpg'
   },
 
   // Props & stickers — assets/props/  (any missing one uses its emoji/SVG fallback)
@@ -72,7 +76,34 @@ PG.assetManifest = {
     teddy:        'assets/props/teddy_bear.png',
     frog:         'assets/props/frog.png',
     duck:         'assets/props/duck.png',
-    fox:          'assets/props/fox.png'
+    fox:          'assets/props/fox.png',
+    snowman: 'assets/props/snowman.png',
+    penguin: 'assets/props/penguin.png',
+    polarbear: 'assets/props/polar_bear.png',
+    mittens: 'assets/props/mittens.png',
+    cocoa: 'assets/props/hot_cocoa.png',
+    snowflake: 'assets/props/snowflake.png',
+    sled: 'assets/props/sled.png',
+    winterhat: 'assets/props/winter_hat.png',
+    gingerbread: 'assets/props/gingerbread_house.png',
+    fish: 'assets/props/fish.png',
+    octopus: 'assets/props/octopus.png',
+    starfish: 'assets/props/starfish.png',
+    seashell: 'assets/props/seashell.png',
+    turtle: 'assets/props/sea_turtle.png',
+    seahorse: 'assets/props/seahorse.png',
+    crab: 'assets/props/crab.png',
+    jellyfish: 'assets/props/jellyfish.png',
+    dolphin: 'assets/props/dolphin.png',
+    rocket: 'assets/props/rocket.png',
+    planet: 'assets/props/planet.png',
+    alien: 'assets/props/alien_friend.png',
+    shootingstar: 'assets/props/shooting_star.png',
+    strawberry: 'assets/props/strawberry.png',
+    icecream: 'assets/props/ice_cream.png',
+    donut: 'assets/props/donut.png',
+    cookie: 'assets/props/cookie.png',
+    cake: 'assets/props/cake_slice.png'
   },
 
   // Coloring pages — assets/coloring/  (black line art on white, 1024x1024 PNG). Missing pages use built-in line art.

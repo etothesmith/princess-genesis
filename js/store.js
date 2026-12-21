@@ -60,7 +60,16 @@
     { id: 'whale', e: '🐳', name: 'a happy whale' },
     { id: 'genesis_cheer', e: '🎉', prop: 'genesis.celebrate', name: 'a cheering Princess Genesis' },
     { id: 'sun', e: '☀️', name: 'a sunny sun' },
-    { id: 'icecream', e: '🍦', name: 'an ice cream' }
+    { id: 'icecream', e: '🍦', name: 'an ice cream' },
+    { id: 'snowman', e: '⛄', name: 'a jolly snowman' }, { id: 'penguin', e: '🐧', name: 'a baby penguin' }, { id: 'fish', e: '🐠', name: 'a little fish' },
+    { id: 'rocket', e: '🚀', name: 'a rocket ship' }, { id: 'strawberry', e: '🍓', name: 'a strawberry' }, { id: 'polarbear', e: '🐻‍❄️', name: 'a polar bear cub' },
+    { id: 'octopus', e: '🐙', name: 'an octopus' }, { id: 'planet', e: '🪐', name: 'a ringed planet' }, { id: 'cocoa', e: '☕', name: 'a cup of hot cocoa' },
+    { id: 'starfish', e: '⭐', name: 'a starfish' }, { id: 'alien', e: '👽', name: 'a friendly alien' }, { id: 'donut', e: '🍩', name: 'a sprinkle donut' },
+    { id: 'snowflake', e: '❄️', name: 'a sparkly snowflake' }, { id: 'turtle', e: '🐢', name: 'a sea turtle' }, { id: 'shootingstar', e: '🌠', name: 'a shooting star' },
+    { id: 'cookie', e: '🍪', name: 'a cookie' }, { id: 'mittens', e: '🧤', name: 'cozy mittens' }, { id: 'seahorse', e: '🐴', name: 'a seahorse' },
+    { id: 'cake', e: '🍰', name: 'a slice of cake' }, { id: 'sled', e: '🛷', name: 'a little sled' }, { id: 'crab', e: '🦀', name: 'a smiling crab' },
+    { id: 'jellyfish', e: '🪼', name: 'a jellyfish' }, { id: 'winterhat', e: '🧢', name: 'a winter hat' }, { id: 'dolphin', e: '🐬', name: 'a dolphin' },
+    { id: 'seashell', e: '🐚', name: 'a seashell' }, { id: 'gingerbread', e: '🏠', name: 'a gingerbread house' }
   ];
   if (!data.stickers.includes('genesis_wave')) data.stickers.unshift('genesis_wave');
   PG.level = id => PG.store.level(id);

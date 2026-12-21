@@ -12,18 +12,18 @@
   app.instruct = (text, id) => { app.setInstruction(text, id); return PG.audio.say(text, { id }); };
 
   const WORLDS = [
-    { id: 'story', icon: '📖', sub: '🐦', label: 'Storytime', color: 'var(--lav)', say: "Royal Storytime! Let's read a magic story!" },
-    { id: 'stage', icon: '🎤', sub: '🎵', label: 'Sing-Along', color: 'var(--peach)', say: "The Sing-Along Stage! Let's sing together!" },
-    { id: 'abc', icon: '🔤', sub: '🌸', label: 'Sparkle ABCs', color: 'var(--mint)', say: "The Letter Garden! Let's play with letters!" },
-    { id: 'count', icon: '💎', sub: '🔺', label: 'Count & Sort', color: 'var(--sky)', say: "The Counting Castle! Let's count and sort!" },
-    { id: 'studio', icon: '👑', sub: '🎨', label: 'Creation Castle', color: 'var(--butter)', say: "The Creation Castle! Let's make something beautiful!" },
-    { id: 'color', icon: '🖍️', sub: '🌈', label: 'Coloring', color: 'var(--pink)', say: "The Coloring Castle! Let's color a picture!" }
+    { id: 'story', prop: 'songbird', subProp: null, icon: '📖', sub: '🐦', label: 'Storytime', color: 'var(--lav)', say: "Royal Storytime! Let's read a magic story!" },
+    { id: 'stage', prop: 'microphone', subProp: 'note', icon: '🎤', sub: '🎵', label: 'Sing-Along', color: 'var(--peach)', say: "The Sing-Along Stage! Let's sing together!" },
+    { id: 'abc', prop: 'butterfly', subProp: null, icon: '🔤', sub: '🌸', label: 'Sparkle ABCs', color: 'var(--mint)', say: "The Letter Garden! Let's play with letters!" },
+    { id: 'count', prop: 'gem', subProp: 'star', icon: '💎', sub: '🔺', label: 'Count & Sort', color: 'var(--sky)', say: "The Counting Castle! Let's count and sort!" },
+    { id: 'studio', prop: 'crown', subProp: 'wand', icon: '👑', sub: '🎨', label: 'Creation Castle', color: 'var(--butter)', say: "The Creation Castle! Let's make something beautiful!" },
+    { id: 'color', prop: 'rainbow', subProp: 'flower', icon: '🖍️', sub: '🌈', label: 'Coloring', color: 'var(--pink)', say: "The Coloring Castle! Let's color a picture!" }
   ];
 
   app.go = function (name, params = {}) {
     PG.audio.stopSpeech();
     if (current && current.leave) try { current.leave(); } catch (e) {}
-    const root = $('#screen'); root.innerHTML = ''; root.className = 'screen screen-' + name;
+    const root = $('#screen'); root.innerHTML = ''; root.className = 'screen screen-' + name; root.removeAttribute('style');
     window.scrollTo(0, 0);
     $('#homeBtn').classList.toggle('hidden', name === 'hub');
     current = name === 'hub' ? hub : PG.modules[name];
@@ -33,15 +33,23 @@
   /* ------------------------- HUB ------------------------- */
   const hub = {
     render(root) {
-      root.setAttribute('style', PG.sceneBg('castle_hub'));
+      const m = new Date().getMonth(), wintry = PG.store.get().settings.seasonal !== false && (m === 11 || m <= 1) && PG.assetOk['scenes.winter'];
+      root.setAttribute('style', PG.sceneBg(wintry ? 'winter' : 'castle_hub'));
       root.innerHTML = `
         <div class="hub">
           <div class="hub-sky"><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="rainbow-arc"></span></div>
           <div class="hub-castle" aria-hidden="true">${castleSVG()}</div>
+          <div class="hub-life">
+            <span class="drift-cloud" style="top:8%;animation-delay:-8s">${PG.prop('cloud', '☁️')}</span>
+            <span class="drift-cloud" style="top:20%;width:80px;animation-duration:64s;animation-delay:-30s">${PG.prop('cloud', '☁️')}</span>
+            <button class="critter butterfly" data-c="butterfly" aria-label="Butterfly">${PG.prop('butterfly', '🦋')}</button>
+            <button class="critter bird" data-c="bird" aria-label="Songbird">${PG.prop('songbird', '🐦')}</button>
+            <button class="critter bunny" data-c="bunny" aria-label="Bunny">${PG.prop('bunny', '🐰')}</button>
+          </div>
           <div class="hub-hero">${PG.char('idle_wave', { cls: 'genesis-xl bob tappable' })}</div>
           <div class="world-grid">
             ${WORLDS.map((w, i) => `<button class="world-btn float-${i}" data-w="${w.id}" style="--c:${w.color}" aria-label="${w.label}">
-              <span class="world-icon">${w.icon}</span><span class="world-sub">${w.sub}</span><span class="world-label">${w.label}</span></button>`).join('')}
+              <span class="world-icon">${PG.prop(w.prop, w.icon)}</span><span class="world-sub">${w.subProp ? PG.prop(w.subProp, w.sub) : w.sub}</span><span class="world-label">${w.label}</span></button>`).join('')}
           </div>
         </div>`;
       $$('.world-btn', root).forEach(b => b.onclick = async () => {
@@ -50,6 +58,13 @@
         PG.audio.say(w.say, { id: 'hub_' + w.id });
         setTimeout(() => app.go(w.id), 900);
       });
+      // sticker meter (Khan-Kids-style sparkle progress): fills as stickers are collected
+      const st = PG.store.get(), got = st.stickers.length, all = PG.STICKERS.length;
+      root.insertAdjacentHTML('beforeend', `<button class="sticker-meter" aria-label="My stickers"><span class="sm-ring" style="--p:${Math.round(got / all * 100)}"><span>${PG.prop('star', '⭐')}</span></span><span class="sm-count">${got}</span></button>`);
+      $('.sticker-meter', root).onclick = () => { PG.audio.chime(); PG.audio.say(`You have ${got} stickers! Let's play with them!`); setTimeout(() => app.go('studio'), 1200); };
+      const CRIT = { butterfly: ['sparkle', 'Flutter, flutter! Hello, butterfly!'], bird: ['tweet', 'Tweet tweet! I love to sing with you!'], bunny: ['giggle', 'Hop, hop, hop! Hee hee!'] };
+      $$('.critter', root).forEach(c => c.onclick = () => { const [fx, line] = CRIT[c.dataset.c]; PG.audio[fx](); PG.burst(c, 8); c.classList.remove('happy'); void c.offsetWidth; c.classList.add('happy'); PG.audio.say(line); });
+      seasonal(root);
       $('.hub-hero', root).onclick = () => {
         const g = $('.genesis', root); g.classList.remove('wiggle'); void g.offsetWidth; g.classList.add('wiggle');
         PG.audio.giggle(); PG.burst(g, 10);
@@ -58,6 +73,15 @@
       app.instruct("Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!", 'hub_welcome');
     }
   };
+
+  // gentle seasonal touch (Sago-Mini-style): soft snow Dec–Feb, if the grown-up setting allows it
+  function seasonal(root) {
+    const m = new Date().getMonth();
+    if (PG.store.get().settings.seasonal === false || !(m === 11 || m <= 1)) return;
+    const f = document.createElement('div'); f.className = 'snowfall'; f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="left:${(i * 37) % 100}%;font-size:${10 + (i * 7) % 14}px;animation-duration:${9 + (i * 5) % 9}s;animation-delay:-${(i * 3) % 12}s;opacity:${.5 + (i % 4) * .12}">❄</i>`).join('');
+    root.appendChild(f);
+  }
 
   function castleSVG() {
     return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax meet">
