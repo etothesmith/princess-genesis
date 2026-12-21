@@ -21,7 +21,7 @@
     ui: { file: 'sprites_ui_3x3.png', cells: ['play', 'pause', 'replay', 'next', 'note', 'mic', 'confetti', 'home', 'heart'] }
   };
   const SONG_SHEETS = { shapes: ['shapes'], numbers: ['numbers'], letters: ['letters'], phonics: ['phonics1', 'phonics2'], self_esteem: ['self_esteem'], sports: ['sports'] };
-  const BG = { shapes: 'bg_shapes_playroom.png', numbers: 'bg_numbers_parade.png', letters: 'bg_letters_stage.png', phonics: 'bg_phonics_meadow.png', self_esteem: 'bg_self_esteem_rainbow.png', sports: 'bg_sports_field.png' };
+  const BG = { shapes: 'bg_shapes_playroom.jpg', numbers: 'bg_numbers_parade.jpg', letters: 'bg_letters_stage.jpg', phonics: 'bg_phonics_meadow.jpg', self_esteem: 'bg_self_esteem_rainbow.jpg', sports: 'bg_sports_field.jpg' };
   const COVER = { shapes: 'star', numbers: 'drum', letters: 'microphone', phonics: 'apple', self_esteem: 'heart', sports: 'soccer' };
   const EMOJI = {
     circle: '🔵', square: '🟦', triangle: '🔺', star: '⭐', rectangle: '▬', heart: '💜', note: '🎵', sparkle: '✨', buddy: '🙂',
@@ -114,7 +114,7 @@
   const bgOk = {};
   function probeBg(id) {
     if (id in bgOk) return Promise.resolve(bgOk[id]);
-    const stem = BASE + 'backgrounds/' + BG[id].replace(/\.png$/, ''), exts = ['.png', '.jpg', '.jpeg']; let e = 0;
+    const stem = BASE + 'backgrounds/' + BG[id].replace(/\.(png|jpe?g)$/, ''), exts = ['.jpg', '.png', '.jpeg']; let e = 0;
     return new Promise(res => { const i = new Image(); i.onload = () => res(bgOk[id] = i.src); i.onerror = () => { if (++e < exts.length) i.src = stem + exts[e]; else res(bgOk[id] = false); }; i.src = stem + exts[0]; });
   }
   function bgStyle(song) {

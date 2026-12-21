@@ -1,5 +1,7 @@
 # Gemini Asset Prompts — Sing-Along Songs
 
+**Status: all 14 images and 6 tracks are generated and in the app (Dec 20, 2026).** Use these prompts only to redo an image.
+
 Copy each block into Gemini one at a time. Save each image with the **exact filename** shown, into the folder shown.
 `.png` or `.jpg` both work. The app finds the files by name, and nothing in the code needs to change.
 
@@ -156,18 +158,18 @@ These come from the Gemini music player. Save them into `assets/songs/audio/` wi
 
 ## Checklist
 
-- [ ] bg_shapes_playroom
-- [ ] bg_numbers_parade
-- [ ] bg_letters_stage
-- [ ] bg_phonics_meadow
-- [ ] bg_self_esteem_rainbow
-- [ ] bg_sports_field
-- [ ] sprites_shapes_3x3
-- [ ] sprites_numbers_3x3
-- [ ] sprites_letters_3x3
-- [ ] sprites_phonics_A_I
-- [ ] sprites_phonics_J_L
-- [ ] sprites_self_esteem_3x3
-- [ ] sprites_sports_3x3
-- [ ] sprites_ui_3x3
-- [ ] 6 song tracks
+- [x] bg_shapes_playroom
+- [x] bg_numbers_parade
+- [x] bg_letters_stage
+- [x] bg_phonics_meadow
+- [x] bg_self_esteem_rainbow
+- [x] bg_sports_field
+- [x] sprites_shapes_3x3
+- [x] sprites_numbers_3x3
+- [x] sprites_letters_3x3
+- [x] sprites_phonics_A_I
+- [x] sprites_phonics_J_L
+- [x] sprites_self_esteem_3x3
+- [x] sprites_sports_3x3
+- [x] sprites_ui_3x3
+- [x] 6 song tracks
