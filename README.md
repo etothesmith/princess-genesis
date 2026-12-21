@@ -39,3 +39,10 @@ GEMINI_ASSET_SCRIPT.md copy-paste prompts for the remaining Gemini art
 - Settings sit behind the faint ⚙️: hold for 3 seconds, then answer a simple sum.
 - Mic Mode is **off by default**. A grown-up turns it on in settings. It only reads loudness in real time and never records.
 - Respects the device's "reduce motion" setting.
+
+## Sing-Along Songs (new)
+Stage → **Sing-Along Songs** opens six call-and-repeat songs: Shapes, Numbers, Letters, Phonics, Self-Esteem and Sports.
+- Lyrics, timings and animation cues: `assets/songs/songs_data.json`. Readable lyric sheets: `docs/songs/`.
+- Drop the Gemini song tracks into `assets/songs/audio/` (names in the README there). A song without its track plays in **practice mode**: the narrator sings the leader lines over a soft beat and pauses for "Your turn!".
+- Art: follow `GEMINI_ASSET_PROMPTS.md` (6 backgrounds and 8 sprite sheets on #FF00FF). Sheets are chroma-keyed and sliced in the browser.
+- Grown-ups can tap the progress bar to jump within a song.

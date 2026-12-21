@@ -3,12 +3,12 @@
    - Art, fonts, audio: saved copy first (fast, works in the car), fetched and saved the first time they're needed.
    Bump VERSION when you change code. Only this app's own caches (pg-*) are ever cleared,
    because every etothesmith.github.io project shares the same origin. */
-const VERSION = 'pg-v7';
+const VERSION = 'pg-v8';
 const SHELL = [
   './', './index.html', './manifest.json', './css/styles.css',
   './fonts/fredoka-latin-500-normal.woff2', './fonts/fredoka-latin-600-normal.woff2', './fonts/fredoka-latin-700-normal.woff2',
   './js/assetManifest.js', './js/store.js', './js/audio.js', './js/genesis.js', './js/ui.js', './js/app.js',
-  './js/modules/story.js', './js/modules/stage.js', './js/modules/abc.js', './js/modules/count.js', './js/modules/studio.js', './js/modules/coloring.js', './js/modules/voice.js', './assets/audio/voice/lines.json',
+  './js/modules/story.js', './js/modules/stage.js', './js/modules/songs.js', './assets/songs/songs_data.json', './js/modules/abc.js', './js/modules/count.js', './js/modules/studio.js', './js/modules/coloring.js', './js/modules/voice.js', './assets/audio/voice/lines.json',
   './assets/genesis/poses.js', './icons/icon-192.png', './icons/icon-512.png',
   // all Gemini art (auto-listed)
   './assets/coloring/coloring_01_princess.png',
@@ -115,11 +115,12 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pg-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pg-') && k !== VERSION && k !== 'pg-songs').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const isCode = url => /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.endsWith('/');
 self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET') return;
+  const req = e.request; if (req.method !== 'GET' || req.headers.has('range')) return;
+  if (/\/assets\/songs\/audio\//.test(req.url)) return; // song tracks: the app keeps its own full copy (pg-songs)
   const url = new URL(req.url); if (url.origin !== location.origin) return;
   const save = res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; };
   if (isCode(url) || req.mode === 'navigate') {

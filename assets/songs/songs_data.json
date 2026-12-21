@@ -1,0 +1,1172 @@
+[
+ {
+  "id": "shapes",
+  "trackNumber": 1,
+  "title": "Spin and Pop",
+  "subtitle": "The Shape-Shifter Hop",
+  "topic": "Shapes",
+  "genre": "Children's Educational Pop (Ukulele & Handclap)",
+  "bpm": 115,
+  "durationSec": 67,
+  "audioFile": "assets/songs/audio/01_shapes_spin_and_pop.mp3",
+  "themeColor": "#A8D8EA",
+  "accentColor": "#FCE38A",
+  "visualAssetsNeeded": {
+   "background": "bg_shapes_playroom.png (1:1 or 16:9 pastel storybook playroom/meadow with calm bottom third)",
+   "spriteSheet": "sprites_shapes_3x3.png (on #FF00FF magenta: smiling circle, square, triangle, star, musical notes, bouncing mascot)"
+  },
+  "sections": [
+   {
+    "id": "A0",
+    "label": "Intro",
+    "startSec": 0.0,
+    "endSec": 4.2,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Are you ready to move and find some shapes?",
+      "cue": "bounce"
+     },
+     {
+      "speaker": "leader",
+      "text": "Let's go!",
+      "cue": "cheer"
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Chorus",
+    "startSec": 4.2,
+    "endSec": 12.5,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Look around, what do you see?",
+      "cue": "look_around"
+     },
+     {
+      "speaker": "all",
+      "text": "Shapes are hiding—hop with me!",
+      "cue": "hop"
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "label": "Verse 1 — Circle & Square",
+    "startSec": 12.5,
+    "endSec": 29.2,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Round and round, it never stops!",
+      "cue": "show_circle"
+     },
+     {
+      "speaker": "kids",
+      "text": "Round and round, it never stops!",
+      "cue": "repeat_circle"
+     },
+     {
+      "speaker": "leader",
+      "text": "That's a CIRCLE—spin and pop!",
+      "cue": "spin_circle"
+     },
+     {
+      "speaker": "kids",
+      "text": "That's a CIRCLE—spin and pop!",
+      "cue": "pop_circle"
+     },
+     {
+      "speaker": "leader",
+      "text": "Four equal sides, one-two-three-four!",
+      "cue": "show_square"
+     },
+     {
+      "speaker": "kids",
+      "text": "Four equal sides, one-two-three-four!",
+      "cue": "repeat_square"
+     },
+     {
+      "speaker": "leader",
+      "text": "That's a SQUARE—jump on the floor!",
+      "cue": "jump_square"
+     },
+     {
+      "speaker": "kids",
+      "text": "That's a SQUARE—jump on the floor!",
+      "cue": "bounce_square"
+     }
+    ]
+   },
+   {
+    "id": "B3",
+    "label": "Chorus",
+    "startSec": 29.2,
+    "endSec": 37.6,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Look around, what do you see?",
+      "cue": "look_around"
+     },
+     {
+      "speaker": "all",
+      "text": "Shapes are hiding—hop with me!",
+      "cue": "hop"
+     }
+    ]
+   },
+   {
+    "id": "C4",
+    "label": "Verse 2 — Triangle & Star",
+    "startSec": 37.6,
+    "endSec": 54.3,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Three pointy corners, sharp and neat!",
+      "cue": "show_triangle"
+     },
+     {
+      "speaker": "kids",
+      "text": "Three pointy corners, sharp and neat!",
+      "cue": "repeat_triangle"
+     },
+     {
+      "speaker": "leader",
+      "text": "TRIANGLE—stomp your feet!",
+      "cue": "stomp_triangle"
+     },
+     {
+      "speaker": "kids",
+      "text": "TRIANGLE—stomp your feet!",
+      "cue": "stomp_triangle"
+     },
+     {
+      "speaker": "leader",
+      "text": "Five bright points up in the sky!",
+      "cue": "show_star"
+     },
+     {
+      "speaker": "kids",
+      "text": "Five bright points up in the sky!",
+      "cue": "repeat_star"
+     },
+     {
+      "speaker": "leader",
+      "text": "Twinkle STAR—reach up high!",
+      "cue": "sparkle_star"
+     },
+     {
+      "speaker": "kids",
+      "text": "Twinkle STAR—reach up high!",
+      "cue": "sparkle_star"
+     }
+    ]
+   },
+   {
+    "id": "B5",
+    "label": "Final Chorus",
+    "startSec": 54.3,
+    "endSec": 62.6,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Look around, what do you see?",
+      "cue": "look_around"
+     },
+     {
+      "speaker": "all",
+      "text": "Shapes are hiding—hop with me!",
+      "cue": "hop"
+     }
+    ]
+   },
+   {
+    "id": "D6",
+    "label": "Outro",
+    "startSec": 62.6,
+    "endSec": 67.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Circle, square, triangle, star—",
+      "cue": "show_all_shapes"
+     },
+     {
+      "speaker": "all",
+      "text": "Shapes are everywhere we are! Yay!",
+      "cue": "confetti"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "numbers",
+  "trackNumber": 2,
+  "title": "The Count Along Parade",
+  "subtitle": "March to Ten!",
+  "topic": "Numbers",
+  "genre": "Children's Marching Band Pop",
+  "bpm": 110,
+  "durationSec": 60,
+  "audioFile": "assets/songs/audio/02_numbers_count_along_parade.mp3",
+  "themeColor": "#B8E0D2",
+  "accentColor": "#FFD6A5",
+  "visualAssetsNeeded": {
+   "background": "bg_numbers_parade.png (pastel sunny park path with bunting flags and calm bottom third)",
+   "spriteSheet": "sprites_numbers_parade.png (on #FF00FF magenta: toy snare drum, trumpet, marching mascot, pastel numbers 1-10 badges, clapping hands)"
+  },
+  "sections": [
+   {
+    "id": "A0",
+    "label": "Intro",
+    "startSec": 0.0,
+    "endSec": 10.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Feet up! Hands up! Let's march and count!",
+      "cue": "march_start"
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Verse 1 — 1 to 5",
+    "startSec": 10.0,
+    "endSec": 25.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "One, two, three—clap with me!",
+      "cue": "count_1_2_3"
+     },
+     {
+      "speaker": "kids",
+      "text": "One, two, three—clap with me!",
+      "cue": "clap_1_2_3"
+     },
+     {
+      "speaker": "leader",
+      "text": "Four and five—feel alive!",
+      "cue": "count_4_5"
+     },
+     {
+      "speaker": "kids",
+      "text": "Four and five—feel alive!",
+      "cue": "jump_4_5"
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "label": "Chorus — High Five",
+    "startSec": 25.0,
+    "endSec": 35.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Show me five fingers in the air!",
+      "cue": "show_hand"
+     },
+     {
+      "speaker": "kids",
+      "text": "One! Two! Three! Four! Five!",
+      "cue": "pop_1_to_5"
+     }
+    ]
+   },
+   {
+    "id": "B3",
+    "label": "Verse 2 — 6 to 10",
+    "startSec": 35.0,
+    "endSec": 50.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Six, seven, eight—you're doing great!",
+      "cue": "count_6_7_8"
+     },
+     {
+      "speaker": "kids",
+      "text": "Six, seven, eight—you're doing great!",
+      "cue": "march_6_7_8"
+     },
+     {
+      "speaker": "leader",
+      "text": "Nine and ten—let's jump again!",
+      "cue": "count_9_10"
+     },
+     {
+      "speaker": "kids",
+      "text": "Nine and ten—let's jump again!",
+      "cue": "jump_9_10"
+     }
+    ]
+   },
+   {
+    "id": "D4",
+    "label": "Outro — Count & Freeze",
+    "startSec": 50.0,
+    "endSec": 60.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Count all the way from one to ten!",
+      "cue": "parade_finale"
+     },
+     {
+      "speaker": "all",
+      "text": "1, 2, 3, 4, 5—",
+      "cue": "rapid_1_5"
+     },
+     {
+      "speaker": "all",
+      "text": "6, 7, 8, 9, TEN!",
+      "cue": "rapid_6_10"
+     },
+     {
+      "speaker": "all",
+      "text": "Freeze!",
+      "cue": "freeze_pose"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "letters",
+  "trackNumber": 3,
+  "title": "The Letter Parade",
+  "subtitle": "The Alphabet Groove",
+  "topic": "Letters",
+  "genre": "Motown Soul Pop",
+  "bpm": 120,
+  "durationSec": 64,
+  "audioFile": "assets/songs/audio/03_letters_letter_parade.mp3",
+  "themeColor": "#D4C1EC",
+  "accentColor": "#FFDFD3",
+  "visualAssetsNeeded": {
+   "background": "bg_letters_stage.png (pastel retro groove stage with soft stars, warm spotlights, calm bottom third)",
+   "spriteSheet": "sprites_letters_groove.png (on #FF00FF magenta: retro microphone, musical notes, alphabet blocks, dancing character, clapping sparkles)"
+  },
+  "sections": [
+   {
+    "id": "A0",
+    "label": "Hook",
+    "startSec": 0.0,
+    "endSec": 8.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "A-B-C, groove with me! Letters help us read, you'll see!",
+      "cue": "groove_intro"
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Alphabet Call & Repeat",
+    "startSec": 8.0,
+    "endSec": 40.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "A - B - C - D!",
+      "cue": "letters_A_D"
+     },
+     {
+      "speaker": "kids",
+      "text": "A - B - C - D!",
+      "cue": "letters_A_D_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "E - F - G! (Clap, clap!)",
+      "cue": "letters_E_G"
+     },
+     {
+      "speaker": "kids",
+      "text": "E - F - G! (Clap, clap!)",
+      "cue": "letters_E_G_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "H - I - J - K!",
+      "cue": "letters_H_K"
+     },
+     {
+      "speaker": "kids",
+      "text": "H - I - J - K!",
+      "cue": "letters_H_K_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "L - M - N - O - P!",
+      "cue": "letters_L_P"
+     },
+     {
+      "speaker": "kids",
+      "text": "L - M - N - O - P!",
+      "cue": "letters_L_P_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "Q - R - S!",
+      "cue": "letters_Q_S"
+     },
+     {
+      "speaker": "kids",
+      "text": "Q - R - S!",
+      "cue": "letters_Q_S_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "T - U - V!",
+      "cue": "letters_T_V"
+     },
+     {
+      "speaker": "kids",
+      "text": "T - U - V!",
+      "cue": "letters_T_V_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "W - X!",
+      "cue": "letters_W_X"
+     },
+     {
+      "speaker": "kids",
+      "text": "W - X!",
+      "cue": "letters_W_X_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "Y and Z!",
+      "cue": "letters_Y_Z"
+     },
+     {
+      "speaker": "kids",
+      "text": "Y and Z!",
+      "cue": "letters_Y_Z_echo"
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "label": "Groove Reprise",
+    "startSec": 40.0,
+    "endSec": 48.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "A - B - C - D!",
+      "cue": "letters_A_D"
+     },
+     {
+      "speaker": "kids",
+      "text": "A - B - C - D!",
+      "cue": "letters_A_D_echo"
+     },
+     {
+      "speaker": "leader",
+      "text": "E - F - G! (Clap, clap!)",
+      "cue": "letters_E_G"
+     },
+     {
+      "speaker": "kids",
+      "text": "E - F - G! (Clap, clap!)",
+      "cue": "letters_E_G_echo"
+     }
+    ]
+   },
+   {
+    "id": "D3",
+    "label": "Outro",
+    "startSec": 48.0,
+    "endSec": 64.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Now we sang our A-B-Cs— Next time won't you groove with me? Yeah!",
+      "cue": "confetti"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "phonics",
+  "trackNumber": 4,
+  "title": "Stomp and Say",
+  "subtitle": "The Sound-It-Out Stomp (Extended Clear Edition)",
+  "topic": "Phonics",
+  "genre": "Children's Acoustic Folk-Pop (Banjo & Guitar)",
+  "bpm": 110,
+  "durationSec": 105,
+  "audioFile": "assets/songs/audio/04_phonics_stomp_and_say.mp3",
+  "themeColor": "#FCE38A",
+  "accentColor": "#B8E0D2",
+  "visualAssetsNeeded": {
+   "background": "bg_phonics_meadow.png (sunny outdoor circle-time meadow with pastel barn/trees and calm bottom third)",
+   "spriteSheet": "sprites_phonics_A_L.png (two 3x3 sheets on #FF00FF magenta: Apple, Bear, Cat, Dog, Egg, Fish, Goat, Hat, Igloo, Jam, Kite, Lion)"
+  },
+  "sections": [
+   {
+    "id": "A0",
+    "label": "Intro",
+    "startSec": 0.0,
+    "endSec": 7.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Let's play the Phonics game!",
+      "cue": "intro_wave"
+     },
+     {
+      "speaker": "leader",
+      "text": "Ready? Here we go!",
+      "cue": "stomp_ready"
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Chorus",
+    "startSec": 7.0,
+    "endSec": 22.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Every letter has a sound!",
+      "cue": "sound_wave"
+     },
+     {
+      "speaker": "all",
+      "text": "Stomp your boots and pass it round!",
+      "cue": "boot_stomp"
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "label": "Verse 1 — A to D",
+    "startSec": 22.0,
+    "endSec": 48.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "A says /a/ /a/ Apple!",
+      "cue": "show_apple"
+     },
+     {
+      "speaker": "kids",
+      "text": "/a/ /a/ Apple!",
+      "cue": "bounce_apple"
+     },
+     {
+      "speaker": "leader",
+      "text": "B says /b/ /b/ Bear!",
+      "cue": "show_bear"
+     },
+     {
+      "speaker": "kids",
+      "text": "/b/ /b/ Bear!",
+      "cue": "bounce_bear"
+     },
+     {
+      "speaker": "leader",
+      "text": "C says /k/ /k/ Cat!",
+      "cue": "show_cat"
+     },
+     {
+      "speaker": "kids",
+      "text": "/k/ /k/ Cat!",
+      "cue": "bounce_cat"
+     },
+     {
+      "speaker": "leader",
+      "text": "D says /d/ /d/ Dog!",
+      "cue": "show_dog"
+     },
+     {
+      "speaker": "kids",
+      "text": "/d/ /d/ Dog!",
+      "cue": "bounce_dog"
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "label": "Verse 2 — E to H",
+    "startSec": 48.0,
+    "endSec": 74.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "E says /e/ /e/ Egg!",
+      "cue": "show_egg"
+     },
+     {
+      "speaker": "kids",
+      "text": "/e/ /e/ Egg!",
+      "cue": "bounce_egg"
+     },
+     {
+      "speaker": "leader",
+      "text": "F says /f/ /f/ Fish!",
+      "cue": "show_fish"
+     },
+     {
+      "speaker": "kids",
+      "text": "/f/ /f/ Fish!",
+      "cue": "bounce_fish"
+     },
+     {
+      "speaker": "leader",
+      "text": "G says /g/ /g/ Goat!",
+      "cue": "show_goat"
+     },
+     {
+      "speaker": "kids",
+      "text": "/g/ /g/ Goat!",
+      "cue": "bounce_goat"
+     },
+     {
+      "speaker": "leader",
+      "text": "H says /h/ /h/ Hat!",
+      "cue": "show_hat"
+     },
+     {
+      "speaker": "kids",
+      "text": "/h/ /h/ Hat!",
+      "cue": "bounce_hat"
+     }
+    ]
+   },
+   {
+    "id": "C4",
+    "label": "Verse 3 — I to L",
+    "startSec": 74.0,
+    "endSec": 98.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "I says /i/ /i/ Igloo!",
+      "cue": "show_igloo"
+     },
+     {
+      "speaker": "kids",
+      "text": "/i/ /i/ Igloo!",
+      "cue": "bounce_igloo"
+     },
+     {
+      "speaker": "leader",
+      "text": "J says /j/ /j/ Jam!",
+      "cue": "show_jam"
+     },
+     {
+      "speaker": "kids",
+      "text": "/j/ /j/ Jam!",
+      "cue": "bounce_jam"
+     },
+     {
+      "speaker": "leader",
+      "text": "K says /k/ /k/ Kite!",
+      "cue": "show_kite"
+     },
+     {
+      "speaker": "kids",
+      "text": "/k/ /k/ Kite!",
+      "cue": "bounce_kite"
+     },
+     {
+      "speaker": "leader",
+      "text": "L says /l/ /l/ Lion!",
+      "cue": "show_lion"
+     },
+     {
+      "speaker": "kids",
+      "text": "/l/ /l/ Lion!",
+      "cue": "bounce_lion"
+     }
+    ]
+   },
+   {
+    "id": "D5",
+    "label": "Outro",
+    "startSec": 98.0,
+    "endSec": 105.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Every letter has a sound!",
+      "cue": "sound_wave"
+     },
+     {
+      "speaker": "leader",
+      "text": "Great job everybody! See you next time!",
+      "cue": "confetti"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "self_esteem",
+  "trackNumber": 5,
+  "title": "One Of A Kind",
+  "subtitle": "I Am Amazing!",
+  "topic": "Self-Esteem",
+  "genre": "Upbeat Kid-Hop (808s & Bright Synths)",
+  "bpm": 105,
+  "durationSec": 64,
+  "audioFile": "assets/songs/audio/05_self_esteem_one_of_a_kind.mp3",
+  "themeColor": "#FFB5C2",
+  "accentColor": "#D4C1EC",
+  "visualAssetsNeeded": {
+   "background": "bg_self_esteem_rainbow.png (pastel rainbow sky with fluffy clouds, golden sparkles, calm bottom third)",
+   "spriteSheet": "sprites_self_esteem_3x3.png (on #FF00FF magenta: glowing heart, golden crown, smiling sun, superhero cape badge, shining star, rainbow, trophy, lightbulb brain, happy hug icon)"
+  },
+  "sections": [
+   {
+    "id": "A0",
+    "label": "Intro",
+    "startSec": 0.0,
+    "endSec": 4.6,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Yeah! Uh-huh! Get ready to feel good!",
+      "cue": "hype_intro"
+     },
+     {
+      "speaker": "leader",
+      "text": "Stand up tall, let me hear you!",
+      "cue": "stand_tall"
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Chorus",
+    "startSec": 4.6,
+    "endSec": 13.7,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Hand on my heart, big smile on my face,",
+      "cue": "glowing_heart"
+     },
+     {
+      "speaker": "all",
+      "text": "I bring magic to every place!",
+      "cue": "magic_sparkles"
+     }
+    ]
+   },
+   {
+    "id": "B2",
+    "label": "Verse 1 — Smart & Kind",
+    "startSec": 13.7,
+    "endSec": 27.4,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "I am smart!",
+      "cue": "badge_smart"
+     },
+     {
+      "speaker": "kids",
+      "text": "I am smart!",
+      "cue": "badge_smart_pop"
+     },
+     {
+      "speaker": "leader",
+      "text": "I am kind!",
+      "cue": "badge_kind"
+     },
+     {
+      "speaker": "kids",
+      "text": "I am kind!",
+      "cue": "badge_kind_pop"
+     },
+     {
+      "speaker": "leader",
+      "text": "I have a bright and growing mind!",
+      "cue": "growing_mind"
+     },
+     {
+      "speaker": "kids",
+      "text": "I have a bright and growing mind!",
+      "cue": "growing_mind_pop"
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "label": "Verse 2 — Brave & Strong",
+    "startSec": 27.4,
+    "endSec": 41.1,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "I am brave!",
+      "cue": "badge_brave"
+     },
+     {
+      "speaker": "kids",
+      "text": "I am brave!",
+      "cue": "badge_brave_pop"
+     },
+     {
+      "speaker": "leader",
+      "text": "I am strong!",
+      "cue": "badge_strong"
+     },
+     {
+      "speaker": "kids",
+      "text": "I am strong!",
+      "cue": "badge_strong_pop"
+     },
+     {
+      "speaker": "leader",
+      "text": "I can try again if I get it wrong!",
+      "cue": "try_again"
+     },
+     {
+      "speaker": "kids",
+      "text": "I can try again if I get it wrong!",
+      "cue": "try_again_pop"
+     }
+    ]
+   },
+   {
+    "id": "D4",
+    "label": "Bridge",
+    "startSec": 41.1,
+    "endSec": 50.3,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "I'm unique, one of a kind!",
+      "cue": "golden_crown"
+     },
+     {
+      "speaker": "leader",
+      "text": "That's the beauty that I find!",
+      "cue": "rainbow_arc"
+     }
+    ]
+   },
+   {
+    "id": "E5",
+    "label": "Outro",
+    "startSec": 50.3,
+    "endSec": 64.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Who's amazing?",
+      "cue": "point_self"
+     },
+     {
+      "speaker": "kids",
+      "text": "I am!",
+      "cue": "star_burst"
+     },
+     {
+      "speaker": "leader",
+      "text": "Who's amazing?",
+      "cue": "point_friend"
+     },
+     {
+      "speaker": "kids",
+      "text": "You are!",
+      "cue": "star_burst"
+     },
+     {
+      "speaker": "all",
+      "text": "Give yourself a big hug—you're a shining star!",
+      "cue": "big_hug_confetti"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sports",
+  "trackNumber": 6,
+  "title": "Good Game, High Five",
+  "subtitle": "Let's Play Ball!",
+  "topic": "Sports",
+  "genre": "High-Energy Stadium Cheer Kid-Pop",
+  "bpm": 125,
+  "durationSec": 126.0,
+  "audioFile": "assets/songs/audio/06_sports_good_game_high_five.mp3",
+  "themeColor": "#A8E6CF",
+  "accentColor": "#FFD3B6",
+  "visualAssetsNeeded": {
+   "background": "bg_sports_field.png (pastel sunny sports field & stadium bleachers with soft pennants and calm bottom third)",
+   "spriteSheet": "sprites_sports_3x3.png (on #FF00FF magenta: smiling soccer ball, basketball, baseball & bat, running sneaker, swim goggles, gold trophy, whistle, foam finger, high-five hands)"
+  },
+  "sections": [
+   {
+    "id": "A0",
+    "label": "Intro",
+    "startSec": 0.0,
+    "endSec": 8.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Let's go! Are you ready to play? Get on your feet! High five!",
+      "cue": "stadium_hype"
+     },
+     {
+      "speaker": "kids",
+      "text": "Let's go, let's play! Hooray!",
+      "cue": "cheer"
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Chorus",
+    "startSec": 8.0,
+    "endSec": 24.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Stretch it out, get ready to play! Move your body the sporty way!",
+      "cue": "stretch_move"
+     },
+     {
+      "speaker": "all",
+      "text": "It's time to jump, it's time to run, playing sports is so much fun!",
+      "cue": "jump_run"
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "label": "Verse 1 — Soccer & Basketball",
+    "startSec": 24.0,
+    "endSec": 40.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Soccer! Kick it left, kick it right!",
+      "cue": "show_soccer"
+     },
+     {
+      "speaker": "kids",
+      "text": "Kick it left, kick it right!",
+      "cue": "kick_soccer"
+     },
+     {
+      "speaker": "leader",
+      "text": "Watch the ball, keep it in sight!",
+      "cue": "track_soccer"
+     },
+     {
+      "speaker": "kids",
+      "text": "Watch the ball, keep it in sight!",
+      "cue": "track_soccer"
+     },
+     {
+      "speaker": "leader",
+      "text": "Basketball! Bounce it low, shoot it high!",
+      "cue": "show_basketball"
+     },
+     {
+      "speaker": "kids",
+      "text": "Bounce it low, shoot it high!",
+      "cue": "shoot_basketball"
+     },
+     {
+      "speaker": "leader",
+      "text": "Watch that ball go to the sky!",
+      "cue": "swish_basketball"
+     },
+     {
+      "speaker": "kids",
+      "text": "Watch that ball go to the sky!",
+      "cue": "swish_basketball"
+     }
+    ]
+   },
+   {
+    "id": "D3",
+    "label": "Dance & Stretch Break",
+    "startSec": 40.0,
+    "endSec": 56.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "(Instrumental Dance Break — Jump, wiggle, and cheer!)",
+      "cue": "dance_break"
+     }
+    ]
+   },
+   {
+    "id": "B4",
+    "label": "Chorus",
+    "startSec": 56.0,
+    "endSec": 72.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Stretch it out, get ready to play! Move your body the sporty way!",
+      "cue": "stretch_move"
+     },
+     {
+      "speaker": "all",
+      "text": "It's time to jump, it's time to run, playing sports is so much fun!",
+      "cue": "jump_run"
+     }
+    ]
+   },
+   {
+    "id": "C5",
+    "label": "Verse 2 — Baseball & Track",
+    "startSec": 72.0,
+    "endSec": 88.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Baseball! Swing the bat—WHOOSH!—home run!",
+      "cue": "show_baseball"
+     },
+     {
+      "speaker": "kids",
+      "text": "Swing the bat—WHOOSH!—home run!",
+      "cue": "swing_baseball"
+     },
+     {
+      "speaker": "leader",
+      "text": "Running fast, having fun!",
+      "cue": "run_bases"
+     },
+     {
+      "speaker": "kids",
+      "text": "Running fast, having fun!",
+      "cue": "run_bases"
+     },
+     {
+      "speaker": "leader",
+      "text": "Track! Run in place—fast, fast, go!",
+      "cue": "show_track"
+     },
+     {
+      "speaker": "kids",
+      "text": "Run in place—fast, fast, go!",
+      "cue": "sprint_place"
+     },
+     {
+      "speaker": "leader",
+      "text": "Pumping arms, nice and slow!",
+      "cue": "pump_arms"
+     },
+     {
+      "speaker": "kids",
+      "text": "Pumping arms, nice and slow!",
+      "cue": "pump_arms"
+     }
+    ]
+   },
+   {
+    "id": "E6",
+    "label": "Bridge — Swimming & Teamwork",
+    "startSec": 88.0,
+    "endSec": 104.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Swimming! Big arm strokes—splash, splash, go!",
+      "cue": "show_swimming"
+     },
+     {
+      "speaker": "kids",
+      "text": "Big arm strokes—splash, splash, go!",
+      "cue": "swim_splash"
+     },
+     {
+      "speaker": "leader",
+      "text": "Cooling down, nice and slow.",
+      "cue": "cool_down"
+     },
+     {
+      "speaker": "kids",
+      "text": "Cooling down, nice and slow.",
+      "cue": "cool_down"
+     },
+     {
+      "speaker": "leader",
+      "text": "Teamwork is the best of all!",
+      "cue": "team_huddle"
+     },
+     {
+      "speaker": "kids",
+      "text": "Teamwork is the best of all!",
+      "cue": "team_huddle"
+     },
+     {
+      "speaker": "leader",
+      "text": "Pass the ball, have a ball!",
+      "cue": "pass_ball"
+     },
+     {
+      "speaker": "kids",
+      "text": "Pass the ball, have a ball!",
+      "cue": "pass_ball"
+     }
+    ]
+   },
+   {
+    "id": "B7",
+    "label": "Final Chorus",
+    "startSec": 104.0,
+    "endSec": 120.0,
+    "lines": [
+     {
+      "speaker": "all",
+      "text": "Stretch it out, get ready to play! Move your body the sporty way!",
+      "cue": "stretch_move"
+     },
+     {
+      "speaker": "all",
+      "text": "It's time to jump, it's time to run, playing sports is so much fun!",
+      "cue": "jump_run"
+     }
+    ]
+   },
+   {
+    "id": "F8",
+    "label": "Outro — Good Game!",
+    "startSec": 120.0,
+    "endSec": 126.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Win or lose, what do we say?",
+      "cue": "high_five_ready"
+     },
+     {
+      "speaker": "kids",
+      "text": "GOOD GAME! High-five, hooray!",
+      "cue": "high_five_confetti"
+     },
+     {
+      "speaker": "all",
+      "text": "Yeah! Good game! We did it!",
+      "cue": "trophy_celebration"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -56,12 +56,14 @@
     root.setAttribute('style', PG.sceneBg('stage'));
     root.innerHTML = stageHTML(`
       <div class="stage-hero">${PG.char('singing', { cls: 'genesis-lg bob tappable' })}</div>
+      <button class="stage-songs-btn pop-in" aria-label="Sing-along songs"><span class="ssb-art">${PG.prop('note', '🎶')}</span><span>Sing-Along Songs<small>Shapes · Numbers · ABCs · Phonics · Me · Sports</small></span></button>
       <div class="song-menu">${PG.SONGS.map((s, i) => `<button class="song-btn pop-in" data-i="${i}" style="--c:${s.color}" aria-label="${s.title}">
         <span class="song-icon">${s.icon}</span>${PG.store.get().completed[s.id] ? '<span class="book-star">⭐</span>' : ''}<span class="song-title">${s.title}</span></button>`).join('')}</div>
       ${instrumentsHTML()}`);
     wireInstruments(root);
     $$('.song-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); playSong(root, PG.SONGS[+b.dataset.i]); });
     $('.stage-hero', root).onclick = () => heroTap(root);
+    $('.stage-songs-btn', root).onclick = () => { A.sparkle(); PG.burst($('.stage-songs-btn', root), 12); PG.app.go('songs'); };
     PG.app.instruct("It's the Sing-Along Stage! Pick a song, and let's sing together! You can tap the instruments too!", 'stage_menu');
   }
 
