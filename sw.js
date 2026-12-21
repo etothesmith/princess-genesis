@@ -107,6 +107,7 @@ const SHELL = [
   './assets/scenes/story_rainbow_bridge.jpg',
   './assets/scenes/story_tea_party.jpg',
   './assets/scenes/sunny_beach.jpg',
+  './assets/scenes/under_the_sea.jpg',
   './assets/scenes/winter_castle.jpg'
 ];
 self.addEventListener('install', e => {
