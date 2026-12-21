@@ -1,0 +1,110 @@
+{
+ "friends": [
+  { "id": "ollie", "name": "Ollie the Owl", "short": "Ollie", "e": "🦉", "color": "#A9D6F5", "game": "opposites", "title": "Opposites",
+    "hello": "Hoo hoo! I'm Ollie the Owl. I love opposites! Big and small, up and down. Let's learn them together!" },
+  { "id": "pip", "name": "Pip the Penguin", "short": "Pip", "e": "🐧", "color": "#FFE08A", "game": "bubbles", "title": "Bubble Pop",
+    "hello": "Hi hi! I'm Pip the Penguin! I made lots of bubbles. Let's pop them together!" },
+  { "id": "benny", "name": "Benny the Bear", "short": "Benny", "e": "🐻", "color": "#E2C2A4", "game": "sounds", "title": "Who Says That?",
+    "hello": "Hello, friend! I'm Benny the Bear. Listen carefully. Can you guess who makes each sound?" },
+  { "id": "daisy", "name": "Daisy the Duck", "short": "Daisy", "e": "🐥", "color": "#FFF1A8", "game": "body", "title": "Daisy Says",
+    "hello": "Quack quack! I'm Daisy the Duck. Let's play Daisy Says! Wiggle, wiggle!" },
+  { "id": "fifi", "name": "Fifi the Fox", "short": "Fifi", "e": "🦊", "color": "#FFC9A8", "game": "puzzle", "title": "Puzzles",
+    "hello": "Hi! I'm Fifi the Fox. My puzzles got all mixed up! Can you help me put them back together?" },
+  { "id": "gigi", "name": "Gigi the Giraffe", "short": "Gigi", "e": "🦒", "color": "#FFE7B8", "game": "sizes", "title": "Small and Big",
+    "hello": "Hello down there! I'm Gigi the Giraffe. I'm very tall! Let's find what's small and what's big!" },
+  { "id": "leo", "name": "Leo the Lion", "short": "Leo", "e": "🦁", "color": "#F7D774", "game": "feelings", "title": "Feelings",
+    "hello": "Roar! I'm Leo the Lion. Sometimes I feel happy, and sometimes I feel sad. Let's talk about feelings!" },
+  { "id": "ellie", "name": "Ellie the Elephant", "short": "Ellie", "e": "🐘", "color": "#DCD0F7", "game": "missing", "title": "What's Missing?",
+    "hello": "Toot toot! I'm Ellie the Elephant. Elephants remember everything! Look carefully and find what's missing!" },
+  { "id": "tico", "name": "Tico the Turtle", "short": "Tico", "e": "🐢", "color": "#B6EBD3", "game": "weather", "title": "Weather Wear",
+    "hello": "Hi there! I'm Tico the Turtle. I want to go outside! Can you help me get ready for the weather?" }
+ ],
+
+ "opposites": [
+  { "word": ["big", "small"], "a": "🐘", "b": "🐭", "an": "the elephant", "bn": "the mouse" },
+  { "word": ["hot", "cold"], "a": "☀️", "b": "🧊", "an": "the sun", "bn": "the ice" },
+  { "word": ["fast", "slow"], "a": "🚀", "b": "🐌", "an": "the rocket", "bn": "the snail" },
+  { "word": ["happy", "sad"], "a": "😊", "b": "😢", "an": "the smiling face", "bn": "the crying face" },
+  { "word": ["day", "night"], "a": "🌞", "b": "🌙", "an": "the sun", "bn": "the moon" },
+  { "word": ["tall", "short"], "a": "🦒", "b": "🐧", "an": "the giraffe", "bn": "the penguin" },
+  { "word": ["up", "down"], "a": "🎈", "b": "⚓", "an": "the balloon", "bn": "the anchor" },
+  { "word": ["loud", "quiet"], "a": "🥁", "b": "🤫", "an": "the drum", "bn": "shhh" },
+  { "word": ["wet", "dry"], "a": "🌧️", "b": "🏜️", "an": "the rain", "bn": "the sand" },
+  { "word": ["open", "closed"], "a": "📖", "b": "📕", "an": "the open book", "bn": "the closed book" },
+  { "word": ["awake", "asleep"], "a": "🐓", "b": "😴", "an": "the rooster", "bn": "the sleepy face" },
+  { "word": ["full", "empty"], "a": "🍯", "b": "🫙", "an": "the honey pot", "bn": "the empty jar" }
+ ],
+
+ "bubbles": {
+  "colors": [["red", "#F4A3A3"], ["blue", "#9CC8F0"], ["yellow", "#FFE08A"], ["green", "#A8E2B8"], ["purple", "#C9B6F2"], ["orange", "#FFC08A"], ["pink", "#F9C6D8"]],
+  "numbers": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+  "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "M", "O", "P", "S", "T"]
+ },
+
+ "sounds": [
+  { "e": "🐄", "n": "cow", "s": "Moo! Moo!" }, { "e": "🐶", "n": "dog", "s": "Woof! Woof!" }, { "e": "🐱", "n": "cat", "s": "Meow! Meow!" },
+  { "e": "🦆", "n": "duck", "s": "Quack! Quack!" }, { "e": "🐷", "n": "pig", "s": "Oink! Oink!" }, { "e": "🐑", "n": "sheep", "s": "Baa! Baa!" },
+  { "e": "🐴", "n": "horse", "s": "Neigh!" }, { "e": "🦁", "n": "lion", "s": "Roar!" }, { "e": "🦉", "n": "owl", "s": "Hoo! Hoo!" },
+  { "e": "🐸", "n": "frog", "s": "Ribbit! Ribbit!" }, { "e": "🐝", "n": "bee", "s": "Buzz! Buzz!" }, { "e": "🐓", "n": "rooster", "s": "Cock-a-doodle-doo!" },
+  { "e": "🐍", "n": "snake", "s": "Hissss!" }, { "e": "🐭", "n": "mouse", "s": "Squeak! Squeak!" }, { "e": "🐺", "n": "wolf", "s": "Owooooo!" }
+ ],
+
+ "body": {
+  "find": [
+   { "e": "👃", "n": "nose", "do": "Touch your nose!" }, { "e": "👂", "n": "ear", "do": "Touch your ears!" }, { "e": "👀", "n": "eyes", "do": "Blink your eyes!" },
+   { "e": "👄", "n": "mouth", "do": "Open your mouth wide! Ahhh!" }, { "e": "✋", "n": "hand", "do": "Wave your hand!" }, { "e": "🦶", "n": "foot", "do": "Stomp your feet!" },
+   { "e": "🦷", "n": "teeth", "do": "Show me your teeth! Cheese!" }, { "e": "💪", "n": "arm", "do": "Make strong arms!" }, { "e": "🦵", "n": "leg", "do": "Kick your leg!" }
+  ],
+  "moves": [
+   { "say": "Daisy says: clap your hands! Clap, clap, clap!", "e": "👏", "fx": "clap" },
+   { "say": "Daisy says: jump up high! Boing, boing!", "e": "🦘", "fx": "pop" },
+   { "say": "Daisy says: spin around! Wheee!", "e": "🌀", "fx": "whoosh" },
+   { "say": "Daisy says: flap your wings like a duck! Quack, quack!", "e": "🐥", "fx": "giggle" },
+   { "say": "Daisy says: reach up to the sky! Stretch, stretch!", "e": "🙆", "fx": "chime" },
+   { "say": "Daisy says: wiggle your fingers! Wiggle, wiggle!", "e": "🖐️", "fx": "sparkle" },
+   { "say": "Daisy says: march in place! Left, right, left, right!", "e": "🥁", "fx": "clap" },
+   { "say": "Daisy says: give yourself a big hug!", "e": "🤗", "fx": "chime" }
+  ]
+ },
+
+ "puzzles": [
+  { "scene": "castle_hub", "n": "the castle" }, { "scene": "garden", "n": "the garden" }, { "scene": "stage", "n": "the stage" },
+  { "scene": "rainbow", "n": "the rainbow" }, { "scene": "winter", "n": "the snowy castle" }, { "scene": "sea", "n": "under the sea" },
+  { "scene": "space", "n": "outer space" }, { "scene": "beach", "n": "the beach" }, { "scene": "petroom", "n": "the pet room" }, { "scene": "village", "n": "the friends village" }
+ ],
+
+ "sizes": [
+  { "e": "🍎", "n": "apple" }, { "e": "⭐", "n": "star" }, { "e": "🐟", "n": "fish" }, { "e": "🎈", "n": "balloon" }, { "e": "🌸", "n": "flower" },
+  { "e": "🧁", "n": "cupcake" }, { "e": "🐻", "n": "bear" }, { "e": "🏠", "n": "house" }, { "e": "🚗", "n": "car" }, { "e": "🍓", "n": "strawberry" }, { "e": "💜", "n": "heart" }
+ ],
+
+ "feelings": {
+  "faces": { "happy": "😊", "sad": "😢", "mad": "😠", "scared": "😨", "surprised": "😮", "sleepy": "😴", "excited": "🤩", "silly": "🤪" },
+  "rounds": [
+   { "story": "Leo got a big birthday present!", "e": "🎁", "ans": "happy", "tip": "When we feel happy, we smile and laugh!" },
+   { "story": "Oh no! Leo dropped his ice cream.", "e": "🍦", "ans": "sad", "tip": "When we feel sad, a big hug can help." },
+   { "story": "Someone knocked down Leo's block tower!", "e": "🧱", "ans": "mad", "tip": "When we feel mad, we take a big breath. In... and out." },
+   { "story": "Boom! Loud thunder in the night.", "e": "⛈️", "ans": "scared", "tip": "When we feel scared, we can hold someone's hand." },
+   { "story": "Surprise! A rainbow came out!", "e": "🌈", "ans": "surprised", "tip": "Wow! Surprises make our eyes go big!" },
+   { "story": "Leo played all day long. Yawn!", "e": "🛏️", "ans": "sleepy", "tip": "When we feel sleepy, it's time to rest." },
+   { "story": "Today Leo is going to the zoo!", "e": "🎡", "ans": "excited", "tip": "When we feel excited, we want to jump up and down!" },
+   { "story": "Leo put a banana on his head!", "e": "🍌", "ans": "silly", "tip": "Being silly is so much fun! Ha ha!" },
+   { "story": "Leo's friend shared her cookie with him.", "e": "🍪", "ans": "happy", "tip": "Sharing makes everyone feel happy!" },
+   { "story": "Leo can't find his favorite teddy bear.", "e": "🧸", "ans": "sad", "tip": "It's okay to feel sad. We can look for it together." }
+  ]
+ },
+
+ "missing": [
+  { "e": "🍎", "n": "apple" }, { "e": "🐶", "n": "puppy" }, { "e": "⭐", "n": "star" }, { "e": "🚗", "n": "car" }, { "e": "🎈", "n": "balloon" },
+  { "e": "🧸", "n": "teddy bear" }, { "e": "🌸", "n": "flower" }, { "e": "🐟", "n": "fish" }, { "e": "👑", "n": "crown" }, { "e": "🍌", "n": "banana" },
+  { "e": "🦋", "n": "butterfly" }, { "e": "⚽", "n": "ball" }, { "e": "🧁", "n": "cupcake" }, { "e": "🐱", "n": "kitty" }, { "e": "🌙", "n": "moon" }
+ ],
+
+ "weather": [
+  { "w": "sunny", "e": "☀️", "say": "It's sunny and hot outside!", "ok": [["🕶️", "sunglasses"], ["👒", "a sun hat"]], "no": [["🧤", "mittens"], ["☂️", "an umbrella"], ["🧣", "a scarf"]] },
+  { "w": "rainy", "e": "🌧️", "say": "It's raining outside! Drip, drop!", "ok": [["☂️", "an umbrella"], ["🥾", "rain boots"]], "no": [["🕶️", "sunglasses"], ["🩱", "a swimsuit"], ["🧤", "mittens"]] },
+  { "w": "snowy", "e": "❄️", "say": "It's snowing outside! Brrr, it's cold!", "ok": [["🧤", "mittens"], ["🧣", "a scarf"], ["🧥", "a warm coat"]], "no": [["🩱", "a swimsuit"], ["🕶️", "sunglasses"], ["🩴", "flip flops"]] },
+  { "w": "windy", "e": "🌬️", "say": "It's windy outside! Whoosh!", "ok": [["🧥", "a jacket"], ["🪁", "a kite to fly"]], "no": [["🩱", "a swimsuit"], ["🩴", "flip flops"]] },
+  { "w": "beach", "e": "🏖️", "say": "We're going to the beach!", "ok": [["🩱", "a swimsuit"], ["🩴", "flip flops"]], "no": [["🧤", "mittens"], ["🧥", "a warm coat"], ["🧣", "a scarf"]] }
+ ]
+}

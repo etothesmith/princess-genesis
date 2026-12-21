@@ -104,9 +104,19 @@
       ${dot(176, 270, 7)}${dot(224, 270, 7)}
       <path d="M180 296 Q200 308 220 296" ${ln}/>
       <ellipse cx="146" cy="226" rx="16" ry="9" ${st}/><ellipse cx="254" cy="226" rx="16" ry="9" ${st}/>
-      ${star(56, 70, 22)}${star(344, 300, 22)}${star(60, 330, 16)}${heart(340, 80, 0.6)}`) }
+      ${star(56, 70, 22)}${star(344, 300, 22)}${star(60, 330, 16)}${heart(340, 80, 0.6)}`) },
+    { id: 'page11', name: 'Ollie the Owl', icon: '🦉', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page12', name: 'Pip the Penguin', icon: '🐧', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page13', name: 'Benny the Bear', icon: '🐻', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page14', name: 'Daisy the Duck', icon: '🐥', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page15', name: 'Fifi the Fox', icon: '🦊', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page16', name: 'Leo the Lion', icon: '🦁', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page17', name: 'Ellie the Elephant', icon: '🐘', art: null },   // Gemini line art only (Friends Village)
+    { id: 'page18', name: 'Tico the Turtle', icon: '🐢', art: null },   // Gemini line art only (Friends Village)
   ];
   PG.COLOR_PAGES = PAGES;
+  // pages with no built-in drawing appear only once their Gemini line art is in assets/coloring/
+  const shown = () => PAGES.filter(p => p.art || PG.assetOk['coloring.' + p.id]);
 
   const PALETTE = ['#F26B6B', '#FFA552', '#FFE066', '#7ED67E', '#3FB89E', '#6CB8F0', '#A98BE6', '#F7A1C4', '#C9B6F2', '#FFC9A8', '#8A5532', '#4A3024', '#2E2E2E', '#FFFFFF'];
   const NAMES = { '#F26B6B': 'red', '#FFA552': 'orange', '#FFE066': 'yellow', '#7ED67E': 'green', '#3FB89E': 'teal', '#6CB8F0': 'blue', '#A98BE6': 'purple', '#F7A1C4': 'pink', '#C9B6F2': 'lavender', '#FFC9A8': 'peach', '#8A5532': 'brown', '#4A3024': 'dark brown', '#2E2E2E': 'black', '#FFFFFF': 'eraser' };
@@ -124,9 +134,9 @@
     root.className = 'screen screen-color';
     root.innerHTML = `<div class="color-gallery">
       <div class="cg-hero">${PG.char('celebrate', { cls: 'genesis-md bob' })}</div>
-      <div class="cg-grid">${PAGES.map((p, i) => `<button class="cg-page" data-i="${i}" aria-label="Color ${p.name}">
+      <div class="cg-grid">${shown().map((p, i) => `<button class="cg-page" data-i="${i}" aria-label="Color ${p.name}">
         <span class="cg-thumb">${thumb(p)}</span>${done['color_' + p.id] ? '<span class="book-star">⭐</span>' : (saves[p.id] && saves[p.id].length ? '<span class="book-star">🖍️</span>' : '')}</button>`).join('')}</div></div>`;
-    $$('.cg-page', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); page(root, PAGES[+b.dataset.i]); });
+    $$('.cg-page', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); page(root, shown()[+b.dataset.i]); });
     PG.app.instruct("Welcome to the Coloring Castle! Pick a picture, and let's color it together!", 'color_gallery');
   }
   function thumb(p) {

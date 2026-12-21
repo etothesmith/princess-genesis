@@ -17,7 +17,8 @@
     { id: 'abc', prop: 'butterfly', subProp: null, icon: '🔤', sub: '🌸', label: 'Sparkle ABCs', color: 'var(--mint)', say: "The Letter Garden! Let's play with letters!" },
     { id: 'count', prop: 'gem', subProp: 'star', icon: '💎', sub: '🔺', label: 'Count & Sort', color: 'var(--sky)', say: "The Counting Castle! Let's count and sort!" },
     { id: 'studio', prop: 'crown', subProp: 'wand', icon: '👑', sub: '🎨', label: 'Creation Castle', color: 'var(--butter)', say: "The Creation Castle! Let's make something beautiful!" },
-    { id: 'color', prop: 'rainbow', subProp: 'flower', icon: '🖍️', sub: '🌈', label: 'Coloring', color: 'var(--pink)', say: "The Coloring Castle! Let's color a picture!" }
+    { id: 'color', prop: 'rainbow', subProp: 'flower', icon: '🖍️', sub: '🌈', label: 'Coloring', color: 'var(--pink)', say: "The Coloring Castle! Let's color a picture!" },
+    { id: 'village', prop: 'f_fifi', subProp: 'f_pip', icon: '🦊', sub: '🐧', label: 'Friends Village', color: 'var(--mint)', say: "The Friends Village! Let's go play with our animal friends!", wide: true }
   ];
 
   app.go = function (name, params = {}) {
@@ -49,7 +50,7 @@
           <div class="hub-hero">${PG.char('idle_wave', { cls: 'genesis-xl bob tappable' })}</div>
           ${PG.pet ? PG.pet.hubHTML() : ''}
           <div class="world-grid">
-            ${WORLDS.map((w, i) => `<button class="world-btn float-${i}" data-w="${w.id}" style="--c:${w.color}" aria-label="${w.label}">
+            ${WORLDS.map((w, i) => `<button class="world-btn float-${i}${w.wide ? ' wide' : ''}" data-w="${w.id}" style="--c:${w.color}" aria-label="${w.label}">
               <span class="world-icon">${PG.prop(w.prop, w.icon)}</span><span class="world-sub">${w.subProp ? PG.prop(w.subProp, w.sub) : w.sub}</span><span class="world-label">${w.label}</span></button>`).join('')}
           </div>
         </div>`;

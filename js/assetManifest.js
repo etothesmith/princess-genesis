@@ -45,11 +45,23 @@ PG.assetManifest = {
     sea:         'assets/scenes/under_the_sea.jpg',
     space:       'assets/scenes/outer_space.jpg',
     beach:       'assets/scenes/sunny_beach.jpg',
-    petroom:     'assets/scenes/pet_room.jpg'      // My Pet room
+    petroom:     'assets/scenes/pet_room.jpg',     // My Pet room
+    village:     'assets/scenes/village.jpg'       // Friends Village
   },
 
   // Props & stickers — assets/props/  (any missing one uses its emoji/SVG fallback)
   props: {
+    // Friends Village characters (assets/friends/) — also usable as story props
+    f_ollie: 'assets/friends/ollie_wave.png', f_ollie_cheer: 'assets/friends/ollie_cheer.png',
+    f_pip: 'assets/friends/pip_wave.png', f_pip_cheer: 'assets/friends/pip_cheer.png',
+    f_benny: 'assets/friends/benny_wave.png', f_benny_cheer: 'assets/friends/benny_cheer.png',
+    f_daisy: 'assets/friends/daisy_wave.png', f_daisy_cheer: 'assets/friends/daisy_cheer.png',
+    f_fifi: 'assets/friends/fifi_wave.png', f_fifi_cheer: 'assets/friends/fifi_cheer.png',
+    f_gigi: 'assets/friends/gigi_wave.png', f_gigi_cheer: 'assets/friends/gigi_cheer.png',
+    f_leo: 'assets/friends/leo_wave.png', f_leo_cheer: 'assets/friends/leo_cheer.png',
+    f_ellie: 'assets/friends/ellie_wave.png', f_ellie_cheer: 'assets/friends/ellie_cheer.png',
+    f_tico: 'assets/friends/tico_wave.png', f_tico_cheer: 'assets/friends/tico_cheer.png',
+
     songbird:     'assets/props/songbird.png',
     microphone:   'assets/props/sparkle_microphone.png',
     xylophone:    'assets/props/xylophone.png',
@@ -118,7 +130,15 @@ PG.assetManifest = {
     page07: 'assets/coloring/coloring_07_rainbow.png',
     page08: 'assets/coloring/coloring_08_microphone.png',
     page09: 'assets/coloring/coloring_09_bunny.png',
-    page10: 'assets/coloring/coloring_10_unicorn.png'
+    page10: 'assets/coloring/coloring_10_unicorn.png',
+    page11: 'assets/coloring/coloring_11_ollie.png',
+    page12: 'assets/coloring/coloring_12_pip.png',
+    page13: 'assets/coloring/coloring_13_benny.png',
+    page14: 'assets/coloring/coloring_14_daisy.png',
+    page15: 'assets/coloring/coloring_15_fifi.png',
+    page16: 'assets/coloring/coloring_16_leo.png',
+    page17: 'assets/coloring/coloring_17_ellie.png',
+    page18: 'assets/coloring/coloring_18_tico.png'
   },
 
   // Music beds (optional) — assets/audio/music/

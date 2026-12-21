@@ -3012,6 +3012,879 @@
      "text": "How did Genesis feel when she helped Cloud?"
     }
    ]
+  },
+  {
+   "id": "story16",
+   "title": "Ollie's Lost Glasses",
+   "cover": "🦉",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "forest",
+     "pose": "idle_wave",
+     "text": "Princess Genesis was walking in the forest when she heard a little voice. \"Hoo, hoo! Oh no! I can't see!\" It was Ollie the Owl.",
+     "taps": [
+      [
+       "🦉",
+       "f_ollie",
+       80,
+       30,
+       "hoot",
+       "Hoo hoo! Who's there?",
+       1.4,
+       "wiggle"
+      ],
+      [
+       "🍄",
+       null,
+       16,
+       70,
+       "pop",
+       "Boing!"
+      ]
+     ]
+    },
+    {
+     "scene": "forest",
+     "pose": "thinking",
+     "text": "\"I lost my glasses!\" said Ollie. \"Without them, everything looks blurry.\" \"Don't worry, Ollie,\" said Genesis. \"I'll help you find them!\"",
+     "taps": [
+      [
+       "🦉",
+       "f_ollie",
+       80,
+       30,
+       "hoot",
+       "Thank you, Princess!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "forest",
+     "pose": "thinking",
+     "choice": {
+      "q": "Where should Genesis look first? Up in the tree, or down by the flowers?",
+      "key": "look",
+      "opts": [
+       {
+        "v": "tree",
+        "icon": "🌳",
+        "color": "#B6EBD3",
+        "say": "Up in the tree! Let's look high!"
+       },
+       {
+        "v": "flowers",
+        "icon": "🌼",
+        "color": "#FFE08A",
+        "say": "Down by the flowers! Let's look low!"
+       }
+      ]
+     },
+     "text": "Where should Genesis look?"
+    },
+    {
+     "scene": "forest",
+     "pose": "detective",
+     "text": {
+      "if": "look",
+      "tree": "Genesis looked up, up, up in the tree. She found a nest, a leaf, and a sleepy squirrel. But no glasses!",
+      "flowers": "Genesis looked down, down, down by the flowers. She found a bee, a ladybug, and a snail. But no glasses!"
+     },
+     "taps": [
+      [
+       {
+        "if": "look",
+        "tree": "🐿️",
+        "flowers": "🐞"
+       },
+       null,
+       18,
+       40,
+       "giggle",
+       "Not here! Hee hee!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "forest",
+     "pose": "detective",
+     "find": {
+      "q": "Look! Something shiny is on Ollie's head! Tap the glasses!",
+      "opts": [
+       {
+        "e": "🍃",
+        "n": "leaf"
+       },
+       {
+        "e": "👓",
+        "ok": true,
+        "n": "glasses"
+       },
+       {
+        "e": "🪶",
+        "n": "feather"
+       }
+      ],
+      "yes": "The glasses were on Ollie's head the whole time! Silly Ollie!",
+      "hint": "That's not it. Find the round glasses!"
+     },
+     "text": "Find Ollie's glasses!"
+    },
+    {
+     "scene": "library",
+     "pose": "reading",
+     "text": "\"Hoo hoo! I can see!\" Ollie laughed and laughed. \"Thank you, Princess Genesis! Let's read a book together!\"",
+     "taps": [
+      [
+       "🦉",
+       "f_ollie_cheer",
+       80,
+       26,
+       "hoot",
+       "Everything looks so clear now!",
+       1.4,
+       "hop"
+      ],
+      [
+       "📖",
+       null,
+       18,
+       70,
+       "pour",
+       "Once upon a time..."
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Ollie feel when he found his glasses?"
+    }
+   ]
+  },
+  {
+   "id": "story17",
+   "title": "Pip and the Big Snowball",
+   "cover": "🐧",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "winter",
+     "pose": "idle_wave",
+     "text": "It snowed all night! Princess Genesis and Pip the Penguin ran outside. \"Let's make the biggest snowball ever!\" said Pip.",
+     "taps": [
+      [
+       "🐧",
+       "f_pip",
+       80,
+       62,
+       "giggle",
+       "Snow! Snow! Snow!",
+       1.4,
+       "hop"
+      ],
+      [
+       "❄️",
+       "snowflake",
+       18,
+       18,
+       "twinkle",
+       "Twinkle, twinkle!",
+       1.1,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "thinking",
+     "find": {
+      "q": "Pip rolled one, two, three snowballs! Tap the group with three snowballs!",
+      "opts": [
+       {
+        "e": "⚪",
+        "n": "one"
+       },
+       {
+        "e": "⚪⚪⚪",
+        "ok": true,
+        "n": "three"
+       },
+       {
+        "e": "⚪⚪",
+        "n": "two"
+       }
+      ],
+      "yes": "One, two, three! Three snowballs!",
+      "hint": "Count them! Find three snowballs!"
+     },
+     "text": "Count the snowballs!"
+    },
+    {
+     "scene": "winter",
+     "pose": "thinking",
+     "text": "Roll, roll, roll! The snowball got bigger and bigger. But it got too heavy for Pip! \"I can't push it by myself,\" said Pip.",
+     "taps": [
+      [
+       "⚪",
+       null,
+       50,
+       64,
+       "pop",
+       "So big!",
+       2.2,
+       "wiggle"
+      ],
+      [
+       "🐧",
+       "f_pip",
+       82,
+       60,
+       "giggle",
+       "Ugh! It's so heavy!"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "hug",
+     "text": "\"We can push it together!\" said Genesis. One, two, three, PUSH! When friends work together, big jobs feel little.",
+     "taps": [
+      [
+       "🐧",
+       "f_pip_cheer",
+       80,
+       60,
+       "clap",
+       "Teamwork!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should they make with the giant snowball? A snow castle, or a snow penguin?",
+      "key": "make",
+      "opts": [
+       {
+        "v": "castle",
+        "icon": "🏰",
+        "color": "#A9D6F5",
+        "say": "A snow castle! Fit for a princess!"
+       },
+       {
+        "v": "penguin",
+        "icon": "🐧",
+        "color": "#DCD0F7",
+        "say": "A snow penguin, just like Pip!"
+       }
+      ]
+     },
+     "text": "What should they make?"
+    },
+    {
+     "scene": "winter",
+     "pose": "celebrate",
+     "text": {
+      "if": "make",
+      "castle": "Pat, pat, pat! They made a beautiful snow castle with towers and a door. Pip waddled right inside!",
+      "penguin": "Pat, pat, pat! They made a big snow penguin with a scarf. \"It looks just like me!\" said Pip."
+     },
+     "taps": [
+      [
+       "🐧",
+       "f_pip_cheer",
+       82,
+       60,
+       "giggle",
+       "Best snow day ever!",
+       1.3,
+       "hop"
+      ],
+      [
+       {
+        "if": "make",
+        "castle": "🏰",
+        "penguin": "⛄"
+       },
+       {
+        "if": "make",
+        "castle": null,
+        "penguin": "snowman"
+       },
+       18,
+       60,
+       "sparkle",
+       "Ta-da!",
+       1.4,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! They did it together!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Snow days are fun!"
+      },
+      {
+       "v": "helpful",
+       "icon": "🤝",
+       "say": "Helpful! Genesis helped her friend!"
+      }
+     ],
+     "text": "How did Pip and Genesis feel?"
+    }
+   ]
+  },
+  {
+   "id": "story18",
+   "title": "Leo Learns to Share",
+   "cover": "🦁",
+   "color": "var(--butter)",
+   "pages": [
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "Leo the Lion had a shiny new drum. Boom, boom, boom! Benny the Bear came over. \"Can I play too?\"",
+     "taps": [
+      [
+       "🦁",
+       "f_leo",
+       80,
+       60,
+       "pop",
+       "Boom, boom! My drum!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🐻",
+       "f_benny",
+       18,
+       62,
+       "giggle",
+       "Can I have a turn?",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "text": "\"No! It's MY drum!\" said Leo. Benny felt sad. He walked away slowly. Leo felt a funny feeling in his tummy.",
+     "taps": [
+      [
+       "🐻",
+       "f_benny",
+       18,
+       62,
+       "soft",
+       "Oh... okay.",
+       1.1,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "hug",
+     "text": "Princess Genesis sat with Leo. \"How do you think Benny feels?\" Leo looked at Benny. \"Sad,\" said Leo quietly.",
+     "taps": [
+      [
+       "🦁",
+       "f_leo",
+       80,
+       60,
+       "soft",
+       "Benny looks sad.",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "choice": {
+      "q": "What could Leo do? Take turns with the drum, or play the drum together?",
+      "key": "share",
+      "opts": [
+       {
+        "v": "turns",
+        "icon": "🔄",
+        "color": "#B6EBD3",
+        "say": "Take turns! First Leo, then Benny!"
+       },
+       {
+        "v": "together",
+        "icon": "🤝",
+        "color": "#FFE08A",
+        "say": "Play together! Boom, boom, together!"
+       }
+      ]
+     },
+     "text": "How can Leo share?"
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": {
+      "if": "share",
+      "turns": "Leo played boom, boom, boom. Then Benny played boom, boom, boom! Taking turns was so much fun!",
+      "together": "Leo played one side and Benny played the other side. Boom, boom, BOOM! The best music ever!"
+     },
+     "taps": [
+      [
+       "🦁",
+       "f_leo_cheer",
+       80,
+       58,
+       "clap",
+       "Sharing is fun!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🐻",
+       "f_benny_cheer",
+       18,
+       58,
+       "clap",
+       "Thank you, Leo!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🥁",
+       "drum",
+       50,
+       20,
+       "pop",
+       "Boom!",
+       1.1,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": "Then all the friends came to play. Pip had a bell, Daisy had a shaker, and Genesis sang! Sharing made a whole band!",
+     "taps": [
+      [
+       "🐧",
+       "f_pip",
+       16,
+       26,
+       "chime",
+       "Ding ding!"
+      ],
+      [
+       "🐥",
+       "f_daisy",
+       84,
+       26,
+       "notes",
+       "Shake, shake, quack!"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Sharing feels good!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Leo was kind to Benny!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Leo learned to share!"
+      }
+     ],
+     "text": "How did Leo feel when he shared?"
+    }
+   ]
+  },
+  {
+   "id": "story19",
+   "title": "Ellie's Big Sneeze",
+   "cover": "🐘",
+   "color": "var(--lav)",
+   "pages": [
+    {
+     "scene": "castle",
+     "pose": "idle_wave",
+     "text": "The friends were getting ready for a party at the castle. Ellie the Elephant helped hang the balloons and the streamers.",
+     "taps": [
+      [
+       "🐘",
+       "f_ellie",
+       80,
+       60,
+       "pop",
+       "Toot toot! Party time!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🎈",
+       null,
+       18,
+       20,
+       "pop",
+       "Pop!"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "thinking",
+     "text": "But then Ellie's trunk started to tickle. \"Ah... ah... AH... CHOO!\" The big sneeze blew all the decorations away!",
+     "taps": [
+      [
+       "🐘",
+       "f_ellie",
+       80,
+       60,
+       "whoosh",
+       "AH-CHOO!",
+       1.3,
+       "wiggle"
+      ],
+      [
+       "🎈",
+       null,
+       16,
+       24,
+       "whoosh",
+       "Whoosh!",
+       1,
+       "spin"
+      ],
+      [
+       "🎀",
+       null,
+       84,
+       20,
+       "whoosh",
+       "Whee!",
+       1,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "hug",
+     "text": "\"Oh no, I'm sorry!\" said Ellie. \"Bless you!\" said Genesis. \"It's okay! Accidents happen. Let's find everything together!\"",
+     "taps": [
+      [
+       "🐘",
+       "f_ellie",
+       80,
+       60,
+       "soft",
+       "You're not mad?",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "detective",
+     "find": {
+      "q": "Where did the party hat go? Tap the party hat!",
+      "opts": [
+       {
+        "e": "🥳",
+        "ok": true,
+        "n": "party hat"
+       },
+       {
+        "e": "🌷",
+        "n": "tulip"
+       },
+       {
+        "e": "🦋",
+        "n": "butterfly"
+       }
+      ],
+      "yes": "The party hat! It was in the garden!",
+      "hint": "Look for the party hat!"
+     },
+     "text": "Find the party hat!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "detective",
+     "find": {
+      "q": "And the balloons flew up high! Tap the balloon!",
+      "opts": [
+       {
+        "e": "☁️",
+        "n": "cloud"
+       },
+       {
+        "e": "🐦",
+        "n": "bird"
+       },
+       {
+        "e": "🎈",
+        "ok": true,
+        "n": "balloon"
+       }
+      ],
+      "yes": "The balloon! Ellie reached it with her long trunk!",
+      "hint": "Find the red balloon!"
+     },
+     "text": "Find the balloon!"
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "Everything was back! The party was even better than before. And every time Ellie went \"toot toot\", everybody giggled.",
+     "taps": [
+      [
+       "🐘",
+       "f_ellie_cheer",
+       80,
+       58,
+       "giggle",
+       "Toot toot! Hee hee!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🦊",
+       "f_fifi",
+       16,
+       60,
+       "giggle",
+       "Best party ever!"
+      ],
+      [
+       "🎉",
+       null,
+       50,
+       18,
+       "sparkle",
+       "Hooray!"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Ellie feel when her friends helped her?"
+    }
+   ]
+  },
+  {
+   "id": "story20",
+   "title": "Tico's Rainy Day Adventure",
+   "cover": "🐢",
+   "color": "var(--mint)",
+   "pages": [
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "Pitter, patter, pitter, patter. It was raining! Tico the Turtle put on his little yellow rain hat. \"Let's play in the rain!\"",
+     "taps": [
+      [
+       "🐢",
+       "f_tico",
+       80,
+       64,
+       "giggle",
+       "I love the rain!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🌧️",
+       null,
+       18,
+       18,
+       "pour",
+       "Pitter, patter!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "find": {
+      "q": "Genesis needs to stay dry too. What should she take? Tap the umbrella!",
+      "opts": [
+       {
+        "e": "🕶️",
+        "n": "sunglasses"
+       },
+       {
+        "e": "☂️",
+        "ok": true,
+        "n": "umbrella"
+       },
+       {
+        "e": "🩱",
+        "n": "swimsuit"
+       }
+      ],
+      "yes": "An umbrella! Now the rain goes drip, drop, on top!",
+      "hint": "That won't keep the rain off! Find the umbrella!"
+     },
+     "text": "Find the umbrella!"
+    },
+    {
+     "scene": "garden",
+     "pose": "dancing",
+     "text": "Look, a puddle! Tico and Genesis jumped in! SPLASH! Splish, splash, splosh! The water went everywhere!",
+     "taps": [
+      [
+       "💦",
+       null,
+       50,
+       70,
+       "pour",
+       "SPLASH!",
+       1.6,
+       "hop"
+      ],
+      [
+       "🐢",
+       "f_tico_cheer",
+       82,
+       60,
+       "giggle",
+       "Again! Again!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should they do next? Float a little boat, or look for worms?",
+      "key": "rain",
+      "opts": [
+       {
+        "v": "boat",
+        "icon": "⛵",
+        "color": "#A9D6F5",
+        "say": "Float a little boat! Sail away!"
+       },
+       {
+        "v": "worms",
+        "icon": "🪱",
+        "color": "#B6EBD3",
+        "say": "Look for worms! Wiggle, wiggle!"
+       }
+      ]
+     },
+     "text": "What should they do?"
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "text": {
+      "if": "rain",
+      "boat": "Genesis folded a little paper boat. It floated across the big puddle! \"Ahoy!\" said Tico.",
+      "worms": "They found three wiggly worms enjoying the rain! \"Hello, worms!\" said Tico."
+     },
+     "taps": [
+      [
+       {
+        "if": "rain",
+        "boat": "⛵",
+        "worms": "🪱"
+       },
+       null,
+       30,
+       64,
+       "sparkle",
+       "Look!",
+       1.4,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "text": "Then the rain stopped and the sun came out. And look! A big, beautiful rainbow! \"Rainy days are the best,\" said Tico.",
+     "taps": [
+      [
+       "🌈",
+       "rainbow",
+       50,
+       16,
+       "twinkle",
+       "Ooooh, so pretty!",
+       1.6,
+       "spin"
+      ],
+      [
+       "🐢",
+       "f_tico_cheer",
+       82,
+       62,
+       "giggle",
+       "Yay, a rainbow!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Splashing is fun!"
+      },
+      {
+       "v": "silly",
+       "icon": "🤪",
+       "say": "Silly! Splish, splash!"
+      },
+      {
+       "v": "amazed",
+       "icon": "🤩",
+       "say": "Amazed! What a rainbow!"
+      }
+     ],
+     "text": "How did Tico feel on the rainy day?"
+    }
+   ]
   }
  ]
 }

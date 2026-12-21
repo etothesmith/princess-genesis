@@ -8,10 +8,10 @@ global.window = global; global.PG = { modules: {} };
 global.document = { addEventListener() {} };
 global.localStorage = { getItem() { return null; }, setItem() {} };
 ['js/assetManifest.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/content.js', 'js/app.js',
-  'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/coloring.js']
+  'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/village.js', 'js/modules/coloring.js']
   .forEach(f => require(path.join(ROOT, f)));
 // fill the modules from the content database (data/*.json), as the app does at boot
-PG.content.apply({ stories: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))), games: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games.json'))), pets: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pets.json'))) });
+PG.content.apply({ stories: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))), games: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games.json'))), pets: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pets.json'))), friends: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/friends.json'))) });
 
 const lines = new Map();
 const add = (g, t) => { t = String(t).trim(); if (!t) return; const k = PG.voiceKey(t); if (!lines.has(k)) lines.set(k, { k, t, g }); };
@@ -76,6 +76,23 @@ PG.STORIES.forEach(s => {
   ['nudge_adopt', 'adopt_pick'].forEach(k => add('My Pet', D.lines[k]));
   ['One!', 'Two!', 'Three!', 'Four!', 'Five!', 'A surprise!'].forEach(t => add('My Pet', t));
   PG.DB.games.decor.forEach(d => add('Studio & coloring', d.name.replace(/^an? /, '') + '!'));
+}
+
+// 3c) friends village — hellos and the fixed question / answer lines of each game
+{
+  const F = PG.DB.friends, cap = s => s.charAt(0).toUpperCase() + s.slice(1), G = 'Friends Village';
+  add(G, "Welcome to the Friends Village! Tap a friend to play with them!");
+  F.friends.forEach(f => { add(G, f.hello); add(G, f.short + ' is so happy you came to play!'); });
+  F.opposites.forEach(o => [0, 1].forEach(k => { const w = o.word[k]; add(G, `Which one is ${w}?`); add(G, `Hmm, look again. Which one is ${w}?`); add(G, `Yes! ${cap(k ? o.bn : o.an)} is ${w}! ${cap(o.word[0])} and ${o.word[1]} are opposites!`); }));
+  F.sounds.forEach(a => { add(G, `Listen! ${a.s} Who says ${a.s.split('!')[0].toLowerCase()}?`); add(G, `Yes! The ${a.n} says ${a.s}`); });
+  F.body.find.forEach(p => { add(G, `${p.do} Now tap the ${p.n}!`); add(G, `Yes! That's the ${p.n}!`); });
+  F.body.moves.forEach(m => add(G, m.say));
+  F.feelings.rounds.forEach(r => { add(G, `${r.story} How does Leo feel?`); add(G, `Yes! Leo feels ${r.ans}. ${r.tip}`); });
+  F.weather.forEach(w => { add(G, `${w.say} What should Tico wear?`); w.ok.forEach(o => add(G, `Yes! ${cap(o[1])} is perfect when it's ${w.w}!`)); });
+  F.bubbles.colors.forEach(c => add(G, `Pop the ${c[0]} bubble!`)); F.bubbles.numbers.forEach(n => add(G, `Pop number ${n}!`)); F.bubbles.letters.forEach(l => add(G, `Pop the letter ${l}!`));
+  F.sizes.forEach(it => ['bigger', 'biggest', 'smallest'].forEach(w => add(G, `Which ${it.n} is the ${w}?`)));
+  F.missing.forEach(x => add(G, `Yes! The ${x.n} was missing! What a good memory!`));
+  ['Look carefully at all the things! Then tap the eyes.', "Toot toot! Something is missing! What's missing?", 'Great job!', 'Wow, you did it!', 'So fun!'].forEach(t => add(G, t));
 }
 
 // 4) songs
