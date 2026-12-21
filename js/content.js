@@ -1,0 +1,49 @@
+/* CONTENT DATABASE — stories and game content live in data/*.json, not in the code.
+   data/stories.json  { scenes: {key: {asset, cls, decor}}, stories: [ ...story ] }
+   data/games.json    { phonics, easyLetters, words3, words4, count: {things, colors, pairs, third, memory} }
+   Modules ask for a list or map by path (PG.content.list('games.words3')) when they load; boot calls
+   PG.content.load(), which fills those same arrays/objects in place before any screen renders.
+   To add content, edit the JSON — no code changes needed.
+
+   Story text and tap pictures can change with an earlier choice:
+     "text": { "if": "snack", "berry": "...strawberries...", "cupcake": "...cupcakes..." }   ("*" = default)
+   Story taps can be written as arrays: [emoji, propKey, x%, y%, sound, spokenLine, size?, anim?] */
+(function () {
+  const lists = {}, maps = {};
+  const at = (db, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), db);
+
+  // resolve a value that may depend on choices made earlier in a story
+  PG.txt = (v, st = {}) => {
+    if (typeof v === 'function') return v(st);
+    if (v && typeof v === 'object' && !Array.isArray(v) && 'if' in v) return v[st[v.if]] ?? v['*'] ?? null;
+    return v;
+  };
+
+  const TAP = t => Array.isArray(t) ? { e: t[0], prop: t[1], x: t[2], y: t[3], fx: t[4], line: t[5], s: t[6] || 1, anim: t[7] || 'wiggle' } : t;
+  const NORMALIZE = {
+    'stories.stories': s => ({ ...s, pages: s.pages.map(p => p.taps ? { ...p, taps: p.taps.map(TAP) } : p) })
+  };
+
+  PG.content = {
+    list(path) { return lists[path] || (lists[path] = []); },
+    map(path) { return maps[path] || (maps[path] = {}); },
+    apply(db) {
+      for (const [p, arr] of Object.entries(lists)) {
+        const v = at(db, p); if (!Array.isArray(v)) continue;
+        arr.splice(0, arr.length, ...(NORMALIZE[p] ? v.map(NORMALIZE[p]) : v));
+      }
+      for (const [p, obj] of Object.entries(maps)) {
+        const v = at(db, p); if (v && typeof v === 'object') { Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, v); }
+      }
+      PG.DB = db;
+    },
+    async load() {
+      const files = { stories: 'data/stories.json', games: 'data/games.json' }, db = {};
+      await Promise.all(Object.entries(files).map(async ([k, f]) => {
+        try { const r = await fetch(f); if (r.ok) db[k] = await r.json(); } catch (e) { console.warn('content: could not load', f, e); }
+      }));
+      this.apply(db);
+      return db;
+    }
+  };
+})();

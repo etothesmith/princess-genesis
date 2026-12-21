@@ -31,7 +31,7 @@
   }
 
   /* ---------------- COUNTING 1–10 ---------------- */
-  const THINGS = [{ k: 'gem', e: '💎', n: 'gems' }, { k: 'cupcake', e: '🧁', n: 'cupcakes' }, { k: 'star', e: '⭐', n: 'stars' }, { k: 'flower', e: '🌸', n: 'flowers' }];
+  const THINGS = PG.content.list('games.count.things');
   async function counting(root) {
     const lvl = PG.level('count_counting');
     const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -127,15 +127,7 @@
   }
 
   /* ---------------- COLORS ---------------- */
-  const COLORS = [
-    { c: 'red', hex: '#F4A3A3', items: ['🍎', '🍓', '❤️'] },
-    { c: 'blue', hex: '#A9D6F5', items: ['🫐', '💙', '🐳'] },
-    { c: 'yellow', hex: '#FFE08A', items: ['🍌', '⭐', '🌻'] },
-    { c: 'green', hex: '#B6EBD3', items: ['🍀', '🐸', '🥒'] },
-    { c: 'purple', hex: '#C9B6F2', items: ['🍇', '💜', '🔮'] },
-    { c: 'pink', hex: '#F9C6D8', items: ['🌸', '🩷', '🦩'] },
-    { c: 'orange', hex: '#FFC9A8', items: ['🍊', '🥕', '🦊'] }
-  ];
+  const COLORS = PG.content.list('games.count.colors');
   async function colors(root) {
     const lvl = PG.level('count_colors');
     const order = shuffle(COLORS).slice(0, lvl === 3 ? 5 : 4);
@@ -170,13 +162,7 @@
   }
 
   /* ---------------- AB PATTERNS ---------------- */
-  const PAIRS = [
-    [{ e: '⭐', n: 'star', k: 'star', note: 'G5' }, { e: '💜', n: 'heart', k: 'heart', note: 'C5' }],
-    [{ e: '👑', n: 'crown', k: 'crown', note: 'E5' }, { e: '🎵', n: 'note', k: 'note', note: 'A5' }],
-    [{ e: '🌸', n: 'flower', k: 'flower', note: 'D5' }, { e: '🦋', n: 'butterfly', k: 'butterfly', note: 'G5' }],
-    [{ e: '🦆', n: 'duck', k: 'duck', note: 'F5' }, { e: '🐸', n: 'frog', k: 'frog', note: 'C6' }],
-    [{ e: '🐰', n: 'bunny', k: 'bunny', note: 'C5' }, { e: '🥕', n: 'carrot', note: 'E5' }]
-  ];
+  const PAIRS = PG.content.list('games.count.pairs');
   async function pattern(root) {
     const lvl = PG.level('count_patterns');
     const order = shuffle(PAIRS).slice(0, 3);
@@ -186,7 +172,7 @@
     await PG.ui.celebrate('count_patterns', { line: 'You are a pattern princess!' });
     alive && menu(root);
   }
-  const THIRD = [{ e: '🌙', n: 'moon', k: 'moon', note: 'B5' }, { e: '🎀', n: 'bow', note: 'F5' }, { e: '💎', n: 'gem', k: 'gem', note: 'C6' }];
+  const THIRD = PG.content.list('games.count.third');
   function patternRound(root, [a, b], r, total, kind = 'AB') {
     return new Promise(async res => {
       const c = pick(THIRD);
@@ -257,7 +243,7 @@
   }
 
   /* ---------------- MEMORY MATCH ---------------- */
-  const MEM = [{ e: '🐰', n: 'bunny' }, { e: '🦋', n: 'butterfly' }, { e: '👑', n: 'crown' }, { e: '🐱', n: 'kitty' }, { e: '🌸', n: 'flower' }, { e: '⭐', n: 'star' }, { e: '🦄', n: 'unicorn' }, { e: '🧁', n: 'cupcake' }, { e: '🦊', n: 'fox', k: 'fox' }, { e: '🐸', n: 'frog', k: 'frog' }, { e: '🦉', n: 'owl', k: 'owl' }, { e: '🧸', n: 'teddy bear', k: 'teddy' }];
+  const MEM = PG.content.list('games.count.memory');
   async function memory(root) {
     const lvl = PG.level('count_memory');
     const pairs = lvl === 1 ? 2 : lvl === 2 ? 3 : 4;

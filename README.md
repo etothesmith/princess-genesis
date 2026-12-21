@@ -46,3 +46,18 @@ Stage → **Sing-Along Songs** opens six call-and-repeat songs: Shapes, Numbers,
 - Drop the Gemini song tracks into `assets/songs/audio/` (names in the README there). A song without its track plays in **practice mode**: the narrator sings the leader lines over a soft beat and pauses for "Your turn!".
 - Art: follow `GEMINI_ASSET_PROMPTS.md` (6 backgrounds and 8 sprite sheets on #FF00FF). Sheets are chroma-keyed and sliced in the browser.
 - Grown-ups can tap the progress bar to jump within a song.
+
+## Content database (stories & games)
+All story and game content lives in **`data/`**, not in the code:
+
+- **`data/stories.json`** has `scenes` (background, CSS class and floating decor for each scene key) and `stories` (15 stories).
+- **`data/games.json`** holds `phonics` (letter, sound and two pictures), `easyLetters`, `words3` / `words4` (the Word Builder), and `count.things`, `count.colors`, `count.pairs` / `count.third` (patterns) and `count.memory`.
+
+To add a story, copy any story object in `stories.json`, give it a new `id` (e.g. `story16`), and edit it. Page types:
+- a read page: `{ "scene", "pose", "text", "taps": [[emoji, propKey|null, x%, y%, sound, "spoken line", size?, anim?]] }`
+- a choice page: `"choice": { "q", "key", "opts": [{ "v", "icon", "color", "say" }] }`; later pages can vary with `"text": { "if": "<key>", "<v1>": "...", "<v2>": "..." }`
+- a find page: `"find": { "q", "opts": [{ "e", "n", "ok": true }], "yes", "hint" }`
+- the last page: `"feelings": true` (or your own `[{ "v", "icon", "say" }]`)
+
+Poses: idle_wave, thinking, singing, dancing, reading, celebrate, detective, hug, sleepy. Sounds: tweet, chime, sparkle, giggle, notes, hoot, pop, pour, twinkle, clap, whoosh, breathe, brush, lullaby, loud, soft. Props are the keys in `js/assetManifest.js`.
+After editing, run `node tools/build_voice_lines.js` so new lines show up in Voice Studio and the Gemini voice generator.

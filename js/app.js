@@ -140,7 +140,7 @@
 
   /* ------------------------- BOOT ------------------------- */
   async function boot() {
-    await Promise.all([PG.probeAssets(), PG.audio.loadVoicePack(), PG.audio.loadRecordings()]);
+    await Promise.all([PG.content.load(), PG.probeAssets(), PG.audio.loadVoicePack(), PG.audio.loadRecordings()]);
     $('#splashHero').innerHTML = PG.char('idle_wave', { cls: 'genesis-xl bob' });
     if (PG.assetOk['scenes.hero']) { const sp = $('#splash'); sp.classList.add('has-hero'); sp.style.backgroundImage = `url('${PG.assetOk['scenes.hero']}')`; }
     $('#startBtn').onclick = () => {

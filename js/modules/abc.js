@@ -8,35 +8,9 @@
   const A = PG.audio;
   let alive = true;
 
-  PG.PHONICS = [
-    { L: 'A', s: 'ah', w: 'apple', e: '🍎', w2: 'ant', e2: '🐜' },
-    { L: 'B', s: 'buh', w: 'butterfly', e: '🦋', w2: 'bear', e2: '🐻' },
-    { L: 'C', s: 'kuh', w: 'cat', e: '🐱', w2: 'cupcake', e2: '🧁' },
-    { L: 'D', s: 'duh', w: 'dog', e: '🐶', w2: 'drum', e2: '🥁' },
-    { L: 'E', s: 'eh', w: 'egg', e: '🥚', w2: 'elephant', e2: '🐘' },
-    { L: 'F', s: 'fff', w: 'flower', e: '🌸', w2: 'fish', e2: '🐟' },
-    { L: 'G', s: 'guh', w: 'gem', e: '💎', w2: 'grapes', e2: '🍇' },
-    { L: 'H', s: 'hhh', w: 'heart', e: '💜', w2: 'hat', e2: '🎩' },
-    { L: 'I', s: 'ih', w: 'inchworm', e: '🐛', w2: 'inchworm', e2: '🐛' },
-    { L: 'J', s: 'juh', w: 'jellyfish', e: '🪼', w2: 'juice', e2: '🧃' },
-    { L: 'K', s: 'kuh', w: 'kite', e: '🪁', w2: 'koala', e2: '🐨' },
-    { L: 'L', s: 'lll', w: 'lion', e: '🦁', w2: 'leaf', e2: '🍃' },
-    { L: 'M', s: 'mmm', w: 'moon', e: '🌙', w2: 'mouse', e2: '🐭' },
-    { L: 'N', s: 'nnn', w: 'nest', e: '🪺', w2: 'nose', e2: '👃' },
-    { L: 'O', s: 'ah', w: 'octopus', e: '🐙', w2: 'otter', e2: '🦦' },
-    { L: 'P', s: 'puh', w: 'pig', e: '🐷', w2: 'pizza', e2: '🍕' },
-    { L: 'Q', s: 'kwuh', w: 'queen', e: '👸', w2: 'queen', e2: '👸' },
-    { L: 'R', s: 'rrr', w: 'rainbow', e: '🌈', w2: 'rabbit', e2: '🐰' },
-    { L: 'S', s: 'sss', w: 'star', e: '⭐', w2: 'sun', e2: '☀️' },
-    { L: 'T', s: 'tuh', w: 'tiger', e: '🐯', w2: 'teapot', e2: '🫖' },
-    { L: 'U', s: 'uh', w: 'umbrella', e: '☂️', w2: 'umbrella', e2: '☔' },
-    { L: 'V', s: 'vvv', w: 'violin', e: '🎻', w2: 'volcano', e2: '🌋' },
-    { L: 'W', s: 'wuh', w: 'whale', e: '🐳', w2: 'watermelon', e2: '🍉' },
-    { L: 'Y', s: 'yuh', w: 'yarn', e: '🧶', w2: 'yo-yo', e2: '🪀' },
-    { L: 'Z', s: 'zzz', w: 'zebra', e: '🦓', w2: 'zebra', e2: '🦓' }
-  ];
+  PG.PHONICS = PG.content.list('games.phonics');   // data/games.json
   // Level 1 sticks to the friendliest letters
-  const EASY = ['A', 'B', 'C', 'D', 'F', 'G', 'H', 'M', 'P', 'S', 'T', 'R'];
+  const EASY = PG.content.list('games.easyLetters');
 
   PG.modules.abc = {
     render(root) { alive = true; menu(root); },
@@ -244,9 +218,9 @@
   PG.TRACE_SHAPES = SHAPES;
 
   /* ---------------- (c) WORD BUILDER ---------------- */
-  const WORDS3 = [{ w: 'CAT', e: '🐱' }, { w: 'SUN', e: '☀️' }, { w: 'DOG', e: '🐶' }, { w: 'HAT', e: '🎩' }, { w: 'BEE', e: '🐝' }, { w: 'CUP', e: '🥤' }, { w: 'PIG', e: '🐷' }, { w: 'BUS', e: '🚌' }];
-  const WORDS4 = [{ w: 'STAR', e: '⭐' }, { w: 'SING', e: '🎤' }, { w: 'MOON', e: '🌙' }, { w: 'FISH', e: '🐟' }, { w: 'CAKE', e: '🎂' }, { w: 'BOOK', e: '📖' }, { w: 'FROG', e: '🐸' }];
-  PG.WORDS = [...WORDS3, ...WORDS4];
+  const WORDS3 = PG.content.list('games.words3');
+  const WORDS4 = PG.content.list('games.words4');
+  Object.defineProperty(PG, 'WORDS', { get: () => [...WORDS3, ...WORDS4], configurable: true });
   async function wordBuilder(root) {
     const lvl = PG.level('abc_words');
     const list = lvl === 1 ? shuffle(WORDS3).slice(0, 3) : lvl === 2 ? [...shuffle(WORDS3).slice(0, 2), pick(WORDS4)] : [pick(WORDS3), ...shuffle(WORDS4).slice(0, 2)];

@@ -1,0 +1,3017 @@
+{
+ "scenes": {
+  "castle": {
+   "asset": "castle_hub",
+   "cls": "scene-castle",
+   "decor": [
+    "🏰",
+    "☁️",
+    "🌈"
+   ]
+  },
+  "garden": {
+   "asset": "garden",
+   "cls": "scene-garden",
+   "decor": [
+    "🌼",
+    "🌿",
+    "🍄",
+    "🌷"
+   ]
+  },
+  "forest": {
+   "asset": "forest",
+   "cls": "scene-forest",
+   "decor": [
+    "🌳",
+    "🌲",
+    "🍄",
+    "🌳"
+   ]
+  },
+  "stage": {
+   "asset": "stage",
+   "cls": "scene-stage",
+   "decor": [
+    "✨",
+    "💫",
+    "✨",
+    "🎀"
+   ]
+  },
+  "tea": {
+   "asset": "tea_party",
+   "cls": "scene-tea",
+   "decor": [
+    "🌙",
+    "✨",
+    "⭐",
+    "🕯️"
+   ]
+  },
+  "rainbow": {
+   "asset": "rainbow",
+   "cls": "scene-rainbow",
+   "decor": [
+    "🌈",
+    "☁️",
+    "🌼",
+    "☁️"
+   ]
+  },
+  "bedroom": {
+   "asset": "bedroom",
+   "cls": "scene-tea",
+   "decor": [
+    "✨",
+    "⭐",
+    "🛏️",
+    "💤"
+   ]
+  },
+  "sea": {
+   "asset": "sea",
+   "cls": "scene-sea",
+   "decor": [
+    "🫧",
+    "🫧",
+    "🐚",
+    "🫧"
+   ]
+  },
+  "space": {
+   "asset": "space",
+   "cls": "scene-space",
+   "decor": [
+    "✨",
+    "⭐",
+    "💫",
+    "✨"
+   ]
+  },
+  "winter": {
+   "asset": "winter",
+   "cls": "scene-winter",
+   "decor": [
+    "❄️",
+    "❄️",
+    "✨",
+    "❄️"
+   ]
+  },
+  "beach": {
+   "asset": "beach",
+   "cls": "scene-beach",
+   "decor": [
+    "☀️",
+    "🐚",
+    "🌊",
+    "⛱️"
+   ]
+  },
+  "library": {
+   "asset": "library",
+   "cls": "scene-library",
+   "decor": [
+    "📚",
+    "✨",
+    "📖",
+    "⭐"
+   ]
+  }
+ },
+ "stories": [
+  {
+   "id": "story1",
+   "title": "Princess Genesis and the Lost Songbird",
+   "cover": "🐦",
+   "color": "var(--lav)",
+   "pages": [
+    {
+     "scene": "castle",
+     "pose": "idle_wave",
+     "text": "Once upon a time, Princess Genesis woke up in her sunny castle. She stretched up high and sang, la la la!",
+     "taps": [
+      [
+       "☀️",
+       null,
+       82,
+       14,
+       "chime",
+       "Good morning, sunshine!",
+       1.3,
+       "spin"
+      ],
+      [
+       "🌷",
+       "flower",
+       14,
+       74,
+       "sparkle",
+       "A pretty flower!"
+      ],
+      [
+       "🐱",
+       "kitty",
+       80,
+       72,
+       "giggle",
+       "Meow! Good morning, Princess!"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "thinking",
+     "choice": {
+      "q": "Today is a special day! Should Princess Genesis wear the sunny yellow gown, or the starry blue gown?",
+      "key": "dress",
+      "opts": [
+       {
+        "v": "yellow",
+        "icon": "🌞",
+        "color": "#FFE08A",
+        "say": "The sunny yellow gown! So bright and happy!"
+       },
+       {
+        "v": "blue",
+        "icon": "✨",
+        "color": "#86BDE6",
+        "say": "The starry blue gown! It twinkles like the night sky!"
+       }
+      ]
+     },
+     "text": "Today is a special day! Which gown should Princess Genesis wear?",
+     "taps": [
+      [
+       "👑",
+       "crown",
+       16,
+       20,
+       "chime",
+       "A shiny crown!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "text": "In the garden, Genesis heard a tiny sound. Tweet... tweet... It was a little songbird. She lost her song!",
+     "taps": [
+      [
+       "🐦",
+       "songbird",
+       76,
+       40,
+       "tweet",
+       "Tweet... I lost my song...",
+       1.3,
+       "hop"
+      ],
+      [
+       "🦋",
+       "butterfly",
+       20,
+       24,
+       "sparkle",
+       "Flutter flutter!"
+      ],
+      [
+       "🌸",
+       "flower",
+       86,
+       76,
+       "chime",
+       "Sniff sniff! It smells sweet!"
+      ]
+     ]
+    },
+    {
+     "scene": "forest",
+     "pose": "idle_wave",
+     "text": "\"Do not worry, little bird,\" said Genesis. \"I will help you find your song!\" They followed the sparkly music notes.",
+     "taps": [
+      [
+       "🎵",
+       "note",
+       22,
+       22,
+       "notes",
+       "Ding! Ding! Ding!"
+      ],
+      [
+       "🎶",
+       "note",
+       78,
+       18,
+       "notes",
+       "Follow the music!"
+      ],
+      [
+       "🦉",
+       "owl",
+       84,
+       52,
+       "hoot",
+       "Hoo hoo! This way, Princess!"
+      ],
+      [
+       "🐰",
+       "bunny",
+       14,
+       74,
+       "giggle",
+       "Hop hop hop!"
+      ]
+     ]
+    },
+    {
+     "scene": "forest",
+     "pose": "thinking",
+     "choice": {
+      "q": "The songbird is shy. Should Genesis sing loud like a lion, or soft like a lullaby?",
+      "key": "voice",
+      "opts": [
+       {
+        "v": "loud",
+        "icon": "🦁",
+        "color": "#FFC9A8",
+        "say": "Loud like a lion! Roar-la-la!",
+        "fx": "loud"
+       },
+       {
+        "v": "soft",
+        "icon": "🌙",
+        "color": "#C9B6F2",
+        "say": "Soft like a lullaby. Shhh, la la la.",
+        "fx": "soft"
+       }
+      ]
+     },
+     "text": "How should Genesis sing to the shy songbird?",
+     "taps": [
+      [
+       "🐦",
+       "songbird",
+       78,
+       44,
+       "tweet",
+       "Tweet?",
+       1.1,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": {
+      "if": "voice",
+      "loud": "Genesis sang LOUD like a brave lion! The songbird flapped her wings... and she sang too! Tweet tweet tweee!",
+      "soft": "Genesis sang soft like a lullaby. The songbird listened... and she sang too! Tweet tweet tweee!"
+     },
+     "taps": [
+      [
+       "🐦",
+       "songbird",
+       76,
+       30,
+       "tweet",
+       "Tweet tweet tweee! I found my song!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🎤",
+       "microphone",
+       20,
+       30,
+       "notes",
+       "La la laaa!"
+      ],
+      [
+       "⭐",
+       "star",
+       86,
+       76,
+       "chime",
+       "Twinkle twinkle!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "hug",
+     "text": "All the forest friends came to dance! The songbird found her song, because Princess Genesis was kind and brave.",
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       14,
+       70,
+       "giggle",
+       "Dance, dance!"
+      ],
+      [
+       "🦉",
+       "owl",
+       84,
+       26,
+       "hoot",
+       "Hooray, hooray!"
+      ],
+      [
+       "🐦",
+       "songbird",
+       80,
+       64,
+       "tweet",
+       "Thank you, Princess Genesis!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🦋",
+       "butterfly",
+       18,
+       22,
+       "sparkle",
+       "Twirl, twirl!"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she helped her friend?"
+    }
+   ]
+  },
+  {
+   "id": "story2",
+   "title": "Genesis's Starlight Tea Party",
+   "cover": "🫖",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "tea",
+     "pose": "idle_wave",
+     "text": "When the stars came out, Princess Genesis made a starlight tea party for her friends!",
+     "taps": [
+      [
+       "🌙",
+       null,
+       82,
+       14,
+       "chime",
+       "Hello, moon!",
+       1.3,
+       "spin"
+      ],
+      [
+       "⭐",
+       "star",
+       18,
+       16,
+       "sparkle",
+       "Twinkle!"
+      ],
+      [
+       "🫖",
+       null,
+       82,
+       72,
+       "pour",
+       "Pour, pour, pour!"
+      ]
+     ]
+    },
+    {
+     "scene": "tea",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should Genesis serve? Yummy cupcakes, or juicy strawberries?",
+      "key": "snack",
+      "opts": [
+       {
+        "v": "cupcake",
+        "icon": "🧁",
+        "color": "#F9C6D8",
+        "say": "Cupcakes! With sprinkles on top!"
+       },
+       {
+        "v": "berry",
+        "icon": "🍓",
+        "color": "#FFC9A8",
+        "say": "Strawberries! Red and sweet!"
+       }
+      ]
+     },
+     "text": "What should Genesis serve at the party?",
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       14,
+       72,
+       "giggle",
+       "I am hungry!"
+      ]
+     ]
+    },
+    {
+     "scene": "tea",
+     "pose": "reading",
+     "text": {
+      "if": "snack",
+      "cupcake": "Bunny came. Kitty came. Owl came too! Genesis shared the cupcakes with everyone. Sharing is caring!",
+      "berry": "Bunny came. Kitty came. Owl came too! Genesis shared the strawberries with everyone. Sharing is caring!"
+     },
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       14,
+       72,
+       "giggle",
+       "Thank you!"
+      ],
+      [
+       "🐱",
+       "kitty",
+       84,
+       72,
+       "giggle",
+       "Meow, yummy!"
+      ],
+      [
+       "🦉",
+       "owl",
+       82,
+       22,
+       "hoot",
+       "Hoo! Delicious!"
+      ],
+      [
+       {
+        "if": "snack",
+        "cupcake": "🧁",
+        "berry": "🍓"
+       },
+       null,
+       50,
+       82,
+       "pop",
+       "Num num num!"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": "Then they sang a starlight song together. Twinkle, twinkle, little star!",
+     "taps": [
+      [
+       "⭐",
+       "star",
+       20,
+       18,
+       "twinkle",
+       "Twinkle, twinkle!"
+      ],
+      [
+       "🌟",
+       "star",
+       80,
+       20,
+       "twinkle",
+       "Little star!"
+      ]
+     ]
+    },
+    {
+     "scene": "tea",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she shared with her friends?"
+    }
+   ]
+  },
+  {
+   "id": "story3",
+   "title": "Princess Genesis Finds Her Singing Voice",
+   "cover": "🎤",
+   "color": "var(--peach)",
+   "pages": [
+    {
+     "scene": "stage",
+     "pose": "thinking",
+     "text": "The royal music show was today! But Princess Genesis felt a little bit nervous. Her tummy felt wiggly.",
+     "taps": [
+      [
+       "🎤",
+       "microphone",
+       80,
+       30,
+       "notes",
+       "Testing, one, two!"
+      ],
+      [
+       "🦋",
+       "butterfly",
+       18,
+       24,
+       "sparkle",
+       "Butterflies in my tummy!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "Owl said, \"Take a big breath, Princess. Smell the flower... and blow out the candle.\" Genesis took a big, slow breath.",
+     "taps": [
+      [
+       "🌸",
+       "flower",
+       18,
+       70,
+       "breathe",
+       "Smell the flower... mmmm."
+      ],
+      [
+       "🕯️",
+       null,
+       82,
+       70,
+       "whoosh",
+       "Blow out the candle... whoooo."
+      ],
+      [
+       "🦉",
+       "owl",
+       82,
+       22,
+       "hoot",
+       "You can do it!"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should Genesis sing at the show? A happy bouncy song, or a sweet sleepy song?",
+      "key": "song",
+      "opts": [
+       {
+        "v": "bouncy",
+        "icon": "🎈",
+        "color": "#FFE08A",
+        "say": "A happy bouncy song! Boing boing!"
+       },
+       {
+        "v": "sleepy",
+        "icon": "🌙",
+        "color": "#C9B6F2",
+        "say": "A sweet sleepy song. So gentle!"
+       }
+      ]
+     },
+     "text": "What kind of song should Genesis sing?",
+     "taps": []
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": {
+      "if": "song",
+      "bouncy": "Genesis stood on the big stage and sang her happy bouncy song. Her voice was beautiful! Everyone clapped!",
+      "sleepy": "Genesis stood on the big stage and sang her sweet sleepy song. Her voice was beautiful! Everyone clapped!"
+     },
+     "taps": [
+      [
+       "👏",
+       null,
+       18,
+       26,
+       "clap",
+       "Clap clap clap!"
+      ],
+      [
+       "🌟",
+       "star",
+       82,
+       20,
+       "twinkle",
+       "You are a star!"
+      ],
+      [
+       "🐰",
+       "bunny",
+       14,
+       74,
+       "giggle",
+       "Hooray!"
+      ],
+      [
+       "🐱",
+       "kitty",
+       86,
+       74,
+       "giggle",
+       "Encore!"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she sang on the big stage?"
+    }
+   ]
+  },
+  {
+   "id": "story4",
+   "title": "Princess Genesis and the Rainbow Bridge",
+   "cover": "🌈",
+   "color": "var(--mint)",
+   "pages": [
+    {
+     "scene": "rainbow",
+     "pose": "idle_wave",
+     "text": "After the rain, Princess Genesis looked up at the sky. The rainbow bridge was there, but all of its colors were gone!",
+     "taps": [
+      [
+       "☁️",
+       "cloud",
+       18,
+       18,
+       "sparkle",
+       "Drip, drop! The rain is all done!"
+      ],
+      [
+       "☀️",
+       null,
+       82,
+       14,
+       "chime",
+       "Peekaboo, sunshine!",
+       1.3,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "find": {
+      "q": "Let us find the colors to fix the bridge! First, red. Tap the red strawberry!",
+      "opts": [
+       {
+        "e": "🍓",
+        "ok": true,
+        "n": "strawberry"
+       },
+       {
+        "e": "🫐",
+        "n": "blueberry"
+       },
+       {
+        "e": "🍌",
+        "n": "banana"
+       }
+      ],
+      "yes": "Red! The bridge is getting its red stripe back!",
+      "hint": "That one is not red. Look for the red strawberry!"
+     },
+     "text": "Find red!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "find": {
+      "q": "Next, yellow! Tap the yellow sunflower!",
+      "opts": [
+       {
+        "e": "🌻",
+        "ok": true,
+        "n": "sunflower"
+       },
+       {
+        "e": "🍀",
+        "n": "clover"
+       },
+       {
+        "e": "🍇",
+        "n": "grapes"
+       }
+      ],
+      "yes": "Yellow! Bright like the sun!",
+      "hint": "Hmm, that is not yellow. Find the yellow sunflower!"
+     },
+     "text": "Find yellow!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "find": {
+      "q": "Now blue! Tap the blue whale!",
+      "opts": [
+       {
+        "e": "🐳",
+        "ok": true,
+        "n": "whale"
+       },
+       {
+        "e": "🦊",
+        "n": "fox"
+       },
+       {
+        "e": "🐸",
+        "n": "frog"
+       }
+      ],
+      "yes": "Blue! Splash splash!",
+      "hint": "Ooh, that one is not blue. Find the big blue whale!"
+     },
+     "text": "Find blue!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "text": "Sparkle, sparkle! Red, orange, yellow, green, blue, and purple! The rainbow bridge was beautiful again!",
+     "taps": [
+      [
+       "🌈",
+       "rainbow",
+       50,
+       18,
+       "twinkle",
+       "Thank you, Princess Genesis!",
+       1.6,
+       "spin"
+      ],
+      [
+       "🦄",
+       "unicorn",
+       84,
+       66,
+       "giggle",
+       "Neigh! Hooray!"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "choice": {
+      "q": "How should Genesis cross the rainbow bridge? Walk with tiny steps, or slide down? Wheee!",
+      "key": "way",
+      "opts": [
+       {
+        "v": "walk",
+        "icon": "👣",
+        "color": "#B6EBD3",
+        "say": "Tiptoe, tiptoe, one step at a time!"
+       },
+       {
+        "v": "slide",
+        "icon": "🛝",
+        "color": "#FFE08A",
+        "say": "Wheeeee! Slide all the way down!"
+       }
+      ]
+     },
+     "text": "How should Genesis cross the bridge?"
+    },
+    {
+     "scene": "garden",
+     "pose": "dancing",
+     "text": {
+      "if": "way",
+      "walk": "Tiptoe, tiptoe! Genesis walked across the rainbow and waved to all her friends below!",
+      "slide": "Wheee! Genesis slid down the rainbow and landed in a pile of soft flowers. Everyone laughed and clapped!"
+     },
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       14,
+       70,
+       "giggle",
+       "Again! Again!"
+      ],
+      [
+       "🦋",
+       "butterfly",
+       82,
+       24,
+       "sparkle",
+       "So many colors!"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when the rainbow came back?"
+    }
+   ]
+  },
+  {
+   "id": "story5",
+   "title": "Genesis and the Missing Crown",
+   "cover": "👑",
+   "color": "var(--butter)",
+   "pages": [
+    {
+     "scene": "castle",
+     "pose": "detective",
+     "text": "Oh no! Princess Genesis woke up, and her sparkly tiara was gone! Where could it be? Let us be detectives!",
+     "taps": [
+      [
+       "🔍",
+       null,
+       82,
+       22,
+       "sparkle",
+       "Let us look for clues!",
+       1.2,
+       "spin"
+      ],
+      [
+       "🐱",
+       "kitty",
+       16,
+       72,
+       "giggle",
+       "Meow? Hee hee!"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "detective",
+     "find": {
+      "q": "Genesis found sparkly footprints! They were shaped like stars. Tap the star!",
+      "opts": [
+       {
+        "e": "🔺",
+        "n": "triangle"
+       },
+       {
+        "e": "⭐",
+        "ok": true,
+        "n": "star"
+       },
+       {
+        "e": "🟦",
+        "n": "square"
+       }
+      ],
+      "yes": "A star! Let us follow the star footprints!",
+      "hint": "That is not a star. Find the pointy twinkly star!"
+     },
+     "text": "Find the star footprint!"
+    },
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "The star footprints went to the garden. \"Bunny, have you seen my tiara?\" asked Genesis. \"Hop hop! Look by the flowers!\"",
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       80,
+       66,
+       "giggle",
+       "Hop, hop! Look by the flowers!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🌷",
+       "flower",
+       16,
+       72,
+       "chime",
+       "Not here!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "find": {
+      "q": "Which flower has the sparkle? Tap the flower with the twinkle!",
+      "opts": [
+       {
+        "e": "🌷",
+        "n": "tulip"
+       },
+       {
+        "e": "🌻",
+        "n": "sunflower"
+       },
+       {
+        "e": "🌸",
+        "ok": true,
+        "n": "flower",
+        "badge": "✨"
+       }
+      ],
+      "yes": "Peek! Behind the pink flower was... Kitty! Wearing the tiara!",
+      "hint": "Look for the flower with the little sparkle!"
+     },
+     "text": "Find the sparkly flower!"
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "choice": {
+      "q": "Kitty was playing dress up! Should Genesis take turns with the tiara, or make Kitty a flower crown?",
+      "key": "share",
+      "opts": [
+       {
+        "v": "turns",
+        "icon": "🤝",
+        "color": "#C9B6F2",
+        "say": "Taking turns! First Kitty, then Genesis!"
+       },
+       {
+        "v": "make",
+        "icon": "🌼",
+        "color": "#FFE08A",
+        "say": "A flower crown for Kitty! What a kind idea!"
+       }
+      ]
+     },
+     "text": "What should Genesis do?"
+    },
+    {
+     "scene": "castle",
+     "pose": "hug",
+     "text": {
+      "if": "share",
+      "turns": "Genesis and Kitty took turns wearing the tiara. Taking turns makes playing even more fun!",
+      "make": "Genesis made the prettiest flower crown for Kitty. Now they both looked like royal princesses!"
+     },
+     "taps": [
+      [
+       "🐱",
+       "kitty",
+       80,
+       68,
+       "giggle",
+       "Thank you, Princess! Purrrr!",
+       1.2,
+       "hop"
+      ],
+      [
+       "👑",
+       "crown",
+       18,
+       22,
+       "chime",
+       "Sparkle sparkle!"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she shared with Kitty?"
+    }
+   ]
+  },
+  {
+   "id": "story6",
+   "title": "Princess Genesis and the Sleepy Moon",
+   "cover": "🌙",
+   "color": "var(--lav)",
+   "pages": [
+    {
+     "scene": "bedroom",
+     "pose": "idle_wave",
+     "text": "The stars were twinkling over the castle. Yawn! It was almost bedtime for Princess Genesis.",
+     "taps": [
+      [
+       "🌙",
+       "moon",
+       80,
+       16,
+       "chime",
+       "Goodnight, little princess!",
+       1.3,
+       "spin"
+      ],
+      [
+       "🦉",
+       "owl",
+       18,
+       22,
+       "hoot",
+       "Hoo hoo, sleepy time!"
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "thinking",
+     "choice": {
+      "q": "First, bath time! Should Genesis play with the rubber duck, or the bubbly bubbles?",
+      "key": "bath",
+      "opts": [
+       {
+        "v": "duck",
+        "icon": "🦆",
+        "color": "#FFE08A",
+        "say": "Quack quack! The rubber duck!"
+       },
+       {
+        "v": "bubbles",
+        "icon": "🫧",
+        "color": "#A9D6F5",
+        "say": "Pop pop pop! Bubbly bubbles!"
+       }
+      ]
+     },
+     "text": "Bath time!"
+    },
+    {
+     "scene": "bedroom",
+     "pose": "celebrate",
+     "text": {
+      "if": "bath",
+      "duck": "Splish splash, quack quack! Next, Genesis brushed her teeth. Top teeth, bottom teeth, brush brush brush!",
+      "bubbles": "Pop, pop, pop went the bubbles! Next, Genesis brushed her teeth. Top teeth, bottom teeth, brush brush brush!"
+     },
+     "taps": [
+      [
+       "🪥",
+       null,
+       80,
+       30,
+       "brush",
+       "Brush, brush, brush! Sparkly clean!",
+       1.2
+      ],
+      [
+       {
+        "if": "bath",
+        "duck": "🦆",
+        "bubbles": "🫧"
+       },
+       "duck",
+       18,
+       70,
+       "pop",
+       "Splish splash!"
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "thinking",
+     "choice": {
+      "q": "Which pajamas should Genesis wear? Twinkly stars, or little hearts?",
+      "key": "pj",
+      "opts": [
+       {
+        "v": "stars",
+        "icon": "🌟",
+        "color": "#C9B6F2",
+        "say": "Twinkly star pajamas!"
+       },
+       {
+        "v": "hearts",
+        "icon": "💜",
+        "color": "#F9C6D8",
+        "say": "Little heart pajamas!"
+       }
+      ]
+     },
+     "text": "Pick the pajamas!"
+    },
+    {
+     "scene": "bedroom",
+     "pose": "reading",
+     "text": {
+      "if": "pj",
+      "stars": "In her cozy star pajamas, Genesis picked a bedtime book and snuggled her teddy bear.",
+      "hearts": "In her cozy heart pajamas, Genesis picked a bedtime book and snuggled her teddy bear."
+     },
+     "taps": [
+      [
+       "🧸",
+       "teddy",
+       18,
+       70,
+       "giggle",
+       "Snuggle, snuggle!",
+       1.2,
+       "hop"
+      ],
+      [
+       "📖",
+       null,
+       82,
+       30,
+       "pour",
+       "Once upon a time..."
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "singing",
+     "text": "Then she sang a soft lullaby. Goodnight moon. Goodnight stars. Goodnight castle. Goodnight, everyone.",
+     "taps": [
+      [
+       "🌙",
+       "moon",
+       80,
+       16,
+       "lullaby",
+       "Goodnight, Genesis.",
+       1.3
+      ],
+      [
+       "⭐",
+       "star",
+       20,
+       20,
+       "twinkle",
+       "Twinkle, twinkle."
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "sleepy",
+     "feelings": [
+      {
+       "v": "cozy",
+       "icon": "🧸",
+       "say": "Cozy! Warm and snuggly!"
+      },
+      {
+       "v": "sleepy",
+       "icon": "😴",
+       "say": "Sleepy! Time to close our eyes!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! What a lovely day!"
+      }
+     ],
+     "text": "How does Genesis feel at bedtime?"
+    }
+   ]
+  },
+  {
+   "id": "story7",
+   "title": "Princess Genesis Under the Sea",
+   "cover": "🐬",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "sea",
+     "pose": "idle_wave",
+     "text": "Splash! Princess Genesis put on her bubble crown and swam down, down, down under the sea.",
+     "taps": [
+      [
+       "🐬",
+       "dolphin",
+       80,
+       22,
+       "sparkle",
+       "Hello, Princess! Come swim with me!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🐠",
+       "fish",
+       16,
+       30,
+       "pop",
+       "Blub blub!"
+      ],
+      [
+       "🫧",
+       null,
+       84,
+       70,
+       "pop",
+       "Pop, pop, bubbles!"
+      ]
+     ]
+    },
+    {
+     "scene": "sea",
+     "pose": "thinking",
+     "text": "Dolphin was sad. \"My friend Sea Turtle is lost. Can you help me find her?\" \"Yes!\" said Genesis. \"Let's look together!\"",
+     "taps": [
+      [
+       "🐬",
+       "dolphin",
+       80,
+       26,
+       "sparkle",
+       "Thank you, Princess!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🐙",
+       "octopus",
+       16,
+       66,
+       "giggle",
+       "Wiggle, wiggle, eight arms!"
+      ]
+     ]
+    },
+    {
+     "scene": "sea",
+     "pose": "detective",
+     "find": {
+      "q": "Who is hiding in the seaweed? Tap the sea turtle!",
+      "opts": [
+       {
+        "e": "🦀",
+        "n": "crab"
+       },
+       {
+        "e": "🐢",
+        "ok": true,
+        "n": "sea turtle"
+       },
+       {
+        "e": "🪼",
+        "n": "jellyfish"
+       }
+      ],
+      "yes": "You found Sea Turtle! She was taking a nap in the seaweed!",
+      "hint": "That is not the turtle. Look for the one with a shell on her back!"
+     },
+     "text": "Find the sea turtle!"
+    },
+    {
+     "scene": "sea",
+     "pose": "thinking",
+     "choice": {
+      "q": "Sea Turtle wants to play! Should they race the seahorses, or count the starfish?",
+      "key": "play",
+      "opts": [
+       {
+        "v": "race",
+        "icon": "🌊",
+        "color": "#A9D6F5",
+        "say": "A race! Swim, swim, swim!"
+       },
+       {
+        "v": "count",
+        "icon": "⭐",
+        "color": "#FFE08A",
+        "say": "Count the starfish! One, two, three!"
+       }
+      ]
+     },
+     "text": "What should they play?"
+    },
+    {
+     "scene": "sea",
+     "pose": "celebrate",
+     "text": {
+      "if": "play",
+      "race": "Swish, swish! Genesis, Dolphin, and Sea Turtle raced the seahorses. Everybody was a winner!",
+      "count": "One starfish, two starfish, three starfish! Genesis counted all the starfish on the sand."
+     },
+     "taps": [
+      [
+       "🐢",
+       "turtle",
+       18,
+       66,
+       "giggle",
+       "That was so fun!",
+       1.2,
+       "hop"
+      ],
+      [
+       {
+        "if": "play",
+        "race": "🌊",
+        "count": "⭐"
+       },
+       {
+        "if": "play",
+        "race": "seahorse",
+        "count": "starfish"
+       },
+       82,
+       30,
+       "chime",
+       "Wheee!",
+       1.2,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "sea",
+     "pose": "singing",
+     "text": "Then Genesis sang a bubbly song. Blub, blub, la la la! All the sea friends sang along.",
+     "taps": [
+      [
+       "🐠",
+       "fish",
+       16,
+       24,
+       "notes",
+       "La la blub!"
+      ],
+      [
+       "🦀",
+       "crab",
+       84,
+       72,
+       "clap",
+       "Clap, clap, snip, snip!"
+      ],
+      [
+       "🪼",
+       "jellyfish",
+       82,
+       22,
+       "sparkle",
+       "Glow, glow!"
+      ]
+     ]
+    },
+    {
+     "scene": "sea",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she helped Dolphin find his friend?"
+    }
+   ]
+  },
+  {
+   "id": "story8",
+   "title": "Princess Genesis Blasts Off to Space",
+   "cover": "🚀",
+   "color": "var(--lav)",
+   "pages": [
+    {
+     "scene": "space",
+     "pose": "idle_wave",
+     "text": "Princess Genesis climbed into her sparkly rocket. Seat belt on! Helmet on! Ready to fly to the stars!",
+     "taps": [
+      [
+       "🚀",
+       "rocket",
+       80,
+       30,
+       "whoosh",
+       "Zoom zoom!",
+       1.4,
+       "hop"
+      ],
+      [
+       "⭐",
+       "star",
+       16,
+       20,
+       "twinkle",
+       "Twinkle, twinkle!"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "thinking",
+     "find": {
+      "q": "Count down with me! Five, four, three, two... Which number comes next? Tap the number one!",
+      "opts": [
+       {
+        "e": "3️⃣",
+        "n": "three"
+       },
+       {
+        "e": "1️⃣",
+        "ok": true,
+        "n": "one"
+       },
+       {
+        "e": "5️⃣",
+        "n": "five"
+       }
+      ],
+      "yes": "One! Blast off! Whoooosh!",
+      "hint": "We said five, four, three, two... What comes after two? One!"
+     },
+     "text": "Count down to blast off!"
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "Whoosh! The rocket flew past the moon and the stars. Then Genesis saw a little green friend waving hello.",
+     "taps": [
+      [
+       "👽",
+       "alien",
+       80,
+       60,
+       "giggle",
+       "Bleep bloop! Hello!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🪐",
+       "planet",
+       18,
+       22,
+       "spin",
+       "A planet with a ring!",
+       1.2,
+       "spin"
+      ],
+      [
+       "🌙",
+       "moon",
+       84,
+       16,
+       "chime",
+       "Hello, moon!"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "thinking",
+     "text": "\"I'm Bleep,\" said the little alien. \"I'm new here, and I don't have a friend yet.\" Genesis smiled. \"I'll be your friend!\"",
+     "taps": [
+      [
+       "👽",
+       "alien",
+       80,
+       60,
+       "sparkle",
+       "A friend! Yay!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should Genesis and Bleep do? Bounce on the moon, or ride a shooting star?",
+      "key": "fun",
+      "opts": [
+       {
+        "v": "bounce",
+        "icon": "🌙",
+        "color": "#C9B6F2",
+        "say": "Bounce on the moon! Boing, boing, boing!"
+       },
+       {
+        "v": "ride",
+        "icon": "🌠",
+        "color": "#FFE08A",
+        "say": "Ride a shooting star! Wheeeee!"
+       }
+      ]
+     },
+     "text": "What should the new friends do?"
+    },
+    {
+     "scene": "space",
+     "pose": "dancing",
+     "text": {
+      "if": "fun",
+      "bounce": "Boing! Boing! Genesis and Bleep bounced so high on the soft moon. They giggled and giggled!",
+      "ride": "Wheee! Genesis and Bleep rode a shooting star all the way around the planet!"
+     },
+     "taps": [
+      [
+       "👽",
+       "alien",
+       82,
+       62,
+       "giggle",
+       "Again! Again!",
+       1.2,
+       "hop"
+      ],
+      [
+       {
+        "if": "fun",
+        "bounce": "🌙",
+        "ride": "🌠"
+       },
+       {
+        "if": "fun",
+        "bounce": "moon",
+        "ride": "shootingstar"
+       },
+       18,
+       22,
+       "twinkle",
+       "So high!",
+       1.3,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "hug",
+     "text": "Then it was time to fly home. \"Bye, Bleep! See you soon!\" Bleep waved and waved. Making a new friend feels wonderful.",
+     "taps": [
+      [
+       "👽",
+       "alien",
+       80,
+       60,
+       "chime",
+       "Bye bye, Princess Genesis!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🚀",
+       "rocket",
+       18,
+       28,
+       "whoosh",
+       "Zoom, home we go!"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Genesis made a new friend!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Genesis was kind to Bleep!"
+      },
+      {
+       "v": "excited",
+       "icon": "🤩",
+       "say": "Excited! Space is so much fun!"
+      }
+     ],
+     "text": "How did Genesis feel when she made a new friend?"
+    }
+   ]
+  },
+  {
+   "id": "story9",
+   "title": "Genesis and the Snowy Day Surprise",
+   "cover": "⛄",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "winter",
+     "pose": "idle_wave",
+     "text": "Princess Genesis looked out the window. Snow! Soft, white snow was everywhere! She put on her warm coat and ran outside.",
+     "taps": [
+      [
+       "❄️",
+       "snowflake",
+       18,
+       18,
+       "twinkle",
+       "Every snowflake is different!",
+       1.2,
+       "spin"
+      ],
+      [
+       "🐧",
+       "penguin",
+       82,
+       70,
+       "giggle",
+       "Waddle, waddle! Hello!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "thinking",
+     "text": "\"Let's build a snowman!\" said Genesis. She rolled a big ball, a middle ball, and a little ball. Roll, roll, roll!",
+     "taps": [
+      [
+       "⛄",
+       "snowman",
+       80,
+       58,
+       "pop",
+       "Hello! I'm a snowman!",
+       1.4,
+       "hop"
+      ],
+      [
+       "🐻‍❄️",
+       "polarbear",
+       16,
+       66,
+       "giggle",
+       "Can I help too?"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "thinking",
+     "choice": {
+      "q": "The snowman is cold! Should Genesis give him a warm hat, or cozy mittens?",
+      "key": "warm",
+      "opts": [
+       {
+        "v": "hat",
+        "icon": "🧢",
+        "color": "#A9D6F5",
+        "say": "A warm, fuzzy hat! Snug as a bug!"
+       },
+       {
+        "v": "mittens",
+        "icon": "🧤",
+        "color": "#F9C6D8",
+        "say": "Cozy mittens for his twig hands!"
+       }
+      ]
+     },
+     "text": "What should the snowman wear?"
+    },
+    {
+     "scene": "winter",
+     "pose": "celebrate",
+     "text": {
+      "if": "warm",
+      "hat": "Genesis put the fuzzy hat on the snowman. He smiled a big smile! \"Thank you, Princess!\"",
+      "mittens": "Genesis put the cozy mittens on the snowman. He waved hello! \"Thank you, Princess!\""
+     },
+     "taps": [
+      [
+       "⛄",
+       "snowman",
+       80,
+       56,
+       "chime",
+       "I feel so cozy now!",
+       1.4,
+       "wiggle"
+      ],
+      [
+       {
+        "if": "warm",
+        "hat": "🧢",
+        "mittens": "🧤"
+       },
+       {
+        "if": "warm",
+        "hat": "winterhat",
+        "mittens": "mittens"
+       },
+       18,
+       26,
+       "sparkle",
+       "So warm!",
+       1.2,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "detective",
+     "find": {
+      "q": "Penguin lost his sled in the snow! Tap the sled!",
+      "opts": [
+       {
+        "e": "🛷",
+        "ok": true,
+        "n": "sled"
+       },
+       {
+        "e": "🧣",
+        "n": "scarf"
+       },
+       {
+        "e": "🎿",
+        "n": "skis"
+       }
+      ],
+      "yes": "The sled! Wheee! Penguin slid down the snowy hill!",
+      "hint": "That is not the sled. Find the one you sit on to slide!"
+     },
+     "text": "Find Penguin's sled!"
+    },
+    {
+     "scene": "winter",
+     "pose": "reading",
+     "text": "Brrr! It was time to warm up. Genesis made hot cocoa for Penguin and Polar Bear. Blow, blow, it's hot! Sip, sip. Yum!",
+     "taps": [
+      [
+       "☕",
+       "cocoa",
+       80,
+       66,
+       "breathe",
+       "Blow on it first. Whooo!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🐧",
+       "penguin",
+       16,
+       66,
+       "giggle",
+       "Yummy, warm cocoa!"
+      ],
+      [
+       "🍪",
+       "cookie",
+       84,
+       24,
+       "pop",
+       "Crunch, crunch!"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "cozy",
+       "icon": "🧣",
+       "say": "Cozy! Warm cocoa and good friends!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Snow days are fun!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Genesis helped the snowman stay warm!"
+      }
+     ],
+     "text": "How did Genesis feel on the snowy day?"
+    }
+   ]
+  },
+  {
+   "id": "story10",
+   "title": "Beach Day with Princess Genesis",
+   "cover": "🏖️",
+   "color": "var(--butter)",
+   "pages": [
+    {
+     "scene": "beach",
+     "pose": "idle_wave",
+     "text": "The sun was shining! Princess Genesis put on her sun hat and walked on the warm sand. Swish, swash, went the waves.",
+     "taps": [
+      [
+       "☀️",
+       null,
+       82,
+       14,
+       "chime",
+       "Hello, sunshine!",
+       1.3,
+       "spin"
+      ],
+      [
+       "🌊",
+       null,
+       16,
+       40,
+       "whoosh",
+       "Swish, swash!"
+      ],
+      [
+       "🐚",
+       "seashell",
+       84,
+       74,
+       "sparkle",
+       "Listen! I sound like the ocean!"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should Genesis build in the sand? A tall sand castle, or a big sand turtle?",
+      "key": "build",
+      "opts": [
+       {
+        "v": "castle",
+        "icon": "🏰",
+        "color": "#FFE08A",
+        "say": "A tall sand castle! Fit for a princess!"
+       },
+       {
+        "v": "turtle",
+        "icon": "🐢",
+        "color": "#B6EBD3",
+        "say": "A big sand turtle! So cute!"
+       }
+      ]
+     },
+     "text": "What should Genesis build?"
+    },
+    {
+     "scene": "beach",
+     "pose": "celebrate",
+     "text": {
+      "if": "build",
+      "castle": "Scoop, pat, pat! Genesis built a tall sand castle with a flag on top. It was beautiful!",
+      "turtle": "Scoop, pat, pat! Genesis built a big sand turtle with a shell made of seashells. It was beautiful!"
+     },
+     "taps": [
+      [
+       "🦀",
+       "crab",
+       82,
+       70,
+       "giggle",
+       "Snip snip! I love it!",
+       1.2,
+       "hop"
+      ],
+      [
+       {
+        "if": "build",
+        "castle": "🏰",
+        "turtle": "🐢"
+       },
+       {
+        "if": "build",
+        "castle": null,
+        "turtle": "turtle"
+       },
+       18,
+       64,
+       "sparkle",
+       "Ta-da!",
+       1.3,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "thinking",
+     "text": "Oh no! A big wave came. Swoosh! Crab's little sand house washed away. Crab felt sad. \"I can help,\" said Genesis.",
+     "taps": [
+      [
+       "🦀",
+       "crab",
+       80,
+       70,
+       "pop",
+       "My house is gone...",
+       1.1,
+       "wiggle"
+      ],
+      [
+       "🌊",
+       null,
+       18,
+       40,
+       "whoosh",
+       "Swoosh!"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "detective",
+     "find": {
+      "q": "Let's find the best spot for Crab's new house. Tap the big rock that keeps the waves away!",
+      "opts": [
+       {
+        "e": "🪨",
+        "ok": true,
+        "n": "rock"
+       },
+       {
+        "e": "🌊",
+        "n": "wave"
+       },
+       {
+        "e": "☂️",
+        "n": "umbrella"
+       }
+      ],
+      "yes": "The big rock! The waves can't reach here. Genesis and Crab built a new house together!",
+      "hint": "The waves would get that one wet! Find the big rock!"
+     },
+     "text": "Find a safe spot for Crab!"
+    },
+    {
+     "scene": "beach",
+     "pose": "dancing",
+     "text": "Crab danced a happy dance. Snip, snip, side to side! Then Genesis and Crab shared a cold, yummy ice cream.",
+     "taps": [
+      [
+       "🍦",
+       "icecream",
+       82,
+       26,
+       "pop",
+       "Lick, lick! Yum!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🦀",
+       "crab",
+       16,
+       70,
+       "clap",
+       "Thank you, Princess!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she helped Crab build a new house?"
+    }
+   ]
+  },
+  {
+   "id": "story11",
+   "title": "The Royal Library Letter Mix-Up",
+   "cover": "📚",
+   "color": "var(--peach)",
+   "pages": [
+    {
+     "scene": "library",
+     "pose": "reading",
+     "text": "Princess Genesis loved the royal library. So many books! Owl the librarian waved hello. \"Hoo hoo! Welcome, Princess!\"",
+     "taps": [
+      [
+       "🦉",
+       "owl",
+       82,
+       22,
+       "hoot",
+       "Shhh, it's reading time. Hoo hoo!",
+       1.2,
+       "hop"
+      ],
+      [
+       "📖",
+       null,
+       16,
+       70,
+       "pour",
+       "Once upon a time..."
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "thinking",
+     "text": "\"Oh no!\" said Owl. \"The wind blew in, and all the letters fell out of my alphabet book! Can you help put them back?\"",
+     "taps": [
+      [
+       "🍃",
+       null,
+       18,
+       22,
+       "whoosh",
+       "Whoosh! The wind!",
+       1.2,
+       "spin"
+      ],
+      [
+       "🦉",
+       "owl",
+       82,
+       24,
+       "hoot",
+       "Oh my, oh my!"
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "detective",
+     "find": {
+      "q": "First the letter A. A says ah, like apple! Tap the A!",
+      "opts": [
+       {
+        "e": "🅰️",
+        "ok": true,
+        "n": "A"
+       },
+       {
+        "e": "🅱️",
+        "n": "B"
+       },
+       {
+        "e": "Ⓜ️",
+        "n": "M"
+       }
+      ],
+      "yes": "A! A says ah, like apple!",
+      "hint": "That is a different letter. Find A, the one that looks like a little tent!"
+     },
+     "text": "Find the letter A!"
+    },
+    {
+     "scene": "library",
+     "pose": "detective",
+     "find": {
+      "q": "Next the letter B. B says buh, like butterfly! Tap the B!",
+      "opts": [
+       {
+        "e": "Ⓜ️",
+        "n": "M"
+       },
+       {
+        "e": "🅾️",
+        "n": "O"
+       },
+       {
+        "e": "🅱️",
+        "ok": true,
+        "n": "B"
+       }
+      ],
+      "yes": "B! B says buh, like butterfly!",
+      "hint": "Not that one. Find B, with two bumps on its side!"
+     },
+     "text": "Find the letter B!"
+    },
+    {
+     "scene": "library",
+     "pose": "detective",
+     "find": {
+      "q": "Now the letter O. O is round like a circle! Tap the O!",
+      "opts": [
+       {
+        "e": "🅾️",
+        "ok": true,
+        "n": "O"
+       },
+       {
+        "e": "🅰️",
+        "n": "A"
+       },
+       {
+        "e": "Ⓜ️",
+        "n": "M"
+       }
+      ],
+      "yes": "O! Round like a circle!",
+      "hint": "Find the round letter, like a circle!"
+     },
+     "text": "Find the letter O!"
+    },
+    {
+     "scene": "library",
+     "pose": "thinking",
+     "choice": {
+      "q": "The alphabet book is fixed! Which story should Genesis read next? The silly dinosaur, or the dancing pig?",
+      "key": "book",
+      "opts": [
+       {
+        "v": "dino",
+        "icon": "🦕",
+        "color": "#B6EBD3",
+        "say": "The silly dinosaur! Stomp, stomp, roar!"
+       },
+       {
+        "v": "pig",
+        "icon": "🐷",
+        "color": "#F9C6D8",
+        "say": "The dancing pig! Oink, oink, twirl!"
+       }
+      ]
+     },
+     "text": "Pick the next book!"
+    },
+    {
+     "scene": "library",
+     "pose": "reading",
+     "text": {
+      "if": "book",
+      "dino": "Genesis read the silly dinosaur story to Owl. The dinosaur danced and stomped and roared! Owl laughed and laughed.",
+      "pig": "Genesis read the dancing pig story to Owl. The pig twirled and twirled in the mud! Owl laughed and laughed."
+     },
+     "taps": [
+      [
+       "🦉",
+       "owl",
+       82,
+       24,
+       "hoot",
+       "Hoo hoo hoo! Read it again!",
+       1.2,
+       "hop"
+      ],
+      [
+       {
+        "if": "book",
+        "dino": "🦕",
+        "pig": "🐷"
+       },
+       null,
+       18,
+       66,
+       "giggle",
+       "Hee hee!",
+       1.3,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Genesis knows her letters!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Books are the best!"
+      },
+      {
+       "v": "helpful",
+       "icon": "🤝",
+       "say": "Helpful! Genesis helped Owl fix the book!"
+      }
+     ],
+     "text": "How did Genesis feel when she fixed the alphabet book?"
+    }
+   ]
+  },
+  {
+   "id": "story12",
+   "title": "Genesis and the Brave Little Bunny",
+   "cover": "🐰",
+   "color": "var(--mint)",
+   "pages": [
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "Rumble, rumble! Dark clouds came over the garden. Little Bunny hid under a big leaf. She was shaking.",
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       80,
+       68,
+       "pop",
+       "I'm scared of the thunder...",
+       1.1,
+       "wiggle"
+      ],
+      [
+       "☁️",
+       "cloud",
+       18,
+       18,
+       "whoosh",
+       "Rumble, rumble!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "hug",
+     "text": "Genesis sat close to Bunny. \"It's okay to feel scared,\" she said softly. \"I'm right here with you.\"",
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       80,
+       68,
+       "chime",
+       "You'll stay with me?",
+       1.1,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "text": "\"Let's take a big breath,\" said Genesis. \"Smell the flower... and blow out the candle.\" Bunny breathed in, and breathed out.",
+     "taps": [
+      [
+       "🌸",
+       "flower",
+       16,
+       70,
+       "breathe",
+       "Smell the flower... mmmm.",
+       1.2
+      ],
+      [
+       "🕯️",
+       null,
+       84,
+       30,
+       "whoosh",
+       "Blow out the candle... whoooo."
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "choice": {
+      "q": "What could help Bunny feel brave? Sing a brave song, or count the raindrops together?",
+      "key": "brave",
+      "opts": [
+       {
+        "v": "sing",
+        "icon": "🎵",
+        "color": "#C9B6F2",
+        "say": "Sing a brave song! I am brave, I am strong!",
+        "fx": "soft"
+       },
+       {
+        "v": "count",
+        "icon": "💧",
+        "color": "#A9D6F5",
+        "say": "Count the raindrops! One, two, three, four, five!"
+       }
+      ]
+     },
+     "text": "How can Bunny feel brave?"
+    },
+    {
+     "scene": "garden",
+     "pose": "singing",
+     "text": {
+      "if": "brave",
+      "sing": "Genesis and Bunny sang, \"I am brave, I am strong, I can sing my brave song!\" Bunny stopped shaking.",
+      "count": "One drop, two drops, three drops, four, five! Bunny counted and counted, and she stopped shaking."
+     },
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       80,
+       66,
+       "giggle",
+       "I feel a little braver!",
+       1.2,
+       "hop"
+      ],
+      [
+       {
+        "if": "brave",
+        "sing": "🎵",
+        "count": "💧"
+       },
+       {
+        "if": "brave",
+        "sing": "note",
+        "count": null
+       },
+       18,
+       24,
+       "notes",
+       "Plink, plink!"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "text": "Then the rain stopped, and the sun peeked out. Look! A rainbow! \"I did it!\" said Bunny. \"I was brave!\"",
+     "taps": [
+      [
+       "🌈",
+       "rainbow",
+       50,
+       16,
+       "twinkle",
+       "Hooray for brave Bunny!",
+       1.5,
+       "spin"
+      ],
+      [
+       "🐰",
+       "bunny",
+       82,
+       66,
+       "giggle",
+       "Hop, hop, hooray!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Bunny was so brave!"
+      },
+      {
+       "v": "calm",
+       "icon": "🌸",
+       "say": "Calm! Big breaths help us feel calm."
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Genesis stayed with her friend!"
+      }
+     ],
+     "text": "How did Bunny feel at the end?"
+    }
+   ]
+  },
+  {
+   "id": "story13",
+   "title": "Princess Genesis's Big Birthday Party",
+   "cover": "🎂",
+   "color": "var(--peach)",
+   "pages": [
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "text": "Today was a very special day. It was Kitty's birthday! Princess Genesis wanted to throw the best party ever.",
+     "taps": [
+      [
+       "🐱",
+       "kitty",
+       80,
+       68,
+       "giggle",
+       "Meow! It's my birthday!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🎈",
+       null,
+       18,
+       20,
+       "pop",
+       "Pop! A balloon!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🎉",
+       null,
+       84,
+       20,
+       "sparkle",
+       "Party time!"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "thinking",
+     "choice": {
+      "q": "What kind of cake should Genesis make? Chocolate, or strawberry?",
+      "key": "cake",
+      "opts": [
+       {
+        "v": "chocolate",
+        "icon": "🍫",
+        "color": "#E2C2A4",
+        "say": "Chocolate cake! Yummy and gooey!"
+       },
+       {
+        "v": "strawberry",
+        "icon": "🍓",
+        "color": "#F9C6D8",
+        "say": "Strawberry cake! Pink and sweet!"
+       }
+      ]
+     },
+     "text": "Pick the birthday cake!"
+    },
+    {
+     "scene": "stage",
+     "pose": "thinking",
+     "find": {
+      "q": "Kitty is turning three! Tap the cake with three candles!",
+      "opts": [
+       {
+        "e": "🕯️",
+        "n": "one candle"
+       },
+       {
+        "e": "🎂",
+        "ok": true,
+        "n": "three candles",
+        "badge": "3"
+       },
+       {
+        "e": "🧁",
+        "n": "cupcake"
+       }
+      ],
+      "yes": "Three candles! One, two, three! Kitty is three!",
+      "hint": "Count the candles! Find the cake with three!"
+     },
+     "text": "Find three candles!"
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": {
+      "if": "cake",
+      "chocolate": "Everyone sang a birthday song to Kitty. Then Kitty made a wish and blew out the candles. Whoooo! Chocolate cake for everyone!",
+      "strawberry": "Everyone sang a birthday song to Kitty. Then Kitty made a wish and blew out the candles. Whoooo! Strawberry cake for everyone!"
+     },
+     "taps": [
+      [
+       "🐱",
+       "kitty",
+       80,
+       66,
+       "whoosh",
+       "Whoooo! I made a wish!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🎂",
+       "cake",
+       18,
+       66,
+       "sparkle",
+       "Happy birthday, Kitty!",
+       1.2,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "thinking",
+     "choice": {
+      "q": "Party game time! Should they dance the freeze dance, or play hide and seek?",
+      "key": "game",
+      "opts": [
+       {
+        "v": "freeze",
+        "icon": "🕺",
+        "color": "#C9B6F2",
+        "say": "Freeze dance! Dance, dance... freeze!",
+        "fx": "loud"
+       },
+       {
+        "v": "hide",
+        "icon": "🙈",
+        "color": "#B6EBD3",
+        "say": "Hide and seek! One, two, three, ready or not!"
+       }
+      ]
+     },
+     "text": "Pick a party game!"
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": {
+      "if": "game",
+      "freeze": "Dance, dance, dance... FREEZE! Everyone froze like statues. Bunny wobbled and everybody giggled!",
+      "hide": "Bunny hid behind a balloon. Owl hid behind the cake. And Kitty hid under the table. Found you! Found you! Found you!"
+     },
+     "taps": [
+      [
+       "🐰",
+       "bunny",
+       16,
+       68,
+       "giggle",
+       "Hee hee hee!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🦉",
+       "owl",
+       84,
+       22,
+       "hoot",
+       "Hoo hoo! What fun!"
+      ],
+      [
+       "🎁",
+       null,
+       82,
+       70,
+       "sparkle",
+       "A present for Kitty!"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Parties are so much fun!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Genesis made Kitty's day special!"
+      },
+      {
+       "v": "silly",
+       "icon": "🤪",
+       "say": "Silly! All that giggling!"
+      }
+     ],
+     "text": "How did everyone feel at Kitty's party?"
+    }
+   ]
+  },
+  {
+   "id": "story14",
+   "title": "Princess Genesis Plants a Garden",
+   "cover": "🌻",
+   "color": "var(--mint)",
+   "pages": [
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "Princess Genesis found a tiny seed. \"I'm going to plant a flower!\" she said. She dug a little hole and put the seed inside.",
+     "taps": [
+      [
+       "🌱",
+       null,
+       80,
+       70,
+       "pop",
+       "A tiny seed! It's sleeping.",
+       1.2,
+       "hop"
+      ],
+      [
+       "🐛",
+       null,
+       18,
+       70,
+       "giggle",
+       "Wiggle, wiggle! Hello!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "detective",
+     "find": {
+      "q": "What does the seed need to drink? Tap the water!",
+      "opts": [
+       {
+        "e": "💧",
+        "ok": true,
+        "n": "water"
+       },
+       {
+        "e": "🍪",
+        "n": "cookie"
+       },
+       {
+        "e": "🧃",
+        "n": "juice"
+       }
+      ],
+      "yes": "Water! Drip, drop, drip! The seed drank it all up!",
+      "hint": "Plants don't drink that! Find the water drop!"
+     },
+     "text": "Find what the seed needs!"
+    },
+    {
+     "scene": "garden",
+     "pose": "detective",
+     "find": {
+      "q": "Plants need light too! Tap the bright sun!",
+      "opts": [
+       {
+        "e": "🌙",
+        "n": "moon"
+       },
+       {
+        "e": "☀️",
+        "ok": true,
+        "n": "sun"
+       },
+       {
+        "e": "☁️",
+        "n": "cloud"
+       }
+      ],
+      "yes": "The sun! Warm sunshine helps the seed grow!",
+      "hint": "Look for the bright, warm sun!"
+     },
+     "text": "Find the sunshine!"
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "text": "Genesis waited and waited. Waiting is hard! Every day she gave the seed water and sang it a little song. Grow, little seed, grow!",
+     "taps": [
+      [
+       "🌱",
+       null,
+       80,
+       70,
+       "notes",
+       "Grow, grow, grow!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🦋",
+       "butterfly",
+       18,
+       24,
+       "sparkle",
+       "Waiting is hard, but you can do it!"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "choice": {
+      "q": "Look! A bud! What color will the flower be? Sunny yellow, or pretty purple?",
+      "key": "petal",
+      "opts": [
+       {
+        "v": "yellow",
+        "icon": "🌻",
+        "color": "#FFE08A",
+        "say": "Sunny yellow, like a sunflower!"
+       },
+       {
+        "v": "purple",
+        "icon": "🪻",
+        "color": "#C9B6F2",
+        "say": "Pretty purple, like a lavender flower!"
+       }
+      ]
+     },
+     "text": "Pick the flower color!"
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "text": {
+      "if": "petal",
+      "yellow": "Pop! The bud opened into a big, sunny yellow flower! The bees buzzed hello. Bzzz, bzzz!",
+      "purple": "Pop! The bud opened into a pretty purple flower! The bees buzzed hello. Bzzz, bzzz!"
+     },
+     "taps": [
+      [
+       {
+        "if": "petal",
+        "yellow": "🌻",
+        "purple": "🪻"
+       },
+       "flower",
+       80,
+       62,
+       "twinkle",
+       "I grew because you took care of me!",
+       1.5,
+       "spin"
+      ],
+      [
+       "🐝",
+       null,
+       18,
+       24,
+       "sparkle",
+       "Bzzz! Pretty flower!",
+       1.1,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Genesis grew a flower!"
+      },
+      {
+       "v": "patient",
+       "icon": "⏳",
+       "say": "Patient! Genesis waited so nicely!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Flowers make everyone smile!"
+      }
+     ],
+     "text": "How did Genesis feel when her flower bloomed?"
+    }
+   ]
+  },
+  {
+   "id": "story15",
+   "title": "Genesis and the Magic Paintbrush",
+   "cover": "🖌️",
+   "color": "var(--butter)",
+   "pages": [
+    {
+     "scene": "castle",
+     "pose": "idle_wave",
+     "text": "Princess Genesis found a sparkly paintbrush in the castle. Whatever she painted came to life! Swish, swish, sparkle!",
+     "taps": [
+      [
+       "🖌️",
+       null,
+       80,
+       30,
+       "sparkle",
+       "Swish, swish! Magic!",
+       1.3,
+       "spin"
+      ],
+      [
+       "🎨",
+       null,
+       18,
+       68,
+       "chime",
+       "So many colors!"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "text": "Outside, a little gray cloud was crying. Drip, drip. \"I'm all gray,\" said Cloud. \"I want to be colorful too.\"",
+     "taps": [
+      [
+       "☁️",
+       "cloud",
+       80,
+       22,
+       "whoosh",
+       "Drip, drip... I'm so gray.",
+       1.3,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "find": {
+      "q": "Let's paint Cloud a rainbow! First red. Tap the red paint!",
+      "opts": [
+       {
+        "e": "🟥",
+        "ok": true,
+        "n": "red"
+       },
+       {
+        "e": "🟩",
+        "n": "green"
+       },
+       {
+        "e": "🟦",
+        "n": "blue"
+       }
+      ],
+      "yes": "Red! Swish! A red stripe!",
+      "hint": "That's not red. Find the red paint, red like a strawberry!"
+     },
+     "text": "Find red paint!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "find": {
+      "q": "Now green! Tap the green paint!",
+      "opts": [
+       {
+        "e": "🟨",
+        "n": "yellow"
+       },
+       {
+        "e": "🟪",
+        "n": "purple"
+       },
+       {
+        "e": "🟩",
+        "ok": true,
+        "n": "green"
+       }
+      ],
+      "yes": "Green! Swish! A green stripe, like the grass!",
+      "hint": "Find green, green like a frog!"
+     },
+     "text": "Find green paint!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "find": {
+      "q": "And purple! Tap the purple paint!",
+      "opts": [
+       {
+        "e": "🟪",
+        "ok": true,
+        "n": "purple"
+       },
+       {
+        "e": "🟥",
+        "n": "red"
+       },
+       {
+        "e": "🟧",
+        "n": "orange"
+       }
+      ],
+      "yes": "Purple! Swish! A purple stripe, like grapes!",
+      "hint": "Find purple, like a bunch of grapes!"
+     },
+     "text": "Find purple paint!"
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "text": "Swish, swish, sparkle! Cloud had a beautiful rainbow! \"Look at me!\" said Cloud. \"I'm so happy!\" No more crying.",
+     "taps": [
+      [
+       "🌈",
+       "rainbow",
+       50,
+       18,
+       "twinkle",
+       "Thank you, Princess Genesis!",
+       1.6,
+       "spin"
+      ],
+      [
+       "☁️",
+       "cloud",
+       18,
+       24,
+       "giggle",
+       "I'm colorful now!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "choice": {
+      "q": "What should Genesis paint next? A friendly butterfly, or a happy sun?",
+      "key": "paint",
+      "opts": [
+       {
+        "v": "butterfly",
+        "icon": "🦋",
+        "color": "#C9B6F2",
+        "say": "A friendly butterfly! Flutter, flutter!"
+       },
+       {
+        "v": "sun",
+        "icon": "☀️",
+        "color": "#FFE08A",
+        "say": "A happy sun! Shine, shine!"
+       }
+      ]
+     },
+     "text": "What should Genesis paint?"
+    },
+    {
+     "scene": "garden",
+     "pose": "dancing",
+     "text": {
+      "if": "paint",
+      "butterfly": "Swish! The butterfly flew right off the paper and danced with Genesis and Cloud!",
+      "sun": "Swish! The happy sun floated up into the sky and shined on Genesis and Cloud!"
+     },
+     "taps": [
+      [
+       {
+        "if": "paint",
+        "butterfly": "🦋",
+        "sun": "☀️"
+       },
+       {
+        "if": "paint",
+        "butterfly": "butterfly",
+        "sun": null
+       },
+       80,
+       26,
+       "sparkle",
+       "Hello, Princess!",
+       1.4,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "feelings": true,
+     "text": "How did Genesis feel when she helped Cloud?"
+    }
+   ]
+  }
+ ]
+}

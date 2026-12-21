@@ -515,3 +515,10 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .sg-grid { grid-auto-rows: max-content; align-content: start; }
 .sg-card .sg-cover { width: 84%; }
 .sg-card:has(.sg-cover) .sg-card-title { display: none; }
+
+/* bookshelf scrolls once there are more books than fit (content database: data/stories.json) */
+.shelf { min-height: 0; justify-content: flex-start; }
+.shelf-hero { flex: none; }
+.shelf-hero .genesis-lg { width: min(34vw, 180px); }
+.book-row { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 22px 6px calc(90px + var(--safe-b)); align-content: flex-start; width: 100%; }
+@media (orientation: landscape) and (max-height: 560px) { .shelf { flex-direction: row; align-items: stretch; } .shelf-hero { align-self: flex-end; } }
