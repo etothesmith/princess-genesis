@@ -202,7 +202,9 @@
      }
     ]
    }
-  ]
+  ],
+  "trackSec": 72.8,
+  "cover": "assets/songs/covers/shapes.jpg"
  },
  {
   "id": "numbers",
@@ -336,7 +338,9 @@
      }
     ]
    }
-  ]
+  ],
+  "trackSec": 60.6,
+  "cover": "assets/songs/covers/numbers.jpg"
  },
  {
   "id": "letters",
@@ -497,7 +501,9 @@
      }
     ]
    }
-  ]
+  ],
+  "trackSec": 61.6,
+  "cover": "assets/songs/covers/letters.jpg"
  },
  {
   "id": "phonics",
@@ -714,7 +720,9 @@
      }
     ]
    }
-  ]
+  ],
+  "trackSec": 106.4,
+  "cover": "assets/songs/covers/phonics.jpg"
  },
  {
   "id": "self_esteem",
@@ -896,7 +904,9 @@
      }
     ]
    }
-  ]
+  ],
+  "trackSec": 66.0,
+  "cover": "assets/songs/covers/self_esteem.jpg"
  },
  {
   "id": "sports",
@@ -1167,6 +1177,8 @@
      }
     ]
    }
-  ]
+  ],
+  "trackSec": 127.1,
+  "cover": "assets/songs/covers/sports.jpg"
  }
 ]

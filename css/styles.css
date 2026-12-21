@@ -507,3 +507,11 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
   .sg-player { padding-top: calc(70px + var(--safe-t)); gap: 4px; } .sg-mascot { bottom: 12px; } .sg-mascot .genesis-md { width: min(26vh, 140px); }
   .sg-lyric { max-width: 56%; padding-top: 18px; } .sg-line { font-size: 22px; min-height: 0; } .sg-play { width: 84px; height: 84px; } .sg-item { --sz: clamp(70px, 22vh, 130px); }
 }
+
+.sg-cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 3px solid var(--ink); margin-bottom: 4px; animation: floaty 3.4s ease-in-out infinite; }
+.sg-card:nth-child(2n) .sg-cover { animation-delay: -1.7s; }
+.sg-card { min-height: 0; padding: 8px 8px 10px; }
+.sg-title { display: inline-flex; align-items: center; gap: 8px; } .sg-mini-cover { width: 34px; height: 34px; border-radius: 9px; border: 2px solid var(--ink); }
+.sg-grid { grid-auto-rows: max-content; align-content: start; }
+.sg-card .sg-cover { width: 84%; }
+.sg-card:has(.sg-cover) .sg-card-title { display: none; }

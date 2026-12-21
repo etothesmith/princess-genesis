@@ -233,11 +233,11 @@
       </div>
       <div class="sg-grid">${SONGS.map((s, i) => `
         <button class="sg-card pop-in" data-i="${i}" style="--c:${s.themeColor};--a:${s.accentColor};animation-delay:${i * 60}ms" aria-label="${s.topic}: ${s.title}">
-          <span class="sg-card-art" data-cover="${s.id}">${art(SONG_SHEETS[s.id], COVER[s.id])}</span>
+          ${s.cover ? `<img class="sg-cover" src="${s.cover}" alt="" draggable="false" onerror="this.outerHTML='<span class=&quot;sg-card-art&quot; data-cover=&quot;${s.id}&quot;></span>'">` : `<span class="sg-card-art" data-cover="${s.id}">${art(SONG_SHEETS[s.id], COVER[s.id])}</span>`}
           ${done['song_' + s.id] ? '<span class="book-star">⭐</span>' : ''}
           <span class="sg-card-topic">${s.topic}</span>
           <span class="sg-card-title">${s.title}</span>
-          <span class="sg-card-time">♪ ${Math.floor(s.durationSec / 60)}:${String(Math.round(s.durationSec % 60)).padStart(2, '0')}</span>
+          <span class="sg-card-time">♪ ${Math.floor((s.trackSec || s.durationSec) / 60)}:${String(Math.round((s.trackSec || s.durationSec) % 60)).padStart(2, '0')}</span>
         </button>`).join('')}</div></div>`;
     $('.sg-back', root).onclick = () => { A.pop(); PG.app.go('stage'); };
     $('.sg-hub-hero', root).onclick = () => { A.giggle(); PG.burst($('.genesis', root), 8); A.say(PG.ui.pick(['Pick a song! Let\'s sing!', 'La la laaa!', 'I love to sing with you!'])); };
@@ -274,7 +274,7 @@
         <div class="sg-sky"><span class="sg-hill h1"></span><span class="sg-hill h2"></span></div>
         <div class="sg-head">
           <span class="sg-chip sg-section">${song.sections[0].label}</span>
-          <span class="sg-title">${song.title}</span>
+          <span class="sg-title">${song.cover ? `<img class="sg-mini-cover" src="${song.cover}" alt="" onerror="this.remove()">` : ''}${song.title}</span>
           <div class="sg-progress"><i></i></div>
         </div>
         <div class="sg-floor"></div>
@@ -358,12 +358,13 @@
     cancelAnimationFrame(P.raf);
     const tick = () => {
       if (P !== player || !P.playing) return;
-      const t = P.audio.currentTime, dur = P.audio.duration || P.song.durationSec;
+      const at = P.audio.currentTime, dur = P.audio.duration || P.song.trackSec || P.song.durationSec;
+      const t = at * P.song.durationSec / dur;   // planned timings, stretched to the real track length
       let i = P.flat.findIndex(l => t >= l.t0 && t < l.t1);
       if (i < 0) i = t >= P.flat[P.flat.length - 1].t0 ? P.flat.length - 1 : 0;
       if (i !== P.idx) showLine(P, i);
-      P.el.bar.style.width = Math.min(100, t / dur * 100) + '%';
-      const beat = Math.floor(t * P.song.bpm / 60);
+      P.el.bar.style.width = Math.min(100, at / dur * 100) + '%';
+      const beat = Math.floor(at * P.song.bpm / 60);
       if (beat !== P.lastBeat) { P.lastBeat = beat; onBeat(P, beat); }
       P.raf = requestAnimationFrame(tick);
     };
