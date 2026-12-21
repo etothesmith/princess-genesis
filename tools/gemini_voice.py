@@ -71,7 +71,8 @@ def call(key, models, voice, style, text):
                 if e.code == 404 or (e.code == 400 and 'model' in msg.lower()):
                     models.remove(m); last = f'{m}: {e.code} {msg}'; continue
                 if e.code == 429 or e.code >= 500:
-                    last = f'{e.code} {msg}'; print(f'  {m}: {e.code}, waiting... {msg[:160]}', flush=True); break
+                    # each model has its own quota: try the next model before waiting
+                    last = f'{e.code} {msg}'; print(f'  {m}: {e.code}, trying next model / waiting... {msg[:120]}', flush=True); continue
                 raise RuntimeError(f'{e.code} {msg}')
         if not models: raise RuntimeError('no TTS model available. Last error: ' + str(last))
         time.sleep(min(90, 10 * (attempt + 1)))
