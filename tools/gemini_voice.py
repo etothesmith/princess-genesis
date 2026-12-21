@@ -22,6 +22,10 @@ SAMPLE_TEXTS = ["Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a spa
                 "Hooray! You did it, Princess Genesis!"]
 
 
+class Empty(Exception):
+    """Gemini answered without audio (it happens now and then): retry, then skip the line."""
+
+
 def tts(key, model, voice, style, text):
     url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
     body = {"contents": [{"parts": [{"text": f"{style}:\n{text}"}]}],
@@ -30,10 +34,12 @@ def tts(key, model, voice, style, text):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.load(r)
-    for part in data['candidates'][0]['content']['parts']:
-        if 'inlineData' in part:
-            return base64.b64decode(part['inlineData']['data']), part['inlineData'].get('mimeType', '')
-    raise RuntimeError('no audio in response')
+    for cand in data.get('candidates') or []:
+        for part in (cand.get('content') or {}).get('parts') or []:
+            if 'inlineData' in part:
+                return base64.b64decode(part['inlineData']['data']), part['inlineData'].get('mimeType', '')
+    reason = ((data.get('candidates') or [{}])[0]).get('finishReason') or data.get('promptFeedback') or 'no audio'
+    raise Empty(str(reason))
 
 
 def to_mp3(pcm, mime, out, pitch):
@@ -51,11 +57,15 @@ def to_mp3(pcm, mime, out, pitch):
 
 def call(key, models, voice, style, text):
     """Try models in order until one works; back off on rate limits."""
-    last = None
+    last = None; empties = 0
     for attempt in range(6):
         for m in list(models):
             try:
                 return tts(key, m, voice, style, text), m
+            except Empty as e:
+                empties += 1; last = f'empty response ({e})'
+                if empties >= 3: raise
+                time.sleep(3); break
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(errors='ignore')[:300]
                 if e.code == 404 or (e.code == 400 and 'model' in msg.lower()):
@@ -89,8 +99,12 @@ def main():
         d = os.path.join(VOICE_DIR, 'samples'); os.makedirs(d, exist_ok=True); made = []
         for v in SAMPLE_VOICES:
             for i, t in enumerate(SAMPLE_TEXTS):
-                (pcm, mime), m = call(key, models, v, style, t)
+                try:
+                    (pcm, mime), m = call(key, models, v, style, t)
+                except Empty as e:
+                    print('skipped sample', v, i + 1, '-', e, flush=True); continue
                 f = f'{v}_{i + 1}.mp3'; to_mp3(pcm, mime, os.path.join(d, f), a.pitch); made.append({'voice': v, 'file': f, 'text': t})
+                json.dump({'style': style, 'pitch': a.pitch, 'samples': made}, open(os.path.join(d, 'index.json'), 'w'), indent=1)
                 print('sample', v, i + 1, 'via', m, flush=True); time.sleep(a.delay)
         json.dump({'style': style, 'pitch': a.pitch, 'samples': made}, open(os.path.join(d, 'index.json'), 'w'), indent=1)
         return
@@ -106,6 +120,8 @@ def main():
     for l in todo:
         try:
             (pcm, mime), m = call(key, models, a.voice, style, l['t'])
+        except Empty as e:
+            print('skipped (will retry next run):', l['t'][:60], '-', e, flush=True); continue
         except RuntimeError as e:
             print('stopping:', e, flush=True); break
         to_mp3(pcm, mime, os.path.join(VOICE_DIR, l['k'] + '.mp3'), a.pitch)
