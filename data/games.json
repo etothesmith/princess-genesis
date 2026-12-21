@@ -886,5 +886,97 @@
     "k": "gem"
    }
   ]
- }
+ },
+ "decor": [
+  {
+   "id": "throne",
+   "name": "a royal throne",
+   "e": "🪑"
+  },
+  {
+   "id": "canopy_bed",
+   "name": "a princess bed",
+   "e": "🛏️"
+  },
+  {
+   "id": "tower",
+   "name": "a castle tower",
+   "e": "🏰"
+  },
+  {
+   "id": "chandelier",
+   "name": "a sparkly chandelier",
+   "e": "💡"
+  },
+  {
+   "id": "rug",
+   "name": "a fancy rug",
+   "e": "🟣"
+  },
+  {
+   "id": "window",
+   "name": "a castle window",
+   "e": "🪟"
+  },
+  {
+   "id": "fountain",
+   "name": "a fountain",
+   "e": "⛲"
+  },
+  {
+   "id": "carriage",
+   "name": "a royal carriage",
+   "e": "🎠"
+  },
+  {
+   "id": "harp",
+   "name": "a golden harp",
+   "e": "🎼"
+  },
+  {
+   "id": "slide",
+   "name": "a rainbow slide",
+   "e": "🛝"
+  },
+  {
+   "id": "swing",
+   "name": "a swing set",
+   "e": "🎡"
+  },
+  {
+   "id": "treehouse",
+   "name": "a treehouse",
+   "e": "🌳"
+  },
+  {
+   "id": "balloon",
+   "name": "a hot air balloon",
+   "e": "🎈"
+  },
+  {
+   "id": "cottage",
+   "name": "a little cottage",
+   "e": "🏡"
+  },
+  {
+   "id": "gift",
+   "name": "a big present",
+   "e": "🎁"
+  },
+  {
+   "id": "pond",
+   "name": "a lily pond",
+   "e": "🪷"
+  },
+  {
+   "id": "tea_table",
+   "name": "a tea party table",
+   "e": "🧁"
+  },
+  {
+   "id": "lamp",
+   "name": "a heart lamp",
+   "e": "🏮"
+  }
+ ]
 }

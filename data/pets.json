@@ -1,0 +1,150 @@
+{
+ "species": [
+  {
+   "id": "kitten",
+   "name": "kitten",
+   "e": "🐱",
+   "sound": "Meow!",
+   "favorite": "fish",
+   "names": [
+    "Whiskers",
+    "Sparkles",
+    "Mittens",
+    "Cupcake"
+   ],
+   "say": "A kitten! Meow, meow!"
+  },
+  {
+   "id": "puppy",
+   "name": "puppy",
+   "e": "🐶",
+   "sound": "Woof woof!",
+   "favorite": "bowl",
+   "names": [
+    "Biscuit",
+    "Buddy",
+    "Sunny",
+    "Cookie"
+   ],
+   "say": "A puppy! Woof, woof!"
+  },
+  {
+   "id": "bunny",
+   "name": "bunny",
+   "e": "🐰",
+   "sound": "Hop hop!",
+   "favorite": "carrot",
+   "names": [
+    "Cotton",
+    "Clover",
+    "Snowball",
+    "Honey"
+   ],
+   "say": "A bunny! Hop, hop, hop!"
+  },
+  {
+   "id": "unicorn",
+   "name": "baby unicorn",
+   "e": "🦄",
+   "sound": "Neigh!",
+   "favorite": "carrot",
+   "names": [
+    "Rainbow",
+    "Twinkle",
+    "Stardust",
+    "Moonbeam"
+   ],
+   "say": "A baby unicorn! Neigh! Sparkle, sparkle!"
+  }
+ ],
+ "foods": [
+  {
+   "id": "bowl",
+   "e": "🥣",
+   "name": "yummy pet food"
+  },
+  {
+   "id": "carrot",
+   "e": "🥕",
+   "name": "a crunchy carrot"
+  },
+  {
+   "id": "fish",
+   "e": "🐟",
+   "name": "a fishy cookie"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "breakfast",
+   "item": "bowl",
+   "e": "🥣",
+   "label": "Breakfast"
+  },
+  {
+   "id": "hug",
+   "item": null,
+   "e": "💕",
+   "label": "Hug"
+  },
+  {
+   "id": "play",
+   "item": "ball",
+   "e": "⚽",
+   "label": "Play"
+  },
+  {
+   "id": "brush",
+   "item": "brush",
+   "e": "🪮",
+   "label": "Brush"
+  },
+  {
+   "id": "bath",
+   "item": "tub",
+   "e": "🛁",
+   "label": "Bath"
+  },
+  {
+   "id": "bedtime",
+   "item": "bed",
+   "e": "🛏️",
+   "label": "Bedtime"
+  }
+ ],
+ "lines": {
+  "nudge_breakfast_morning": "Good morning! {name} is hungry for breakfast. Let's feed {name}!",
+  "nudge_breakfast": "{name} is hungry! Let's give {name} something yummy to eat!",
+  "nudge_snack": "{name}'s tummy is rumbling! Let's give {name} a snack!",
+  "nudge_hug": "{name} misses you! Let's give {name} a big hug!",
+  "nudge_play": "{name} wants to play! Let's play ball with {name}!",
+  "nudge_brush": "{name}'s fur is all fluffy and tangled. Let's brush {name}!",
+  "nudge_bath": "Uh oh! {name} got all muddy! Let's give {name} a bubble bath!",
+  "nudge_bedtime": "It's getting late. {name} is so sleepy. Let's tuck {name} into bed!",
+  "nudge_adopt": "A baby pet is waiting for you in the basket! Let's go see!",
+  "all_done": "You took such good care of {name} today! {name} loves you!",
+  "hello": "{name} is so happy to see you!",
+  "asleep": "Shhh. {name} is sleeping. Zzz. See you in the morning!",
+  "nap_wake": "{name} had a nice little nap! Yawn!",
+  "adopt_pick": "Who will be your new pet? Tap a pet to say hello!",
+  "adopt_confirm": "Tap the green check if you want this pet!",
+  "name_pick": "What should we name your {pet}? Tap a name to hear it!",
+  "welcome_pet": "Hello, {name}! I'm going to take good care of you!",
+  "feed_ask": "What should {name} eat? Drag a yummy food to {name}!",
+  "feed_fav": "Yum, yum! {food} is {name}'s favorite!",
+  "feed_ok": "Num num num! Thank you for {food}!",
+  "bath_ask": "Bath time! Scrub {name} with the bubbly sponge! Rub, rub, rub!",
+  "bath_rinse": "So many bubbles! Now tap the water to rinse!",
+  "bath_done": "So clean and sparkly! {name} smells like flowers!",
+  "brush_ask": "Brush {name}'s fur! Swish the brush over {name}!",
+  "brush_done": "So soft and fluffy! {name} feels so fancy!",
+  "play_ask": "Tap the ball to throw it to {name}!",
+  "play_done": "Hooray! {name} loves playing with you!",
+  "hug_ask": "Tap {name} to give lots of hugs!",
+  "hug_done": "{name} loves you so much!",
+  "bed_ask": "Yawn! {name} is ready for bed. Tap the moon light to say goodnight!",
+  "bed_done": "Goodnight, {name}. Sweet dreams!",
+  "nap_done": "Nap time! {name} is taking a little nap. Shhh.",
+  "later_bedtime": "{name} is happy and full of love! Come back tonight to tuck {name} into bed."
+ }
+}

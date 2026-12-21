@@ -44,7 +44,8 @@ PG.assetManifest = {
     winter:      'assets/scenes/winter_castle.jpg',     // home screen Dec–Feb + sticker scene
     sea:         'assets/scenes/under_the_sea.jpg',
     space:       'assets/scenes/outer_space.jpg',
-    beach:       'assets/scenes/sunny_beach.jpg'
+    beach:       'assets/scenes/sunny_beach.jpg',
+    petroom:     'assets/scenes/pet_room.jpg'      // My Pet room
   },
 
   // Props & stickers — assets/props/  (any missing one uses its emoji/SVG fallback)

@@ -47,6 +47,7 @@
             <button class="critter bunny" data-c="bunny" aria-label="Bunny">${PG.prop('bunny', '🐰')}</button>
           </div>
           <div class="hub-hero">${PG.char('idle_wave', { cls: 'genesis-xl bob tappable' })}</div>
+          ${PG.pet ? PG.pet.hubHTML() : ''}
           <div class="world-grid">
             ${WORLDS.map((w, i) => `<button class="world-btn float-${i}" data-w="${w.id}" style="--c:${w.color}" aria-label="${w.label}">
               <span class="world-icon">${PG.prop(w.prop, w.icon)}</span><span class="world-sub">${w.subProp ? PG.prop(w.subProp, w.sub) : w.sub}</span><span class="world-label">${w.label}</span></button>`).join('')}
@@ -70,7 +71,10 @@
         PG.audio.giggle(); PG.burst(g, 10);
         PG.audio.say(PG.ui.pick(['Hee hee! That tickles!', 'Hello, friend! I love to sing!', 'La la laaa! Pick a magic place to play!']));
       };
-      app.instruct("Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!", 'hub_welcome');
+      const hp = $('.hub-pet', root);
+      if (hp) hp.onclick = () => { PG.audio.sparkle(); PG.burst(hp, 10); const p = PG.store.get().pet; PG.audio.say(p ? `${p.name}!` : 'A surprise!'); setTimeout(() => app.go('pet'), 700); };
+      app.instruct("Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!", 'hub_welcome')
+        .then(() => setTimeout(() => { if ($('.hub', root) && root.isConnected) PG.pet && PG.pet.nudge(root); }, 600));
     }
   };
 
@@ -118,6 +122,7 @@
         <h2>Assets</h2>
         <p class="note">Custom art found: ${Object.keys(PG.assetOk).length} file(s). Missing files use the built-in drawings.</p>
         <button class="adult-btn" id="sTest">Test narrator voice</button>
+        <button class="adult-btn" id="sPet">${st.pet ? `Choose a new pet (now: ${st.pet.name})` : 'My Pet: not chosen yet'}</button>
         <button class="adult-btn danger" id="sReset">Reset all progress</button>
         <button class="adult-btn" id="sBack">Back to the castle</button>
       </div>`;
@@ -128,6 +133,12 @@
       $('#sVol').oninput = e => { s.musicVolume = +e.target.value; save(); PG.audio.xylo('E5'); };
       $('#sMic').onchange = e => { s.micMode = e.target.checked; save(); };
       $('#sTest').onclick = () => PG.audio.say('Hello! I am the storybook narrator. Let us play and learn together!');
+      let petArmed = false;
+      $('#sPet').onclick = e => {
+        if (!st.pet) return;
+        if (!petArmed) { petArmed = true; e.target.textContent = 'Tap again to say goodbye and pick a new pet'; setTimeout(() => { petArmed = false; }, 4000); return; }
+        st.pet = null; PG.store.save(); app.go('pet');
+      };
       let armed = false;
       $('#sReset').onclick = e => {
         if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all stickers & progress'; setTimeout(() => { armed = false; if (e.target.isConnected) e.target.textContent = 'Reset all progress'; }, 4000); return; }

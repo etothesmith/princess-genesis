@@ -14,7 +14,10 @@
     mint: ['#B6EBD3', '#8FD6B6'], peach: ['#FFC9A8', '#F5AD86'], pink: ['#F9C6D8', '#EFA7C1']
   };
   PG.DRESS_COLORS = Object.keys(DRESS);
-  PG.CROWNS = ['tiara', 'crown', 'flowers', 'star'];
+  PG.CROWNS = ['tiara', 'crown', 'flowers', 'star', 'g_tiara', 'g_royal', 'g_flowers', 'g_snow', 'g_shells', 'g_stars', 'g_rainbow', 'g_hearts', 'g_butterfly'];
+  // Gemini crowns (assets/crowns/<key>.png) and dress patterns, chosen in the Creation Castle dress-up
+  PG.CROWN_ART = { g_tiara: 'a gem tiara', g_royal: 'a royal crown', g_flowers: 'a rose crown', g_snow: 'a snowflake tiara', g_shells: 'a seashell crown', g_stars: 'a star crown', g_rainbow: 'a rainbow crown', g_hearts: 'a heart crown', g_butterfly: 'a butterfly crown' };
+  PG.PATTERNS = ['none', 'dots', 'hearts', 'stars', 'rainbow', 'sparkle'];
 
   PG.assetOk = {};
   const clean = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== undefined && v !== null));
@@ -200,6 +203,7 @@
   function crownOverlay(pose, type) {
     const m = PG.POSE_META && PG.POSE_META[pose]; if (!m || type === 'tiara') return '';
     const [x, y, w, h] = m.tiara; const cw = Math.max(w, 16) * 1.45, cx = x + w / 2, cy = y + h / 2;
+    if (PG.CROWN_ART[type]) return `<img class="g-crown g-crown-img" src="assets/crowns/${type}.png" alt="" draggable="false" style="left:${cx - cw * 0.55}%;top:${y + h * 0.92}%;width:${cw * 1.1}%" onerror="this.remove()">`;
     return `<svg class="g-crown" viewBox="66 8 68 46" style="left:${cx - cw / 2}%;top:${cy - cw * 0.42}%;width:${cw}%">${crown(type)}</svg>`;
   }
   // new poses fall back to the nearest existing one until their art is added
@@ -213,7 +217,9 @@
       const hex = DRESS_HEX[outfit.dress];
       const layer = DRESS_LAYER.replace('POSE', pose);
       inner = `<div class="g-img"><img src="${src}" alt="Princess Genesis" draggable="false">` +
-        (hex && PG.POSE_META && PG.POSE_META[pose] ? `<div class="g-dress" style="background:${hex};-webkit-mask-image:url(${layer});mask-image:url(${layer})"></div><img class="g-shade" src="${layer}" alt="" draggable="false">` : '') +
+        (hex && PG.POSE_META && PG.POSE_META[pose] ? `<div class="g-dress" style="background:${hex};-webkit-mask-image:url(${layer});mask-image:url(${layer})"></div>` : '') +
+        (outfit.pattern && outfit.pattern !== 'none' && PG.POSE_META && PG.POSE_META[pose] ? `<div class="g-dress g-pattern pat-${outfit.pattern}" style="-webkit-mask-image:url(${layer});mask-image:url(${layer})"></div>` : '') +
+        (hex && PG.POSE_META && PG.POSE_META[pose] ? `<img class="g-shade" src="${layer}" alt="" draggable="false">` : '') +
         crownOverlay(pose, outfit.crown) + `</div>`;
     } else inner = PG.genesisSVG(pose, opts);
     return `<div class="genesis ${opts.cls || ''}" data-pose="${pose}">${inner}<div class="genesis-sparkles"></div></div>`;

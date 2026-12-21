@@ -8,10 +8,10 @@ global.window = global; global.PG = { modules: {} };
 global.document = { addEventListener() {} };
 global.localStorage = { getItem() { return null; }, setItem() {} };
 ['js/assetManifest.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/content.js', 'js/app.js',
-  'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/coloring.js']
+  'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/coloring.js']
   .forEach(f => require(path.join(ROOT, f)));
 // fill the modules from the content database (data/*.json), as the app does at boot
-PG.content.apply({ stories: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))), games: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games.json'))) });
+PG.content.apply({ stories: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))), games: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games.json'))), pets: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pets.json'))) });
 
 const lines = new Map();
 const add = (g, t) => { t = String(t).trim(); if (!t) return; const k = PG.voiceKey(t); if (!lines.has(k)) lines.set(k, { k, t, g }); };
@@ -54,6 +54,29 @@ PG.STORIES.forEach(s => {
     }
   });
 });
+
+// 3b) my pet — every line for every species and name choice
+{
+  const D = PG.DB.pets, fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+  D.species.forEach(sp => {
+    add('My Pet', sp.say + ' ' + fill(D.lines.adopt_confirm, {})); add('My Pet', sp.sound);
+    add('My Pet', fill(D.lines.name_pick, { pet: sp.name }));
+    sp.names.forEach(name => {
+      add('My Pet', name + '!');
+      const v = { name, pet: sp.name };
+      Object.entries(D.lines).forEach(([k, t]) => {
+        if (/^(adopt_|name_pick|nudge_adopt)/.test(k)) return;
+        if (/\{food\}/.test(t)) D.foods.forEach(f => add('My Pet', fill(t, { ...v, food: f.name })));
+        else add('My Pet', fill(t, v));
+      });
+      const n = D.lines;
+      ['nudge_breakfast_morning','nudge_breakfast','nudge_hug','nudge_play','nudge_brush','nudge_bath','nudge_bedtime','nudge_snack'].forEach(k => add('My Pet', fill(n.hello, v) + ' ' + fill(n[k], v)));
+    });
+  });
+  ['nudge_adopt', 'adopt_pick'].forEach(k => add('My Pet', D.lines[k]));
+  ['One!', 'Two!', 'Three!', 'Four!', 'Five!', 'A surprise!'].forEach(t => add('My Pet', t));
+  PG.DB.games.decor.forEach(d => add('Studio & coloring', d.name.replace(/^an? /, '') + '!'));
+}
 
 // 4) songs
 PG.SONGS.forEach(s => { add('Songs', `The ${s.title}! I sing first, then it's your turn!`); add('Songs', `Let's sing the ${s.title}! I sing first, then it's your turn!`); s.lines.forEach(l => add('Songs', l.text)); });

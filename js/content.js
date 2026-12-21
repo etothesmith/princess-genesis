@@ -1,5 +1,6 @@
 /* CONTENT DATABASE — stories and game content live in data/*.json, not in the code.
    data/stories.json  { scenes: {key: {asset, cls, decor}}, stories: [ ...story ] }
+   data/pets.json     { species, foods, tasks, lines }   (My Pet)
    data/games.json    { phonics, easyLetters, words3, words4, count: {things, colors, pairs, third, memory} }
    Modules ask for a list or map by path (PG.content.list('games.words3')) when they load; boot calls
    PG.content.load(), which fills those same arrays/objects in place before any screen renders.
@@ -38,7 +39,7 @@
       PG.DB = db;
     },
     async load() {
-      const files = { stories: 'data/stories.json', games: 'data/games.json' }, db = {};
+      const files = { stories: 'data/stories.json', games: 'data/games.json', pets: 'data/pets.json' }, db = {};
       await Promise.all(Object.entries(files).map(async ([k, f]) => {
         try { const r = await fetch(f); if (r.ok) db[k] = await r.json(); } catch (e) { console.warn('content: could not load', f, e); }
       }));

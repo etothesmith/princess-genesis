@@ -6,7 +6,8 @@
     stickers: ['genesis_wave', 'star', 'heart', 'crown'],   // starter stickers
     completed: {},                                  // activityId -> times completed
     outfit: { dress: 'lavender', crown: 'tiara' },
-    studioScene: 'castle', studioItems: []
+    studioScene: 'castle', studioItems: [],
+    pet: null                                       // My Pet (js/modules/pet.js)
   });
   let data;
   try { data = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); }
