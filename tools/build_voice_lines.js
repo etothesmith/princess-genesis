@@ -7,11 +7,12 @@ const ROOT = path.join(__dirname, '..');
 global.window = global; global.PG = { modules: {} };
 global.document = { addEventListener() {} };
 global.localStorage = { getItem() { return null; }, setItem() {} };
-['js/assetManifest.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/content.js', 'js/app.js',
+['js/assetManifest.js', 'js/content.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/app.js',
   'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/village.js', 'js/modules/coloring.js']
   .forEach(f => require(path.join(ROOT, f)));
 // fill the modules from the content database (data/*.json), as the app does at boot
-PG.content.apply({ stories: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))), games: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games.json'))), pets: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pets.json'))), friends: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/friends.json'))) });
+const DBF = {}; PG.content.FILES.forEach(k => { DBF[k] = JSON.parse(fs.readFileSync(path.join(ROOT, `data/${k}.json`))); });
+PG.content.apply(DBF);
 
 const lines = new Map();
 const add = (g, t) => { t = String(t).trim(); if (!t || !/[A-Za-z0-9]/.test(t)) return;  /* skip emoji-only lines */ const k = PG.voiceKey(t); if (!lines.has(k)) lines.set(k, { k, t, g }); };
@@ -37,7 +38,9 @@ add('Home & rewards', 'You are a superstar! Tap the castle to keep playing!');
 add('Stories', 'Tap the big arrow to turn the page!');
 
 // 3) stories
-PG.STORIES.forEach(s => {
+add('Stories', 'Amazing Women! True stories!'); add('Stories', 'Fairy tales!');
+add('Stories', (PG.DB.heroes.shelf || {}).intro || '');
+[...PG.STORIES, ...PG.HEROES].forEach(s => {
   add('Stories', s.title + '!');
   const keys = {}; s.pages.forEach(p => { if (p.choice) keys[p.choice.key] = p.choice.opts.map(o => o.v); });
   let combos = [{}]; Object.entries(keys).forEach(([k, vs]) => { combos = combos.flatMap(c => vs.map(v => ({ ...c, [k]: v }))); });
@@ -149,7 +152,8 @@ C.MEM.forEach(m => { add('Counting & sorting', m.n); add('Counting & sorting', `
 // 7) studio & coloring
 const S = PG.voiceData.studio;
 S.SCENES.forEach(x => add('Studio & coloring', x.say));
-Object.values(S.CROWN_SAY).forEach(t => add('Studio & coloring', t));
+PG.DB.studio.crowns.forEach(c => add('Studio & coloring', c.say));
+PG.DB.studio.patterns.forEach(x => add('Studio & coloring', x.say));
 S.DRESS.forEach(d => add('Studio & coloring', `The ${d} dress! So beautiful!`));
 PG.STICKERS.forEach(s => { add('Studio & coloring', `That sticker is still a surprise! Play a game to earn ${s.name}!`); add('Studio & coloring', s.name.replace(/^an? /, '') + '!'); });
 Object.values(PG.voiceData.coloring.NAMES).forEach(n => add('Studio & coloring', n === 'eraser' ? 'The eraser!' : n + '!'));

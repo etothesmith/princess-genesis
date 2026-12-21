@@ -1,0 +1,23 @@
+{
+ "_about": "Coloring Castle pages. Pages 01-10 have built-in drawings (js/modules/coloring.js); file: true pages appear once their Gemini line art is in assets/coloring/.",
+ "pages": [
+  {"id": "page01", "name": "Princess Genesis", "icon": "👸"},
+  {"id": "page02", "name": "the castle", "icon": "🏰"},
+  {"id": "page03", "name": "the little songbird", "icon": "🐦"},
+  {"id": "page04", "name": "the royal crown", "icon": "👑"},
+  {"id": "page05", "name": "the butterfly garden", "icon": "🦋"},
+  {"id": "page06", "name": "the tea party cupcake", "icon": "🧁"},
+  {"id": "page07", "name": "the rainbow", "icon": "🌈"},
+  {"id": "page08", "name": "the sparkle microphone", "icon": "🎤"},
+  {"id": "page09", "name": "the bunny and her carrot", "icon": "🐰"},
+  {"id": "page10", "name": "the magic unicorn", "icon": "🦄"},
+  {"id": "page11", "name": "Ollie the Owl", "icon": "🦉", "file": true},
+  {"id": "page12", "name": "Pip the Penguin", "icon": "🐧", "file": true},
+  {"id": "page13", "name": "Benny the Bear", "icon": "🐻", "file": true},
+  {"id": "page14", "name": "Daisy the Duck", "icon": "🐥", "file": true},
+  {"id": "page15", "name": "Fifi the Fox", "icon": "🦊", "file": true},
+  {"id": "page16", "name": "Leo the Lion", "icon": "🦁", "file": true},
+  {"id": "page17", "name": "Ellie the Elephant", "icon": "🐘", "file": true},
+  {"id": "page18", "name": "Tico the Turtle", "icon": "🐢", "file": true}
+ ]
+}

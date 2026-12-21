@@ -3,16 +3,8 @@
 (function () {
   const { $, $$, pick } = PG.ui;
   const A = PG.audio;
-  const SCENES = [
-    { k: 'castle', e: '🏰', cls: 'scene-castle', say: 'The castle!' },
-    { k: 'garden', e: '🌷', cls: 'scene-garden', say: 'The garden!' },
-    { k: 'stage', e: '🎤', cls: 'scene-stage', say: 'The starlight stage!' },
-    { k: 'night', e: '🌙', cls: 'scene-tea', say: 'A starry night!' },
-    { k: 'winter', e: '❄️', cls: 'scene-winter', say: 'A snowy winter castle!' },
-    { k: 'sea', e: '🐠', cls: 'scene-sea', say: 'Under the sea!' },
-    { k: 'space', e: '🚀', cls: 'scene-space', say: 'Outer space!' },
-    { k: 'beach', e: '🏖️', cls: 'scene-beach', say: 'The sunny beach!' }
-  ];
+  // sticker-castle backdrops (data/studio.json "backdrops"): k, e, cls, bg (scene art key), say
+  const SCENES = PG.content.list('studio.backdrops');
   const CHIMES = ['C6', 'D6', 'E6', 'G6', 'A6'];
   let selected = null, trayTab = 'stickers';
   // castle decorations (data/games.json "decor"), always unlocked; art in assets/decor/<id>.png
@@ -43,7 +35,7 @@
     const sc = SCENES.find(s => s.k === st.studioScene) || SCENES[0];
     root.innerHTML = `<div class="studio">
       <div class="scene-pick">${SCENES.map(s => `<button class="scene-btn ${s.k === sc.k ? 'on' : ''}" data-k="${s.k}" aria-label="${s.say}">${s.e}</button>`).join('')}</div>
-      <div class="canvas-area ${sc.cls}" style="${PG.sceneBg(sc.k === 'night' ? 'tea_party' : sc.k === 'castle' ? 'castle_hub' : sc.k)}">
+      <div class="canvas-area ${sc.cls}" style="${PG.sceneBg(sc.bg || sc.k)}">
         <div class="canvas-hero">${PG.char('idle_wave', { cls: 'genesis-md' })}</div>
       </div>
       <div class="sel-tools hidden">
@@ -111,11 +103,11 @@
 
   /* ---------------- DRESS-UP ---------------- */
   const DRESS_SWATCH = { lavender: '#C9B6F2', yellow: '#FFE08A', blue: '#A9D6F5', mint: '#B6EBD3', peach: '#FFC9A8', pink: '#F9C6D8' };
-  const CROWN_ICON = { tiara: '👸', crown: '👑', flowers: '🌸', star: '⭐' };
-  const CROWN_SAY = { tiara: 'A sparkly tiara!', crown: 'A royal crown!', flowers: 'A flower crown!', star: 'A twinkle star crown!' };
-  Object.entries(PG.CROWN_ART).forEach(([k, n]) => { CROWN_SAY[k] = n.charAt(0).toUpperCase() + n.slice(1) + '! So sparkly!'; });
-  const PATTERN_SAY = { none: 'A plain dress! Simple and pretty!', dots: 'Polka dots! Dot, dot, dot!', hearts: 'Little hearts! So lovely!', stars: 'Twinkly stars!', rainbow: 'Rainbow stripes!', sparkle: 'Sparkles everywhere!' };
-  const crownIcon = k => PG.CROWN_ART[k] ? `<img src="assets/crowns/${k}.png" alt="" draggable="false" onerror="this.outerHTML='👑'">` : CROWN_ICON[k];
+  // crowns + patterns: data/studio.json
+  const crownOf = k => PG.CROWN_DATA.find(c => c.k === k) || {};
+  const CROWN_SAY = k => crownOf(k).say || 'A pretty crown!';
+  const PATTERN_SAY = k => (PG.PATTERN_DATA.find(p => p.k === k) || {}).say || 'So pretty!';
+  const crownIcon = k => PG.CROWN_ART[k] ? `<img src="assets/crowns/${k}.png" alt="" draggable="false" onerror="this.outerHTML='👑'">` : (crownOf(k).icon || '👑');
   function dress(root) {
     const o = PG.store.get().outfit;
     root.innerHTML = `<div class="dressup">
@@ -132,11 +124,11 @@
     });
     $$('.crown-btn', root).forEach(b => b.onclick = () => {
       o.crown = b.dataset.c; PG.store.save(); $$('.crown-btn', root).forEach(x => x.classList.toggle('on', x === b));
-      refresh('idle_wave'); A.chime(); A.say(CROWN_SAY[b.dataset.c]);
+      refresh('idle_wave'); A.chime(); A.say(CROWN_SAY(b.dataset.c));
     });
     $$('.pattern-btn', root).forEach(b => b.onclick = () => {
       o.pattern = b.dataset.p; PG.store.save(); $$('.pattern-btn', root).forEach(x => x.classList.toggle('on', x === b));
-      refresh('celebrate'); A.sparkle(); A.say(PATTERN_SAY[b.dataset.p]);
+      refresh('celebrate'); A.sparkle(); A.say(PATTERN_SAY(b.dataset.p));
     });
     $('.mirror-btn', root).onclick = () => {
       refresh('dancing'); const h = $('.dress-hero', root); h.classList.remove('twirl'); void h.offsetWidth; h.classList.add('twirl');
@@ -146,5 +138,5 @@
     PG.app.instruct('Dress up time! Tap a color to change the dress, and a pattern to decorate it. Tap a crown to change the crown. Tap the sparkles to twirl!', 'studio_dress');
   }
   PG.voiceData = PG.voiceData || {};
-  PG.voiceData.studio = { SCENES, CROWN_SAY, PATTERN_SAY, DECOR, DRESS: Object.keys(DRESS_SWATCH) };
+  PG.voiceData.studio = { SCENES, DECOR, DRESS: Object.keys(DRESS_SWATCH) };
 })();

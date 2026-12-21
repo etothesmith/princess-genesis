@@ -118,6 +118,67 @@
     "📖",
     "⭐"
    ]
+  },
+  "town": {
+   "asset": "village",
+   "cls": "scene-garden",
+   "decor": [
+    "🏠",
+    "🌳",
+    "🏡",
+    "☁️"
+   ]
+  },
+  "night": {
+   "asset": "forest",
+   "cls": "scene-forest",
+   "tint": "rgba(24,26,84,.55)",
+   "decor": [
+    "🌙",
+    "⭐",
+    "✨",
+    "⭐"
+   ]
+  },
+  "sky": {
+   "asset": "rainbow",
+   "cls": "scene-rainbow",
+   "decor": [
+    "☁️",
+    "🌤️",
+    "☁️",
+    "✨"
+   ]
+  },
+  "school": {
+   "asset": "library",
+   "cls": "scene-library",
+   "decor": [
+    "✏️",
+    "📚",
+    "🍎",
+    "📖"
+   ]
+  },
+  "stadium": {
+   "asset": "garden",
+   "cls": "scene-garden",
+   "decor": [
+    "🏁",
+    "🎉",
+    "🏅",
+    "🎊"
+   ]
+  },
+  "office": {
+   "asset": "library",
+   "cls": "scene-library",
+   "decor": [
+    "🔢",
+    "➕",
+    "📐",
+    "✨"
+   ]
   }
  },
  "stories": [

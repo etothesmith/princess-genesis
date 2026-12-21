@@ -16,9 +16,10 @@
   const cloud = (x, y, s) => `<path d="M${x - 60 * s} ${y + 20 * s} Q${x - 80 * s} ${y - 8 * s} ${x - 50 * s} ${y - 16 * s} Q${x - 44 * s} ${y - 48 * s} ${x - 10 * s} ${y - 38 * s} Q${x + 12 * s} ${y - 62 * s} ${x + 38 * s} ${y - 30 * s} Q${x + 74 * s} ${y - 30 * s} ${x + 66 * s} ${y + 2 * s} Q${x + 80 * s} ${y + 24 * s} ${x + 50 * s} ${y + 26 * s}Z" ${st}/>`;
   const svg = (inner, vb = '0 0 400 400') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><rect x="-50" y="-50" width="600" height="600" fill="#FFFFFF"/>${inner}</svg>`;
 
-  const PAGES = [
-    { id: 'page01', name: 'Princess Genesis', icon: '👸', art: () => PG.genesisLineArt('idle_wave').replace('<svg ', '<svg width="400" height="500" ').replace(/viewBox="[^"]+"/, 'viewBox="-30 -10 260 280"') },
-    { id: 'page02', name: 'the castle', icon: '🏰', art: () => svg(`
+  // built-in line drawings, by page id; page names and the page list live in data/coloring.json
+  const DRAW = {
+    page01: () => PG.genesisLineArt('idle_wave').replace('<svg ', '<svg width="400" height="500" ').replace(/viewBox="[^"]+"/, 'viewBox="-30 -10 260 280"'),
+    page02: () => svg(`
       <path d="M-10 340 Q200 300 410 340 L410 410 L-10 410Z" ${st}/>
       <rect x="58" y="150" width="72" height="190" ${st}/><path d="M48 152 L94 70 L140 152Z" ${st}/>
       <rect x="270" y="150" width="72" height="190" ${st}/><path d="M260 152 L306 70 L352 152Z" ${st}/>
@@ -29,8 +30,8 @@
       <rect x="82" y="250" width="24" height="34" rx="12" ${st}/><rect x="294" y="250" width="24" height="34" rx="12" ${st}/>
       <path d="M94 70 V40 L120 50 L94 60" ${st}/><path d="M200 36 V8 L226 18 L200 28" ${st}/><path d="M306 70 V40 L332 50 L306 60" ${st}/>
       ${cloud(56, 66, 0.55)}
-      <circle cx="360" cy="40" r="22" ${st}/>`) },
-    { id: 'page03', name: 'the little songbird', icon: '🐦', art: () => svg(`
+      <circle cx="360" cy="40" r="22" ${st}/>`),
+    page03: () => svg(`
       <path d="M-10 300 Q120 280 410 318 L410 336 Q140 300 -10 322Z" ${st}/>
       <ellipse cx="118" cy="300" rx="34" ry="14" transform="rotate(-25 118 300)" ${st}/><ellipse cx="300" cy="330" rx="34" ry="14" transform="rotate(20 300 330)" ${st}/>
       <path d="M232 238 L298 214 L286 254Z" ${st}/>
@@ -40,16 +41,16 @@
       <path d="M176 222 Q210 196 248 226 Q226 258 186 252Z" ${st}/>
       ${dot(132, 160, 7)}
       <path d="M176 282 L170 300 M206 282 L212 300" ${ln}/>
-      ${note(290, 120)}${note(340, 70, 0.8)}${note(70, 70, 0.7)}`) },
-    { id: 'page04', name: 'the royal crown', icon: '👑', art: () => svg(`
+      ${note(290, 120)}${note(340, 70, 0.8)}${note(70, 70, 0.7)}`),
+    page04: () => svg(`
       <path d="M84 250 L58 116 L136 188 L200 84 L264 188 L342 116 L316 250Z" ${st}/>
       <rect x="80" y="250" width="240" height="56" rx="12" ${st}/>
       <circle cx="58" cy="108" r="14" ${st}/><circle cx="200" cy="74" r="16" ${st}/><circle cx="342" cy="108" r="14" ${st}/>
       <circle cx="140" cy="278" r="14" ${st}/><path d="M200 262 L218 278 L200 294 L182 278Z" ${st}/><circle cx="260" cy="278" r="14" ${st}/>
       ${heart(200, 196, 0.8)}
       <path d="M40 340 L58 322 L76 340 L58 370Z" ${st}/><path d="M330 340 L350 320 L370 340 L350 372Z" ${st}/>
-      ${star(120, 360, 18)}${star(270, 362, 16)}${star(46, 40, 14)}${star(356, 40, 14)}`) },
-    { id: 'page05', name: 'the butterfly garden', icon: '🦋', art: () => svg(`
+      ${star(120, 360, 18)}${star(270, 362, 16)}${star(46, 40, 14)}${star(356, 40, 14)}`),
+    page05: () => svg(`
       <path d="M196 150 Q120 40 64 86 Q30 140 110 176 Q150 186 196 170Z" ${st}/>
       <path d="M204 150 Q280 40 336 86 Q370 140 290 176 Q250 186 204 170Z" ${st}/>
       <path d="M196 180 Q120 190 92 240 Q100 276 150 262 Q186 240 196 200Z" ${st}/>
@@ -59,30 +60,30 @@
       <path d="M194 134 Q178 92 160 80 M206 134 Q222 92 240 80" ${ln}/><circle cx="158" cy="78" r="8" ${st}/><circle cx="242" cy="78" r="8" ${st}/>
       <path d="M70 400 V330 M330 400 V330 M200 400 V350" ${ln}/>
       ${flower(70, 322, 18)}${flower(330, 322, 18)}${flower(200, 346, 15)}
-      <ellipse cx="54" cy="372" rx="20" ry="9" transform="rotate(-30 54 372)" ${st}/><ellipse cx="346" cy="372" rx="20" ry="9" transform="rotate(30 346 372)" ${st}/>`) },
-    { id: 'page06', name: 'the tea party cupcake', icon: '🧁', art: () => svg(`
+      <ellipse cx="54" cy="372" rx="20" ry="9" transform="rotate(-30 54 372)" ${st}/><ellipse cx="346" cy="372" rx="20" ry="9" transform="rotate(30 346 372)" ${st}/>`),
+    page06: () => svg(`
       <path d="M110 220 L136 360 L264 360 L290 220Z" ${st}/>
       <path d="M150 222 L166 360 M200 222 L200 360 M250 222 L234 360" ${ln}/>
       <path d="M96 224 Q70 196 108 180 Q96 146 140 140 Q150 104 200 110 Q250 104 260 140 Q304 146 292 180 Q330 196 304 224Z" ${st}/>
       <path d="M150 158 Q200 140 250 158" ${ln}/>
       <circle cx="200" cy="86" r="24" ${st}/><path d="M204 62 Q212 36 236 26" ${ln}/>
       <rect x="130" y="180" width="18" height="8" rx="4" transform="rotate(-30 139 184)" ${st}/><rect x="186" y="170" width="18" height="8" rx="4" transform="rotate(20 195 174)" ${st}/><rect x="240" y="186" width="18" height="8" rx="4" transform="rotate(-10 249 190)" ${st}/>
-      ${heart(60, 80, 0.7)}${heart(340, 90, 0.6)}${star(56, 300, 18)}${star(346, 300, 18)}`) },
-    { id: 'page07', name: 'the rainbow', icon: '🌈', art: () => { let a = ''; [170, 146, 122, 98, 74].forEach(r => { a += `<path d="M${200 - r} 300 A${r} ${r} 0 0 1 ${200 + r} 300" ${ln}/>`; }); return svg(`
+      ${heart(60, 80, 0.7)}${heart(340, 90, 0.6)}${star(56, 300, 18)}${star(346, 300, 18)}`),
+    page07: () => { let a = ''; [170, 146, 122, 98, 74].forEach(r => { a += `<path d="M${200 - r} 300 A${r} ${r} 0 0 1 ${200 + r} 300" ${ln}/>`; }); return svg(`
       <path d="M26 300 L374 300" ${ln}/>${a}
       ${cloud(62, 300, 0.95)}${cloud(338, 300, 0.95)}
       <circle cx="350" cy="62" r="30" ${st}/>
       <path d="M350 18 V8 M350 106 V116 M306 62 H296 M394 62 H404 M318 30 L311 23 M382 94 L389 101 M382 30 L389 23 M318 94 L311 101" ${ln}/>
-      ${star(60, 60, 18)}${star(120, 360, 14)}${star(280, 366, 14)}`); } },
-    { id: 'page08', name: 'the sparkle microphone', icon: '🎤', art: () => svg(`
+      ${star(60, 60, 18)}${star(120, 360, 14)}${star(280, 366, 14)}`); },
+    page08: () => svg(`
       <circle cx="200" cy="130" r="72" ${st}/>
       <path d="M140 92 Q200 70 260 92 M130 130 H270 M140 168 Q200 190 260 168 M200 58 V202 M164 66 Q150 130 164 194 M236 66 Q250 130 236 194" ${ln}/>
       <rect x="160" y="198" width="80" height="30" rx="10" ${st}/>
       <path d="M170 228 L184 370 Q200 382 216 370 L230 228Z" ${st}/>
       <rect x="186" y="272" width="28" height="14" rx="7" ${st}/>
       ${star(70, 90, 28)}${star(330, 90, 28)}${star(80, 260, 20)}${star(320, 260, 20)}
-      ${note(60, 370, 0.8)}${note(310, 380, 0.8)}`) },
-    { id: 'page09', name: 'the bunny and her carrot', icon: '🐰', art: () => svg(`
+      ${note(60, 370, 0.8)}${note(310, 380, 0.8)}`),
+    page09: () => svg(`
       <ellipse cx="160" cy="92" rx="26" ry="70" transform="rotate(-10 160 92)" ${st}/><ellipse cx="240" cy="92" rx="26" ry="70" transform="rotate(10 240 92)" ${st}/>
       <ellipse cx="160" cy="98" rx="12" ry="46" transform="rotate(-10 160 98)" ${st}/><ellipse cx="240" cy="98" rx="12" ry="46" transform="rotate(10 240 98)" ${st}/>
       <ellipse cx="200" cy="300" rx="92" ry="82" ${st}/>
@@ -93,8 +94,8 @@
       <path d="M190 212 L210 212 L200 224Z" ${st}/><path d="M200 224 Q192 238 180 232 M200 224 Q208 238 220 232" ${ln}/>
       <path d="M150 214 L112 206 M150 224 L112 230 M250 214 L288 206 M250 224 L288 230" ${ln}/>
       <path d="M300 250 L356 360 L330 372Z" ${st}/><path d="M330 262 Q324 230 304 222 M336 260 Q356 236 374 240 M332 258 Q336 228 350 214" ${ln}/>
-      ${flower(56, 340, 16)}${flower(40, 60, 12)}`) },
-    { id: 'page10', name: 'the magic unicorn', icon: '🦄', art: () => svg(`
+      ${flower(56, 340, 16)}${flower(40, 60, 12)}`),
+    page10: () => svg(`
       <path d="M118 118 L96 50 L156 92Z" ${st}/><path d="M282 118 L304 50 L244 92Z" ${st}/>
       <path d="M118 150 Q106 104 130 96 Q140 66 172 72 Q192 50 222 66 Q250 58 262 84 Q296 92 290 128 Q312 156 290 182 Q306 214 282 232 Q290 262 262 268 L120 260 Q96 220 104 182Z" ${st}/>
       <ellipse cx="200" cy="200" rx="96" ry="88" ${st}/>
@@ -104,16 +105,10 @@
       ${dot(176, 270, 7)}${dot(224, 270, 7)}
       <path d="M180 296 Q200 308 220 296" ${ln}/>
       <ellipse cx="146" cy="226" rx="16" ry="9" ${st}/><ellipse cx="254" cy="226" rx="16" ry="9" ${st}/>
-      ${star(56, 70, 22)}${star(344, 300, 22)}${star(60, 330, 16)}${heart(340, 80, 0.6)}`) },
-    { id: 'page11', name: 'Ollie the Owl', icon: '🦉', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page12', name: 'Pip the Penguin', icon: '🐧', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page13', name: 'Benny the Bear', icon: '🐻', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page14', name: 'Daisy the Duck', icon: '🐥', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page15', name: 'Fifi the Fox', icon: '🦊', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page16', name: 'Leo the Lion', icon: '🦁', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page17', name: 'Ellie the Elephant', icon: '🐘', art: null },   // Gemini line art only (Friends Village)
-    { id: 'page18', name: 'Tico the Turtle', icon: '🐢', art: null },   // Gemini line art only (Friends Village)
-  ];
+      ${star(56, 70, 22)}${star(344, 300, 22)}${star(60, 330, 16)}${heart(340, 80, 0.6)}`)
+  };
+  const PAGES = PG.content.list('coloring.pages');
+  PG.content.ready(() => PAGES.forEach(p => { p.art = DRAW[p.id] || null; }));
   PG.COLOR_PAGES = PAGES;
   // pages with no built-in drawing appear only once their Gemini line art is in assets/coloring/
   const shown = () => PAGES.filter(p => p.art || PG.assetOk['coloring.' + p.id]);

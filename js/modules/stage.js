@@ -6,38 +6,9 @@
   const A = PG.audio;
 
   // Each line: text + melody [[note, beats]]; words highlight across notes
-  PG.SONGS = [
-    { id: 'song_abc', title: 'ABC Princess Song', icon: '🔤', color: 'var(--mint)', bpm: 108, inst: 'xylo', big: l => l.text.replace(/[^A-Z]/g, '').slice(0, 4),
-      lines: [
-        { text: 'A B C D E F G', m: [['C5', 1], ['C5', 1], ['G5', 1], ['G5', 1], ['A5', 1], ['A5', 1], ['G5', 2]] },
-        { text: 'H I J K L M N O P', m: [['F5', 1], ['F5', 1], ['E5', 1], ['E5', 1], ['D5', .5], ['D5', .5], ['D5', .5], ['D5', .5], ['C5', 2]] },
-        { text: 'Q R S, T U V', m: [['G5', 1], ['G5', 1], ['F5', 2], ['E5', 1], ['E5', 1], ['D5', 2]] },
-        { text: 'W X, Y and Z', m: [['G5', 1], ['G5', 1], ['F5', 1], ['E5', 1], ['D5', 2]] },
-        { text: 'Now I know my A B Cs', m: [['C5', 1], ['C5', 1], ['G5', 1], ['G5', 1], ['A5', 1], ['A5', 1], ['G5', 2]] },
-        { text: 'Sing along with Genesis!', m: [['F5', 1], ['F5', 1], ['E5', 1], ['E5', 1], ['D5', 1], ['D5', 1], ['C5', 2]] }
-      ] },
-    { id: 'song_count', title: 'Count to 10 Royal March', icon: '🥁', color: 'var(--sky)', bpm: 116, inst: 'xylo', count: true,
-      lines: [
-        { text: 'One, two, three, four, five!', m: [['C5', 1], ['D5', 1], ['E5', 1], ['F5', 1], ['G5', 2]], nums: [1, 2, 3, 4, 5] },
-        { text: 'March, march, royal march!', m: [['G5', 1], ['G5', 1], ['E5', 1], ['C5', 1], ['G4', 2]] },
-        { text: 'Six, seven, eight, nine, ten!', m: [['A4', 1], ['B4', 1], ['C5', 1], ['D5', 1], ['E5', 2]], nums: [6, 7, 8, 9, 10] },
-        { text: 'Count with Genesis again!', m: [['G5', 1], ['E5', 1], ['D5', 1], ['E5', 1], ['C5', 2]] }
-      ] },
-    { id: 'song_rainbow', title: 'Colors of the Rainbow', icon: '🌈', color: 'var(--butter)', bpm: 96, inst: 'harp',
-      lines: [
-        { text: 'Red, orange, yellow too!', m: [['C5', 1], ['E5', 1], ['G5', 1], ['E5', 1], ['C5', 2]], colors: ['#F4A3A3', '#FFC9A8', '#FFE08A'] },
-        { text: 'Green and blue and purple, ooh!', m: [['D5', 1], ['F5', 1], ['A5', 1], ['G5', 1], ['E5', 1], ['C5', 2]], colors: ['#B6EBD3', '#A9D6F5', '#C9B6F2'] },
-        { text: 'Pink like a pretty flower!', m: [['E5', 1], ['G5', 1], ['A5', 1], ['G5', 1], ['E5', 2]], colors: ['#F9C6D8'] },
-        { text: 'Rainbow colors, sparkle power!', m: [['C5', 1], ['D5', 1], ['E5', 1], ['G5', 1], ['C6', 2]], colors: ['#F4A3A3', '#FFE08A', '#B6EBD3', '#A9D6F5', '#C9B6F2'] }
-      ] },
-    { id: 'song_feelings', title: "When I'm Happy, I Can Sing", icon: '😊', color: 'var(--peach)', bpm: 100, inst: 'xylo',
-      lines: [
-        { text: "When I'm happy, I can sing! La la la!", m: [['C5', 1], ['C5', 1], ['E5', 1], ['G5', 1], ['G5', 1], ['A5', .5], ['G5', .5], ['E5', 2]], face: '😊' },
-        { text: "When I'm sad, I hug a friend.", m: [['A4', 1], ['A4', 1], ['C5', 1], ['D5', 1], ['C5', 1], ['A4', 2]], face: '🤗' },
-        { text: "When I'm mad, I take a breath.", m: [['D5', 1], ['D5', 1], ['F5', 1], ['E5', 1], ['D5', 1], ['C5', 2]], face: '😮‍💨' },
-        { text: 'When I\'m kind, my heart shines bright!', m: [['C5', 1], ['E5', 1], ['G5', 1], ['A5', 1], ['G5', 1], ['C6', 2]], face: '💜' }
-      ] }
-  ];
+  // songs live in data/music.json "stage"
+  PG.SONGS = PG.content.list('music.stage');
+
 
   let alive = true, melody = null, micOn = false, micRaf = 0, playing = false;
 

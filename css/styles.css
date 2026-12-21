@@ -661,3 +661,15 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .miss-row.covered .miss-it { background: var(--lav); }
 .miss-q .fr-choices { margin-top: 6px; }
 @media (orientation: landscape) and (max-height: 560px) { .fr-grid { grid-template-columns: repeat(5, 1fr); } .fr-host-art { width: 90px; } .bubble-tank { height: 56vh; } }
+
+/* ---------- STORYTIME SHELF TABS (Fairy tales | Amazing Women) ---------- */
+.shelf-tabs { display: flex; gap: 14px; justify-content: center; padding-top: 6px; flex: none; }
+.shelf-tab { min-width: 92px; min-height: 76px; font-size: 40px; border-radius: 22px; border: 4px solid rgba(255,255,255,.8); background: var(--c); box-shadow: 0 6px 0 rgba(0,0,0,.12); opacity: .62; transform: scale(.92); transition: transform .2s, opacity .2s; }
+.shelf-tab.on { opacity: 1; transform: scale(1.05); border-color: #fff; box-shadow: 0 0 0 5px var(--gold), 0 8px 0 rgba(0,0,0,.12); }
+.book-btn.true-book .book-crown { filter: drop-shadow(0 0 6px #FFE08A); }
+.book-btn.true-book .book-title { font-size: 12px; opacity: .8; }
+/* pet adoption: keep the real Gemini pet art inside its cards (images must not size the grid) */
+.pa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(92vw, 420px, 60vh); }
+.pa-card { min-width: 0; min-height: 0; overflow: hidden; }
+.pa-card .pet-img { max-width: 100%; max-height: 100%; }
+.pa-hero { width: min(60vw, 300px, 38vh); }

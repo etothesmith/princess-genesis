@@ -1,0 +1,2251 @@
+{
+ "shelf": {
+  "title": "Amazing Women",
+  "icon": "🌟",
+  "intro": "These are true stories about amazing women in history! Pick a book, and I will read it to you!"
+ },
+ "stories": [
+  {
+   "id": "hero_walker",
+   "title": "Madam C.J. Walker's Big Idea",
+   "cover": "🪮",
+   "color": "var(--peach)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about a real woman named Sarah Breedlove. She was born long ago, in 1867, in Louisiana. Her mama and papa worked very hard in the cotton fields.",
+     "taps": [
+      [
+       "🌾",
+       null,
+       16,
+       62,
+       "brush",
+       "Swish, swish! The cotton field.",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "☀️",
+       null,
+       82,
+       22,
+       "sparkle",
+       "The hot, sunny sun!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "When Sarah grew up, she washed clothes for other families. Scrub, scrub, scrub! It was very hard work, and she earned only about one dollar a day.",
+     "taps": [
+      [
+       "🧺",
+       null,
+       16,
+       64,
+       "brush",
+       "Scrub, scrub, scrub!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🫧",
+       null,
+       82,
+       30,
+       "pop",
+       "Pop! Pop! Bubbles!",
+       1.1,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "Then Sarah had a problem. Her scalp got sore, and her hair began to break and fall out. Sarah wanted to help her hair grow healthy again.",
+     "taps": [
+      [
+       "💭",
+       null,
+       82,
+       26,
+       "chime",
+       "I will find a way!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "detective",
+     "text": "So Sarah mixed and tested, and mixed and tested again, until she made her very own hair care cream. It worked! Her hair grew healthy and strong.",
+     "taps": [
+      [
+       "🫙",
+       null,
+       16,
+       62,
+       "pour",
+       "Mix, mix, mix!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🌿",
+       null,
+       82,
+       30,
+       "sparkle",
+       "Healthy and strong!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "detective",
+     "text": "Sarah also used special tools to care for hair. Tap the comb!",
+     "find": {
+      "q": "Sarah also used special tools to care for hair. Tap the comb!",
+      "opts": [
+       {
+        "e": "🥄",
+        "n": "spoon"
+       },
+       {
+        "e": "🪮",
+        "n": "comb",
+        "ok": true
+       },
+       {
+        "e": "🧦",
+        "n": "sock"
+       }
+      ],
+      "yes": "Yes! A comb! Comb, comb, comb!",
+      "hint": "That's not it. Find the comb!"
+     }
+    },
+    {
+     "scene": "town",
+     "pose": "celebrate",
+     "text": "Sarah took a new name: Madam C.J. Walker. She sold her hair care products door to door. Then she taught thousands of women to sell them too, so they could earn their own money!",
+     "taps": [
+      [
+       "🚪",
+       null,
+       16,
+       58,
+       "pop",
+       "Knock, knock! Hair care for you!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👭🏾",
+       null,
+       82,
+       30,
+       "clap",
+       "We can do it together!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "Madam Walker is remembered as the first woman in America to make a million dollars from her very own business. And she gave lots of money to help schools and her community.",
+     "taps": [
+      [
+       "🏫",
+       null,
+       16,
+       60,
+       "chime",
+       "Thank you, Madam Walker!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "💐",
+       null,
+       82,
+       28,
+       "sparkle",
+       "Sharing is caring!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "Madam Walker had a big idea and worked hard. How did she feel when her business grew?",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Madam Walker was proud of her hard work!"
+      },
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! She tried something brand new!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! She helped so many people!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_katherine",
+   "title": "Katherine Counts to the Stars",
+   "cover": "🚀",
+   "color": "var(--sky)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "night",
+     "pose": "idle_wave",
+     "text": "This is a true story about Katherine Johnson. When Katherine was a little girl in West Virginia, she loved to count. She counted steps, dishes, and even the stars!",
+     "taps": [
+      [
+       "⭐",
+       null,
+       82,
+       22,
+       "twinkle",
+       "One star, two stars, three stars!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🍽️",
+       null,
+       16,
+       62,
+       "pop",
+       "One plate, two plates!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "reading",
+     "text": "Katherine was so good at math that she skipped ahead in school. She finished college when she was only eighteen years old!",
+     "taps": [
+      [
+       "🎓",
+       null,
+       82,
+       26,
+       "clap",
+       "Hooray, Katherine!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "➕",
+       null,
+       16,
+       60,
+       "chime",
+       "Plus! I love math!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "thinking",
+     "text": "Katherine went to work helping NASA, the people who build airplanes and rockets. Her job was called a computer, because she computed math with her brain and a pencil!",
+     "taps": [
+      [
+       "✏️",
+       null,
+       16,
+       62,
+       "brush",
+       "Scribble, scribble, math!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "✈️",
+       null,
+       82,
+       24,
+       "whoosh",
+       "Zoom!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "detective",
+     "text": "In 1962, an astronaut named John Glenn was getting ready to fly all the way around the Earth. A big new electronic computer did the math for his trip.",
+     "taps": [
+      [
+       "👨🏻‍🚀",
+       null,
+       82,
+       26,
+       "chime",
+       "I am ready to fly!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🌍",
+       null,
+       16,
+       30,
+       "sparkle",
+       "Around the whole Earth!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "thinking",
+     "text": "But John Glenn wanted Katherine to check the computer's numbers first. He said that if she said the numbers were good, then he was ready to go!",
+     "taps": [
+      [
+       "🔢",
+       null,
+       16,
+       60,
+       "chime",
+       "Check, check, check!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "detective",
+     "text": "Katherine checked every number, and they were right! Tap the rocket!",
+     "find": {
+      "q": "Katherine checked every number, and they were right! Tap the rocket!",
+      "opts": [
+       {
+        "e": "🚲",
+        "n": "bike"
+       },
+       {
+        "e": "🚀",
+        "n": "rocket",
+        "ok": true
+       },
+       {
+        "e": "🚗",
+        "n": "car"
+       }
+      ],
+      "yes": "Three, two, one, blast off! John Glenn flew around the Earth three times and came home safe!",
+      "hint": "That's not it. Find the rocket!"
+     }
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "Katherine's math helped many astronauts, even the ones who flew to the Moon. When she was 97 years old, the President gave her a very special medal.",
+     "taps": [
+      [
+       "🌙",
+       null,
+       82,
+       22,
+       "twinkle",
+       "All the way to the Moon!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🏅",
+       null,
+       16,
+       60,
+       "clap",
+       "A medal for Katherine!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "How did Katherine feel when the astronaut came home safe?",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Katherine was proud of her math!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! The astronaut came home safe!"
+      },
+      {
+       "v": "excited",
+       "icon": "🤩",
+       "say": "Excited! Blast off!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_dorothy",
+   "title": "Dorothy and the Thinking Machine",
+   "cover": "💻",
+   "color": "var(--mint)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "school",
+     "pose": "idle_wave",
+     "text": "This is a true story about Dorothy Vaughan. Dorothy was a math teacher. She loved helping her students learn about numbers.",
+     "taps": [
+      [
+       "🍎",
+       null,
+       16,
+       62,
+       "pop",
+       "An apple for the teacher!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🔢",
+       null,
+       82,
+       26,
+       "chime",
+       "One, two, three!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "thinking",
+     "text": "In 1943, Dorothy went to work with a team of women who did math for airplanes. Back then there was an unfair rule: the Black women had to work in a separate room.",
+     "taps": [
+      [
+       "✈️",
+       null,
+       82,
+       24,
+       "whoosh",
+       "Zoom! Airplane math!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "celebrate",
+     "text": "Dorothy was such a good leader that she became the boss of her whole team. She was the first Black boss there! She made sure her team got the jobs they earned.",
+     "taps": [
+      [
+       "🌟",
+       null,
+       82,
+       24,
+       "sparkle",
+       "Way to go, Dorothy!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👏🏾",
+       null,
+       16,
+       60,
+       "clap",
+       "Clap, clap, clap!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "detective",
+     "text": "Then Dorothy learned that giant new machines were coming. They were electronic computers, and they could do math super fast!",
+     "taps": [
+      [
+       "🖥️",
+       null,
+       16,
+       58,
+       "pop",
+       "Beep, boop, beep!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "⚡",
+       null,
+       82,
+       26,
+       "whoosh",
+       "Super fast!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "reading",
+     "text": "Dorothy had a smart idea. She taught herself a computer language called FORTRAN, so she could tell the computers what to do. Then she taught her whole team!",
+     "taps": [
+      [
+       "📘",
+       null,
+       16,
+       62,
+       "pour",
+       "Learning something new!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "detective",
+     "text": "Dorothy gave the computer instructions. Tap the computer!",
+     "find": {
+      "q": "Dorothy gave the computer instructions. Tap the computer!",
+      "opts": [
+       {
+        "e": "🧸",
+        "n": "teddy bear"
+       },
+       {
+        "e": "💻",
+        "n": "computer",
+        "ok": true
+       },
+       {
+        "e": "🎈",
+        "n": "balloon"
+       }
+      ],
+      "yes": "Beep boop! Dorothy and her team became computer experts!",
+      "hint": "That's not it. Find the computer!"
+     }
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "Dorothy's team helped NASA send rockets into space. Dorothy showed everyone that when something new comes along, we can keep on learning!",
+     "taps": [
+      [
+       "🚀",
+       null,
+       82,
+       24,
+       "whoosh",
+       "Blast off!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "How did Dorothy feel when she learned something new?",
+     "feelings": [
+      {
+       "v": "curious",
+       "icon": "🔍",
+       "say": "Curious! Dorothy loved learning new things!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Dorothy was proud of her team!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Dorothy helped her whole team learn!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_mary_jackson",
+   "title": "Mary Jackson Asks to Learn",
+   "cover": "🌬️",
+   "color": "var(--lav)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about Mary Jackson. Mary grew up in Hampton, Virginia. She loved math and science, and she finished high school with top grades!",
+     "taps": [
+      [
+       "🏆",
+       null,
+       82,
+       26,
+       "clap",
+       "Top grades!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🔬",
+       null,
+       16,
+       60,
+       "chime",
+       "I love science!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "thinking",
+     "text": "Mary went to work doing math at NASA. She worked with a wind tunnel. A wind tunnel blows super strong wind, whoosh, to test how airplanes will fly!",
+     "taps": [
+      [
+       "🌬️",
+       null,
+       16,
+       40,
+       "whoosh",
+       "Whoooosh!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "✈️",
+       null,
+       82,
+       30,
+       "whoosh",
+       "Fly, little plane!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "thinking",
+     "text": "Mary wanted to become an engineer. An engineer designs and builds amazing things! But to become an engineer, she had to take special classes.",
+     "taps": [
+      [
+       "🛠️",
+       null,
+       16,
+       60,
+       "pop",
+       "Build, build, build!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "detective",
+     "text": "The classes were at a school where only white students were allowed. That rule was not fair! So Mary went to a judge, and she asked to be allowed to take the classes.",
+     "taps": [
+      [
+       "⚖️",
+       null,
+       82,
+       26,
+       "chime",
+       "Let us be fair!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "detective",
+     "text": "The judge said yes! Mary went to class and studied hard. Tap the book!",
+     "find": {
+      "q": "The judge said yes! Mary went to class and studied hard. Tap the book!",
+      "opts": [
+       {
+        "e": "🍌",
+        "n": "banana"
+       },
+       {
+        "e": "📘",
+        "n": "book",
+        "ok": true
+       },
+       {
+        "e": "👟",
+        "n": "shoe"
+       }
+      ],
+      "yes": "Yes! Mary learned everything she needed!",
+      "hint": "That's not it. Find the book!"
+     }
+    },
+    {
+     "scene": "office",
+     "pose": "celebrate",
+     "text": "In 1958, Mary Jackson became the very first Black woman engineer at NASA! Later, she helped many other women and girls become engineers too.",
+     "taps": [
+      [
+       "🎉",
+       null,
+       82,
+       24,
+       "clap",
+       "Hooray, Mary!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👩🏾‍🔧",
+       null,
+       16,
+       58,
+       "sparkle",
+       "You can be an engineer too!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "office",
+     "pose": "celebrate",
+     "text": "Mary asked for a fair chance. How did she feel?",
+     "feelings": [
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Mary asked for what was fair!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Mary worked so hard!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Mary became an engineer!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_aretha",
+   "title": "Aretha, the Queen of Soul",
+   "cover": "🎤",
+   "color": "var(--pink)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "stage",
+     "pose": "idle_wave",
+     "text": "This is a true story about Aretha Franklin. Aretha grew up in Detroit, Michigan. Her father was the pastor of a big church, and the church was full of music!",
+     "taps": [
+      [
+       "⛪",
+       null,
+       16,
+       58,
+       "chime",
+       "Ding, dong! Church bells!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🎶",
+       null,
+       82,
+       24,
+       "notes",
+       "La la la!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": "When Aretha was a girl, she sang in her father's church. Her voice was so big and strong that everyone stopped to listen!",
+     "taps": [
+      [
+       "🎵",
+       null,
+       82,
+       24,
+       "notes",
+       "Sing it, Aretha!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "detective",
+     "text": "Aretha also loved the piano. She learned to play by ear. That means she listened to music, and then played it all by herself!",
+     "taps": [
+      [
+       "🎹",
+       null,
+       16,
+       62,
+       "notes",
+       "Plink, plink, plunk!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👂🏾",
+       null,
+       82,
+       26,
+       "chime",
+       "I am listening!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "detective",
+     "text": "Aretha could sing and play at the same time! Tap the piano!",
+     "find": {
+      "q": "Aretha could sing and play at the same time! Tap the piano!",
+      "opts": [
+       {
+        "e": "🥕",
+        "n": "carrot"
+       },
+       {
+        "e": "🎹",
+        "n": "piano",
+        "ok": true
+       },
+       {
+        "e": "🧢",
+        "n": "hat"
+       }
+      ],
+      "yes": "Plink, plink! Aretha played and sang beautifully!",
+      "hint": "That's not it. Find the piano!"
+     }
+    },
+    {
+     "scene": "stage",
+     "pose": "singing",
+     "text": "When Aretha grew up, she sang a famous song called Respect. Respect means treating people kindly and fairly. People everywhere sang along!",
+     "taps": [
+      [
+       "🎤",
+       null,
+       16,
+       60,
+       "loud",
+       "Respect!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "💜",
+       null,
+       82,
+       26,
+       "sparkle",
+       "Be kind and fair!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "text": "People called Aretha the Queen of Soul. She won lots of awards, and she sang for presidents! In 1987, she became the first woman ever chosen for the Rock and Roll Hall of Fame.",
+     "taps": [
+      [
+       "👑",
+       null,
+       82,
+       22,
+       "sparkle",
+       "The Queen of Soul!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🏆",
+       null,
+       16,
+       60,
+       "clap",
+       "Hooray, Aretha!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": "Aretha showed the world that your voice is special. Let's sing a big, happy note like Aretha. Laaaaa!",
+     "taps": [
+      [
+       "🎶",
+       null,
+       82,
+       24,
+       "notes",
+       "Laaaaa!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "text": "How did Aretha feel when she sang?",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Singing made Aretha so happy!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Aretha was proud of her big voice!"
+      },
+      {
+       "v": "strong",
+       "icon": "💪",
+       "say": "Strong! Aretha sang with a strong, powerful voice!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_harriet",
+   "title": "Harriet Follows the North Star",
+   "cover": "⭐",
+   "color": "var(--butter)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "forest",
+     "pose": "idle_wave",
+     "text": "This is a true story about Harriet Tubman. Long, long ago, Harriet lived in Maryland. She was enslaved. That means she was not free. She was forced to work, and she could not go where she wanted. That was very wrong.",
+     "taps": [
+      [
+       "🌳",
+       null,
+       16,
+       50,
+       "tweet",
+       "The tall, quiet trees.",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "night",
+     "pose": "thinking",
+     "text": "Harriet wanted to be free. One night, she walked and walked through the woods. She followed the bright North Star in the sky to find her way.",
+     "taps": [
+      [
+       "⭐",
+       null,
+       82,
+       20,
+       "twinkle",
+       "Follow the North Star!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🦉",
+       null,
+       16,
+       40,
+       "hoot",
+       "Hoo, hoo! Quiet in the woods!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "text": "Harriet made it to a place where she could be free! But she missed her family and friends. She wanted them to be free too.",
+     "taps": [
+      [
+       "💜",
+       null,
+       82,
+       26,
+       "chime",
+       "I love my family!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "night",
+     "pose": "detective",
+     "text": "Harriet traveled on a secret path called the Underground Railroad. It was not a real train! It was a path of kind helpers and safe hiding places.",
+     "taps": [
+      [
+       "🏠",
+       null,
+       16,
+       58,
+       "chime",
+       "A safe place to rest.",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🌙",
+       null,
+       82,
+       22,
+       "lullaby",
+       "Shh! Quiet as the moon.",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "night",
+     "pose": "thinking",
+     "text": "Harriet bravely went back, again and again. She made about thirteen trips, and she guided about seventy people to freedom, many of them her own family and friends.",
+     "taps": [
+      [
+       "👣",
+       null,
+       16,
+       64,
+       "brush",
+       "Tiptoe, tiptoe, quietly!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "night",
+     "pose": "detective",
+     "text": "Harriet used the stars to find the way north. Can you find the North Star? Tap the star!",
+     "find": {
+      "q": "Harriet used the stars to find the way north. Can you find the North Star? Tap the star!",
+      "opts": [
+       {
+        "e": "🌙",
+        "n": "moon"
+       },
+       {
+        "e": "⭐",
+        "n": "star",
+        "ok": true
+       },
+       {
+        "e": "☁️",
+        "n": "cloud"
+       }
+      ],
+      "yes": "Yes! The North Star helped Harriet find the way!",
+      "hint": "That's not it. Find the bright star!"
+     }
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "Harriet said she never lost a single person on her trips. Today, we remember Harriet Tubman as a hero, and one of the bravest people ever!",
+     "taps": [
+      [
+       "🦸🏾‍♀️",
+       null,
+       82,
+       26,
+       "sparkle",
+       "Harriet the hero!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "How did the people feel when Harriet led them to freedom?",
+     "feelings": [
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Harriet was so, so brave!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! They were free at last!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Harriet helped so many people!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_rosa",
+   "title": "Rosa Parks Stays Seated",
+   "cover": "🚌",
+   "color": "var(--sky)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about Rosa Parks. Rosa lived in Montgomery, Alabama. She was a seamstress. That means she sewed clothes. Stitch, stitch, stitch!",
+     "taps": [
+      [
+       "🧵",
+       null,
+       16,
+       62,
+       "brush",
+       "Stitch, stitch, stitch!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👗",
+       null,
+       82,
+       28,
+       "sparkle",
+       "A beautiful dress!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "Back then, there was an unfair rule on the city buses. Black people had to sit in the back. And they had to give up their seats if a white person wanted one.",
+     "taps": [
+      [
+       "🚌",
+       null,
+       16,
+       58,
+       "pop",
+       "Beep, beep! The city bus.",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "detective",
+     "text": "On December first, 1955, Rosa rode the bus home from work. The driver told her to give up her seat. Rosa calmly said no. She said she was not tired from work. She was tired of unfair rules!",
+     "taps": [
+      [
+       "💺",
+       null,
+       16,
+       62,
+       "chime",
+       "I will stay in my seat.",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "Rosa got in trouble with the police for saying no. That was not fair either! But many people stood up together to help her.",
+     "taps": [
+      [
+       "🤝🏾",
+       null,
+       82,
+       28,
+       "clap",
+       "We stand together!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "detective",
+     "text": "People decided to stop riding the buses until the rule changed. They walked instead! Tap the shoes!",
+     "find": {
+      "q": "People decided to stop riding the buses until the rule changed. They walked instead! Tap the shoes!",
+      "opts": [
+       {
+        "e": "🍦",
+        "n": "ice cream"
+       },
+       {
+        "e": "👟",
+        "n": "shoes",
+        "ok": true
+       },
+       {
+        "e": "🎈",
+        "n": "balloon"
+       }
+      ],
+      "yes": "Walk, walk, walk! For 381 days, people walked, shared rides, and stayed off the buses!",
+      "hint": "That's not it. Find the shoes!"
+     }
+    },
+    {
+     "scene": "town",
+     "pose": "celebrate",
+     "text": "Finally, the unfair bus rule was ended! Now everyone could sit anywhere they wanted. Rosa Parks showed that one calm, brave person can help change the world.",
+     "taps": [
+      [
+       "🚌",
+       null,
+       16,
+       58,
+       "clap",
+       "Everyone is welcome!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🌈",
+       null,
+       82,
+       24,
+       "sparkle",
+       "Fair for everyone!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "celebrate",
+     "text": "How did Rosa feel when she stayed in her seat?",
+     "feelings": [
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Rosa was so brave!"
+      },
+      {
+       "v": "strong",
+       "icon": "💪",
+       "say": "Strong! Rosa stood strong for what was right!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Rosa helped make things fair!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_ruby",
+   "title": "Ruby's Brave Walk to School",
+   "cover": "🏫",
+   "color": "var(--peach)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about Ruby Bridges. In 1960, Ruby was six years old, and she lived in New Orleans, Louisiana. Ruby was ready for first grade!",
+     "taps": [
+      [
+       "🎒",
+       null,
+       16,
+       62,
+       "pop",
+       "My school backpack!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "Back then, there was an unfair rule. Black children and white children had to go to different schools. But a judge said that rule had to change.",
+     "taps": [
+      [
+       "⚖️",
+       null,
+       82,
+       26,
+       "chime",
+       "Let us be fair!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "detective",
+     "text": "Ruby was chosen to go to William Frantz Elementary School. She would be the first Black child there. Helpers called marshals walked with her to keep her safe.",
+     "taps": [
+      [
+       "🏫",
+       null,
+       82,
+       28,
+       "chime",
+       "Here is the school!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👮🏻‍♂️",
+       null,
+       16,
+       56,
+       "pop",
+       "We will keep you safe, Ruby.",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "Some grown-ups outside were not kind. They shouted, and they did not want Ruby there. But Ruby kept on walking, with her head held high.",
+     "taps": [
+      [
+       "👧🏾",
+       null,
+       16,
+       60,
+       "chime",
+       "I am going to school!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "reading",
+     "text": "Inside, Ruby had a kind teacher named Mrs. Henry. For the whole year, Ruby was the only student in her class! And Ruby never missed a single day of school.",
+     "taps": [
+      [
+       "👩🏼‍🏫",
+       null,
+       82,
+       28,
+       "chime",
+       "Good morning, Ruby!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🍎",
+       null,
+       16,
+       62,
+       "pop",
+       "An apple for Mrs. Henry!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "detective",
+     "text": "Ruby loved learning. Tap Ruby's books!",
+     "find": {
+      "q": "Ruby loved learning. Tap Ruby's books!",
+      "opts": [
+       {
+        "e": "🍳",
+        "n": "pan"
+       },
+       {
+        "e": "📚",
+        "n": "books",
+        "ok": true
+       },
+       {
+        "e": "🎸",
+        "n": "guitar"
+       }
+      ],
+      "yes": "Yes! Ruby read and learned so much!",
+      "hint": "That's not it. Find the books!"
+     }
+    },
+    {
+     "scene": "school",
+     "pose": "celebrate",
+     "text": "The next year, more children came, and Ruby had classmates! Ruby helped open the school doors for all children. When she grew up, she told her story to teach kindness.",
+     "taps": [
+      [
+       "🧒🏻",
+       null,
+       16,
+       60,
+       "giggle",
+       "Hi, Ruby! Let's play!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🧒🏾",
+       null,
+       82,
+       30,
+       "giggle",
+       "Friends together!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "celebrate",
+     "text": "How did Ruby feel when she walked into school?",
+     "feelings": [
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Ruby was so brave!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Ruby stayed kind, even when others were not!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Ruby helped all children go to school together!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_bessie",
+   "title": "Bessie Coleman Learns to Fly",
+   "cover": "✈️",
+   "color": "var(--sky)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about Bessie Coleman. Bessie was born in Texas in 1892. She was very good at math, and she dreamed of doing something amazing!",
+     "taps": [
+      [
+       "🔢",
+       null,
+       16,
+       60,
+       "chime",
+       "One, two, three!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "sky",
+     "pose": "thinking",
+     "text": "When Bessie grew up, she heard stories about pilots who flew airplanes. Bessie decided: I want to fly too!",
+     "taps": [
+      [
+       "✈️",
+       null,
+       82,
+       24,
+       "whoosh",
+       "Zoom!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "thinking",
+     "text": "But in America, the flying schools would not teach her, because she was a woman and because she was Black. That was not fair!",
+     "taps": [
+      [
+       "🚫",
+       null,
+       82,
+       26,
+       "pop",
+       "Not fair!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "library",
+     "pose": "detective",
+     "text": "Bessie did not give up. She learned to speak French. Then she sailed all the way across the ocean to France, where a flying school said yes!",
+     "taps": [
+      [
+       "🇫🇷",
+       null,
+       82,
+       26,
+       "chime",
+       "Bonjour! Hello!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🚢",
+       null,
+       16,
+       60,
+       "whoosh",
+       "Across the big ocean!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "sky",
+     "pose": "detective",
+     "text": "Bessie learned to fly a real airplane! Tap the airplane!",
+     "find": {
+      "q": "Bessie learned to fly a real airplane! Tap the airplane!",
+      "opts": [
+       {
+        "e": "🚂",
+        "n": "train"
+       },
+       {
+        "e": "✈️",
+        "n": "airplane",
+        "ok": true
+       },
+       {
+        "e": "🛶",
+        "n": "boat"
+       }
+      ],
+      "yes": "Zoom! Bessie flew high in the sky!",
+      "hint": "That's not it. Find the airplane!"
+     }
+    },
+    {
+     "scene": "sky",
+     "pose": "celebrate",
+     "text": "In 1921, Bessie Coleman became the first African American woman to earn a pilot's license! People called her Queen Bess.",
+     "taps": [
+      [
+       "👑",
+       null,
+       82,
+       22,
+       "sparkle",
+       "Queen Bess!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "📜",
+       null,
+       16,
+       60,
+       "chime",
+       "My pilot's license!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "sky",
+     "pose": "dancing",
+     "text": "Back home, Bessie flew in air shows. She did loops and tricks in the sky, and thousands of people came to cheer! She wanted everyone to know they could fly too.",
+     "taps": [
+      [
+       "🌀",
+       null,
+       82,
+       24,
+       "whoosh",
+       "Loop de loop!",
+       1.2,
+       "spin"
+      ],
+      [
+       "🎉",
+       null,
+       16,
+       60,
+       "clap",
+       "Hooray, Queen Bess!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "sky",
+     "pose": "celebrate",
+     "text": "How did Bessie feel when she flew?",
+     "feelings": [
+      {
+       "v": "excited",
+       "icon": "🤩",
+       "say": "Excited! Flying was so exciting!"
+      },
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Bessie never gave up!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Bessie followed her dream!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_bethune",
+   "title": "Mary Builds a School",
+   "cover": "✏️",
+   "color": "var(--mint)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "This is a true story about Mary McLeod Bethune. Mary was born in South Carolina in 1875. Her big family worked hard on their farm, picking cotton.",
+     "taps": [
+      [
+       "🌾",
+       null,
+       16,
+       62,
+       "brush",
+       "Pick, pick, pick!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "reading",
+     "text": "Mary wanted to learn to read more than anything! She walked five miles to school every day. And every night, she taught her family what she learned.",
+     "taps": [
+      [
+       "📖",
+       null,
+       16,
+       62,
+       "pour",
+       "Let's read together!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "👣",
+       null,
+       82,
+       30,
+       "brush",
+       "Walk, walk, walk!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "thinking",
+     "text": "When Mary grew up, she moved to Daytona Beach, Florida. Many Black children there had no good school. So Mary decided to start one herself!",
+     "taps": [
+      [
+       "🌴",
+       null,
+       82,
+       26,
+       "tweet",
+       "Sunny Florida!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "detective",
+     "text": "In 1904, Mary opened her school with just one dollar and fifty cents, five little girls, and her own little boy. They used old boxes for desks, and made pencils from burnt wood!",
+     "taps": [
+      [
+       "📦",
+       null,
+       16,
+       62,
+       "pop",
+       "A box desk!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🫐",
+       null,
+       82,
+       30,
+       "pour",
+       "Berry juice ink!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "detective",
+     "text": "Mary's students made their own pencils. Tap the pencil!",
+     "find": {
+      "q": "Mary's students made their own pencils. Tap the pencil!",
+      "opts": [
+       {
+        "e": "🥄",
+        "n": "spoon"
+       },
+       {
+        "e": "✏️",
+        "n": "pencil",
+        "ok": true
+       },
+       {
+        "e": "🧸",
+        "n": "teddy bear"
+       }
+      ],
+      "yes": "Yes! Write, write, write!",
+      "hint": "That's not it. Find the pencil!"
+     }
+    },
+    {
+     "scene": "school",
+     "pose": "celebrate",
+     "text": "To raise money, Mary and her students sold sweet potato pies! Little by little, the school grew, and grew, and grew.",
+     "taps": [
+      [
+       "🥧",
+       null,
+       16,
+       62,
+       "pop",
+       "Yum! Sweet potato pie!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "Today, Mary's little school is a big university called Bethune-Cookman University, in Daytona Beach, Florida! Mary also helped presidents make the country fairer.",
+     "taps": [
+      [
+       "🎓",
+       null,
+       82,
+       24,
+       "clap",
+       "Hooray for school!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "castle",
+     "pose": "celebrate",
+     "text": "How did Mary feel when her school grew big?",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Mary was so proud of her school!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Mary helped so many children learn!"
+      },
+      {
+       "v": "hopeful",
+       "icon": "🌈",
+       "say": "Hopeful! Mary always believed in her dream!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_wilma",
+   "title": "Wilma Runs Like the Wind",
+   "cover": "🥇",
+   "color": "var(--butter)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about Wilma Rudolph. Wilma was born in Tennessee in 1940. She had twenty-one brothers and sisters! What a big family!",
+     "taps": [
+      [
+       "👨🏾‍👩🏾‍👧🏾‍👦🏾",
+       null,
+       16,
+       60,
+       "giggle",
+       "Such a big, happy family!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "thinking",
+     "text": "When Wilma was little, she got very sick with an illness called polio. It made her left leg weak, and she had to wear a metal brace on her leg.",
+     "taps": [
+      [
+       "🦵🏾",
+       null,
+       16,
+       60,
+       "chime",
+       "Get strong, little leg!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "hug",
+     "text": "Wilma's family helped her every day. They rubbed her leg to help make it stronger. Wilma worked hard, and she never gave up.",
+     "taps": [
+      [
+       "💜",
+       null,
+       82,
+       26,
+       "chime",
+       "We love you, Wilma!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "text": "One day, Wilma took off her leg brace and walked all by herself! Soon she was playing basketball, and running fast!",
+     "taps": [
+      [
+       "🏀",
+       null,
+       16,
+       62,
+       "pop",
+       "Bounce, bounce, swish!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "stadium",
+     "pose": "detective",
+     "text": "In 1960, Wilma ran in the Olympics in Rome, Italy. Tap the running shoe!",
+     "find": {
+      "q": "In 1960, Wilma ran in the Olympics in Rome, Italy. Tap the running shoe!",
+      "opts": [
+       {
+        "e": "👟",
+        "n": "running shoe",
+        "ok": true
+       },
+       {
+        "e": "🎩",
+        "n": "top hat"
+       },
+       {
+        "e": "🧤",
+        "n": "glove"
+       }
+      ],
+      "yes": "Zoom! Wilma ran so fast!",
+      "hint": "That's not it. Find the running shoe!"
+     }
+    },
+    {
+     "scene": "stadium",
+     "pose": "celebrate",
+     "text": "Wilma won three gold medals! People called her the fastest woman in the world!",
+     "taps": [
+      [
+       "🥇",
+       null,
+       16,
+       58,
+       "clap",
+       "Gold medal!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🥇",
+       null,
+       82,
+       28,
+       "clap",
+       "Another gold!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🥇",
+       null,
+       50,
+       16,
+       "clap",
+       "Three gold medals!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "celebrate",
+     "text": "When Wilma came home, her town wanted to have a parade. Wilma asked for a parade where everyone was welcome together, Black and white. And that is what happened!",
+     "taps": [
+      [
+       "🎉",
+       null,
+       82,
+       24,
+       "clap",
+       "Everyone together!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🎺",
+       null,
+       16,
+       60,
+       "loud",
+       "Toot, toot! Parade!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "town",
+     "pose": "celebrate",
+     "text": "How did Wilma feel when she won?",
+     "feelings": [
+      {
+       "v": "strong",
+       "icon": "💪",
+       "say": "Strong! Wilma made her leg strong!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Wilma worked so hard!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Wilma won three gold medals!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hero_mae",
+   "title": "Mae Jemison Flies to Space",
+   "cover": "👩🏾‍🚀",
+   "color": "var(--lav)",
+   "true": true,
+   "pages": [
+    {
+     "scene": "town",
+     "pose": "idle_wave",
+     "text": "This is a true story about Mae Jemison. Mae grew up in Chicago, Illinois. She loved science, and she loved to dance!",
+     "taps": [
+      [
+       "🔭",
+       null,
+       16,
+       60,
+       "twinkle",
+       "Look at the stars!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "💃🏾",
+       null,
+       82,
+       28,
+       "notes",
+       "Dance, dance, dance!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "thinking",
+     "text": "When Mae was in kindergarten, her teacher asked what she wanted to be when she grew up. Mae said: a scientist!",
+     "taps": [
+      [
+       "🧪",
+       null,
+       16,
+       60,
+       "pour",
+       "Bubble, bubble, science!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "school",
+     "pose": "reading",
+     "text": "Mae studied very hard. She went to college when she was only sixteen! She became an engineer, and then a doctor who took care of people.",
+     "taps": [
+      [
+       "🩺",
+       null,
+       16,
+       60,
+       "chime",
+       "Doctor Mae!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🎓",
+       null,
+       82,
+       26,
+       "clap",
+       "Hooray!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": "And Mae never stopped dancing! She learned many kinds of dance, like ballet, jazz, and African dance.",
+     "taps": [
+      [
+       "🩰",
+       null,
+       16,
+       62,
+       "notes",
+       "Twirl, twirl!",
+       1.2,
+       "spin"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "detective",
+     "text": "Mae became an astronaut! In 1992, she flew into space on the space shuttle Endeavour. She was the first African American woman to go to space!",
+     "taps": [
+      [
+       "🚀",
+       null,
+       82,
+       24,
+       "whoosh",
+       "Three, two, one, blast off!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "detective",
+     "text": "Mae looked out the window at our beautiful home. Tap the Earth!",
+     "find": {
+      "q": "Mae looked out the window at our beautiful home. Tap the Earth!",
+      "opts": [
+       {
+        "e": "🌎",
+        "n": "Earth",
+        "ok": true
+       },
+       {
+        "e": "🍩",
+        "n": "donut"
+       },
+       {
+        "e": "🏀",
+        "n": "ball"
+       }
+      ],
+      "yes": "Hello, Earth! Mae said the first thing she saw from space was her hometown, Chicago!",
+      "hint": "That's not it. Find the Earth!"
+     }
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "Mae took a picture of Bessie Coleman with her into space, to honor the first Black woman pilot. Today, Mae helps kids everywhere love science!",
+     "taps": [
+      [
+       "✈️",
+       null,
+       16,
+       60,
+       "whoosh",
+       "For you, Queen Bess!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "⭐",
+       null,
+       82,
+       22,
+       "twinkle",
+       "Reach for the stars!",
+       1.2,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": "How did Mae feel when she flew into space?",
+     "feelings": [
+      {
+       "v": "excited",
+       "icon": "🤩",
+       "say": "Excited! Mae was going to space!"
+      },
+      {
+       "v": "curious",
+       "icon": "🔍",
+       "say": "Curious! Mae loved to learn about space!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Mae followed her dream!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -14,10 +14,15 @@
     mint: ['#B6EBD3', '#8FD6B6'], peach: ['#FFC9A8', '#F5AD86'], pink: ['#F9C6D8', '#EFA7C1']
   };
   PG.DRESS_COLORS = Object.keys(DRESS);
-  PG.CROWNS = ['tiara', 'crown', 'flowers', 'star', 'g_tiara', 'g_royal', 'g_flowers', 'g_snow', 'g_shells', 'g_stars', 'g_rainbow', 'g_hearts', 'g_butterfly'];
-  // Gemini crowns (assets/crowns/<key>.png) and dress patterns, chosen in the Creation Castle dress-up
-  PG.CROWN_ART = { g_tiara: 'a gem tiara', g_royal: 'a royal crown', g_flowers: 'a rose crown', g_snow: 'a snowflake tiara', g_shells: 'a seashell crown', g_stars: 'a star crown', g_rainbow: 'a rainbow crown', g_hearts: 'a heart crown', g_butterfly: 'a butterfly crown' };
-  PG.PATTERNS = ['none', 'dots', 'hearts', 'stars', 'rainbow', 'sparkle'];
+  // crowns and dress patterns come from data/studio.json; crowns with "art" use Gemini art in assets/crowns/<key>.png
+  PG.CROWN_DATA = PG.content.list('studio.crowns'); PG.PATTERN_DATA = PG.content.list('studio.patterns');
+  PG.CROWNS = []; PG.CROWN_ART = {}; PG.PATTERNS = [];
+  PG.content.ready(() => {
+    PG.CROWNS.splice(0, PG.CROWNS.length, ...PG.CROWN_DATA.map(c => c.k));
+    Object.keys(PG.CROWN_ART).forEach(k => delete PG.CROWN_ART[k]);
+    PG.CROWN_DATA.forEach(c => { if (c.art) PG.CROWN_ART[c.k] = c.art; });
+    PG.PATTERNS.splice(0, PG.PATTERNS.length, ...PG.PATTERN_DATA.map(p => p.k));
+  });
 
   PG.assetOk = {};
   const clean = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== undefined && v !== null));
