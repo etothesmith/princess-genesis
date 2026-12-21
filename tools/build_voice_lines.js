@@ -14,7 +14,7 @@ global.localStorage = { getItem() { return null; }, setItem() {} };
 PG.content.apply({ stories: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))), games: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/games.json'))), pets: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pets.json'))), friends: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/friends.json'))) });
 
 const lines = new Map();
-const add = (g, t) => { t = String(t).trim(); if (!t) return; const k = PG.voiceKey(t); if (!lines.has(k)) lines.set(k, { k, t, g }); };
+const add = (g, t) => { t = String(t).trim(); if (!t || !/[A-Za-z0-9]/.test(t)) return;  /* skip emoji-only lines */ const k = PG.voiceKey(t); if (!lines.has(k)) lines.set(k, { k, t, g }); };
 
 // 1) every literal string the code passes to say / instruct / pick([...]) / celebrate line:
 const literal = /(?:say|instruct|setInstruction|instr =)\(?\s*(['"])((?:\\.|(?!\1).)*?)\1/g, picks = /pick\(\[([^\]]+)\]\)/g, celeb = /line:\s*(['"])((?:\\.|(?!\1).)*?)\1/g;

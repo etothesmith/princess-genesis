@@ -71,7 +71,7 @@ def call(key, models, voice, style, text):
                 if e.code == 404 or (e.code == 400 and 'model' in msg.lower()):
                     models.remove(m); last = f'{m}: {e.code} {msg}'; continue
                 if e.code == 429 or e.code >= 500:
-                    last = f'{e.code} {msg}'; break
+                    last = f'{e.code} {msg}'; print(f'  {m}: {e.code}, waiting... {msg[:160]}', flush=True); break
                 raise RuntimeError(f'{e.code} {msg}')
         if not models: raise RuntimeError('no TTS model available. Last error: ' + str(last))
         time.sleep(min(90, 10 * (attempt + 1)))
@@ -129,6 +129,7 @@ def main():
             print('stopping:', e, flush=True); break
         to_mp3(pcm, mime, os.path.join(VOICE_DIR, l['k'] + '.mp3'), a.pitch)
         have.add(l['k']); made += 1
+        if made <= 5 or made % 5 == 0: print(f'made {made} via {m} ({time.time() - t_start:.0f}s)', flush=True)
         if made % 20 == 0:
             json.dump({'voice': a.voice, 'style': style, 'pitch': a.pitch, 'keys': sorted(have)}, open(idx_path, 'w'))
             print(f'{made} made...', flush=True)
