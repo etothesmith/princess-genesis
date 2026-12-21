@@ -1,0 +1,31 @@
+{
+ "style": "Read this aloud as a bright, bubbly, sweet storybook princess talking to a three-year-old: warm, playful and smiling, gentle and clear, a little slow, with lots of happy expression",
+ "pitch": 1.06,
+ "samples": [
+  {
+   "voice": "Leda",
+   "file": "Leda_1.mp3",
+   "text": "Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!"
+  },
+  {
+   "voice": "Leda",
+   "file": "Leda_2.mp3",
+   "text": "B says buh! B is for butterfly and bear!"
+  },
+  {
+   "voice": "Leda",
+   "file": "Leda_3.mp3",
+   "text": "Hooray! You did it, Princess Genesis!"
+  },
+  {
+   "voice": "Zephyr",
+   "file": "Zephyr_1.mp3",
+   "text": "Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!"
+  },
+  {
+   "voice": "Zephyr",
+   "file": "Zephyr_2.mp3",
+   "text": "B says buh! B is for butterfly and bear!"
+  }
+ ]
+}
