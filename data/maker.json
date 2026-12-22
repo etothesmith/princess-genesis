@@ -1,0 +1,1312 @@
+{
+ "_about": "My Song Studio content: beat styles (drum rows are 1 bar of 8th-note steps, x = hit), melody instruments, word topics (4 lines, 3 picture choices each), song covers, voice effects and spoken lines.",
+ "styles": [
+  {
+   "id": "pop",
+   "e": "🎉",
+   "name": "Pop Party",
+   "c": "var(--pink)",
+   "bpm": 112,
+   "beats": 4,
+   "chords": [
+    "C",
+    "G",
+    "Am",
+    "F"
+   ],
+   "comp": "stab",
+   "compInst": "piano",
+   "bass": "x...x.x.",
+   "drums": {
+    "boom": "x...x...",
+    "clap": "..x...x.",
+    "tick": "xxxxxxxx",
+    "shake": "........"
+   },
+   "tune": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     16,
+     4
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     26,
+     4
+    ],
+    [
+     28,
+     3
+    ]
+   ],
+   "say": "Pop Party! A happy, bouncy dance beat!"
+  },
+  {
+   "id": "lullaby",
+   "e": "🌙",
+   "name": "Sleepy Lullaby",
+   "c": "var(--lav)",
+   "bpm": 76,
+   "beats": 4,
+   "chords": [
+    "C",
+    "Am",
+    "F",
+    "G"
+   ],
+   "comp": "arp",
+   "compInst": "harp",
+   "bass": "x.......",
+   "drums": {
+    "boom": "x.......",
+    "clap": "........",
+    "tick": "........",
+    "shake": "..x...x."
+   },
+   "tune": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     28,
+     2
+    ]
+   ],
+   "say": "Sleepy Lullaby! A soft and dreamy song."
+  },
+  {
+   "id": "rock",
+   "e": "🎸",
+   "name": "Rock Star",
+   "c": "var(--peach)",
+   "bpm": 120,
+   "beats": 4,
+   "chords": [
+    "C",
+    "F",
+    "G",
+    "F"
+   ],
+   "comp": "power",
+   "compInst": "guitar",
+   "bass": "xxxxxxxx",
+   "drums": {
+    "boom": "x..xx...",
+    "clap": "..x...x.",
+    "tick": "x.x.x.x.",
+    "shake": "........"
+   },
+   "tune": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     28,
+     2
+    ]
+   ],
+   "say": "Rock Star! Loud guitars and big drums!"
+  },
+  {
+   "id": "waltz",
+   "e": "👑",
+   "name": "Princess Waltz",
+   "c": "var(--butter)",
+   "bpm": 138,
+   "beats": 3,
+   "chords": [
+    "C",
+    "F",
+    "G",
+    "C"
+   ],
+   "comp": "waltz",
+   "compInst": "strings",
+   "bass": "x.....",
+   "drums": {
+    "boom": "x.....",
+    "clap": "........",
+    "tick": "..x.x.",
+    "shake": "......"
+   },
+   "tune": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     14,
+     3
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "say": "Princess Waltz! Twirl around the royal ballroom. One, two, three!"
+  },
+  {
+   "id": "island",
+   "e": "🌴",
+   "name": "Sunny Island",
+   "c": "var(--mint)",
+   "bpm": 92,
+   "beats": 4,
+   "chords": [
+    "C",
+    "F",
+    "G",
+    "F"
+   ],
+   "comp": "skank",
+   "compInst": "organ",
+   "bass": "x..x..x.",
+   "drums": {
+    "boom": "....x...",
+    "clap": "....x...",
+    "tick": "x.x.x.x.",
+    "shake": ".x.x.x.x"
+   },
+   "tune": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     28,
+     3
+    ]
+   ],
+   "steel": true,
+   "say": "Sunny Island! A sunny beach song with steel drums."
+  },
+  {
+   "id": "hiphop",
+   "e": "🎧",
+   "name": "Hip-Hop Groove",
+   "c": "var(--sky)",
+   "bpm": 90,
+   "beats": 4,
+   "chords": [
+    "Am",
+    "F",
+    "C",
+    "G"
+   ],
+   "comp": "stab",
+   "compInst": "keys",
+   "bass": "x..x.x..",
+   "drums": {
+    "boom": "x..x.x..",
+    "clap": "..x...x.",
+    "tick": "xxxxxxxx",
+    "shake": "........"
+   },
+   "tune": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     19,
+     2
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     28,
+     3
+    ]
+   ],
+   "say": "Hip-Hop Groove! Nod your head to the beat!"
+  },
+  {
+   "id": "country",
+   "e": "🤠",
+   "name": "Giddy-Up Country",
+   "c": "var(--peach)",
+   "bpm": 104,
+   "beats": 4,
+   "chords": [
+    "C",
+    "F",
+    "C",
+    "G"
+   ],
+   "comp": "strum",
+   "compInst": "banjo",
+   "bass": "x...x...",
+   "drums": {
+    "boom": "x...x...",
+    "clap": "..x...x.",
+    "tick": "........",
+    "shake": "xxxxxxxx"
+   },
+   "tune": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     18,
+     3
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     28,
+     1
+    ]
+   ],
+   "say": "Giddy-Up Country! Ride your pony to the music!"
+  },
+  {
+   "id": "disco",
+   "e": "🪩",
+   "name": "Disco Dance",
+   "c": "var(--lav)",
+   "bpm": 118,
+   "beats": 4,
+   "chords": [
+    "Am",
+    "Dm",
+    "G",
+    "C"
+   ],
+   "comp": "stab",
+   "compInst": "strings",
+   "bass": "x.x.x.x.",
+   "drums": {
+    "boom": "x.x.x.x.",
+    "clap": "..x...x.",
+    "tick": ".x.x.x.x",
+    "shake": "xxxxxxxx"
+   },
+   "tune": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     28,
+     5
+    ]
+   ],
+   "say": "Disco Dance! Shiny lights and a groovy beat!"
+  }
+ ],
+ "rows": [
+  {
+   "id": "boom",
+   "e": "🥁",
+   "name": "Boom drum"
+  },
+  {
+   "id": "clap",
+   "e": "👏",
+   "name": "Clap"
+  },
+  {
+   "id": "tick",
+   "e": "✨",
+   "name": "Tick tick"
+  },
+  {
+   "id": "shake",
+   "e": "🪇",
+   "name": "Shaker"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "piano",
+   "e": "🎹",
+   "name": "Piano",
+   "say": "Piano!"
+  },
+  {
+   "id": "bells",
+   "e": "🔔",
+   "name": "Magic Bells",
+   "say": "Magic bells!"
+  },
+  {
+   "id": "guitar",
+   "e": "🎸",
+   "name": "Guitar",
+   "say": "Guitar!"
+  },
+  {
+   "id": "violin",
+   "e": "🎻",
+   "name": "Violin",
+   "say": "Violin!"
+  },
+  {
+   "id": "trumpet",
+   "e": "🎺",
+   "name": "Trumpet",
+   "say": "Trumpet! Toot toot!"
+  },
+  {
+   "id": "robot",
+   "e": "🤖",
+   "name": "Robot",
+   "say": "Robot beeps! Beep boop!"
+  },
+  {
+   "id": "flute",
+   "e": "🐦",
+   "name": "Bird Flute",
+   "say": "Bird flute! Tweet tweet!"
+  },
+  {
+   "id": "steel",
+   "e": "🥥",
+   "name": "Steel Drum",
+   "say": "Steel drum! Bing bong!"
+  }
+ ],
+ "pads": [
+  {
+   "n": "C4",
+   "c": "#FF8FA3"
+  },
+  {
+   "n": "D4",
+   "c": "#FFB26B"
+  },
+  {
+   "n": "E4",
+   "c": "#FFE066"
+  },
+  {
+   "n": "G4",
+   "c": "#8EE59B"
+  },
+  {
+   "n": "A4",
+   "c": "#7FD3F7"
+  },
+  {
+   "n": "C5",
+   "c": "#9DA8FF"
+  },
+  {
+   "n": "D5",
+   "c": "#C69CF4"
+  },
+  {
+   "n": "E5",
+   "c": "#F59AD9"
+  }
+ ],
+ "topics": [
+  {
+   "id": "pets",
+   "e": "🐶",
+   "name": "My Pets",
+   "lines": [
+    [
+     {
+      "e": "🐶",
+      "t": "My puppy goes woof, woof, woof!"
+     },
+     {
+      "e": "🐱",
+      "t": "My kitty goes meow, meow, meow!"
+     },
+     {
+      "e": "🐰",
+      "t": "My bunny goes hop, hop, hop!"
+     }
+    ],
+    [
+     {
+      "e": "🦴",
+      "t": "I give my puppy a yummy treat."
+     },
+     {
+      "e": "🧶",
+      "t": "My kitty plays with a ball of yarn."
+     },
+     {
+      "e": "🥕",
+      "t": "My bunny loves a crunchy carrot."
+     }
+    ],
+    [
+     {
+      "e": "🤗",
+      "t": "I love to hug my furry friend."
+     },
+     {
+      "e": "🛁",
+      "t": "Splish splash, it is bath time!"
+     },
+     {
+      "e": "🏃‍♀️",
+      "t": "We run and play out in the sun."
+     }
+    ],
+    [
+     {
+      "e": "💤",
+      "t": "Good night, my little pet!"
+     },
+     {
+      "e": "💜",
+      "t": "You are my best friend!"
+     },
+     {
+      "e": "🎉",
+      "t": "Hooray for pets, hooray, hooray!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rainbow",
+   "e": "🌈",
+   "name": "Rainbow Colors",
+   "lines": [
+    [
+     {
+      "e": "❤️",
+      "t": "Red like a strawberry."
+     },
+     {
+      "e": "🧡",
+      "t": "Orange like a pumpkin."
+     },
+     {
+      "e": "💛",
+      "t": "Yellow like the sunshine."
+     }
+    ],
+    [
+     {
+      "e": "💚",
+      "t": "Green like the grass."
+     },
+     {
+      "e": "💙",
+      "t": "Blue like the big blue sky."
+     },
+     {
+      "e": "💜",
+      "t": "Purple like a pretty flower."
+     }
+    ],
+    [
+     {
+      "e": "🌧️",
+      "t": "After the rain comes the rainbow."
+     },
+     {
+      "e": "☀️",
+      "t": "The sun comes out to say hello."
+     },
+     {
+      "e": "🎨",
+      "t": "I paint the world with colors."
+     }
+    ],
+    [
+     {
+      "e": "🌈",
+      "t": "Rainbow, rainbow, shining bright!"
+     },
+     {
+      "e": "✨",
+      "t": "So many colors, what a sight!"
+     },
+     {
+      "e": "🙌",
+      "t": "I love colors, yes I do!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "princess",
+   "e": "👑",
+   "name": "Princess Day",
+   "lines": [
+    [
+     {
+      "e": "👑",
+      "t": "I put on my sparkly crown."
+     },
+     {
+      "e": "👗",
+      "t": "I wear my twirly princess dress."
+     },
+     {
+      "e": "👠",
+      "t": "I put on my dancing shoes."
+     }
+    ],
+    [
+     {
+      "e": "🏰",
+      "t": "I live in a great big castle."
+     },
+     {
+      "e": "🐴",
+      "t": "I ride my pony far away."
+     },
+     {
+      "e": "🐉",
+      "t": "I make friends with a friendly dragon."
+     }
+    ],
+    [
+     {
+      "e": "💃",
+      "t": "I dance and twirl around and around."
+     },
+     {
+      "e": "🍰",
+      "t": "We have a royal tea party."
+     },
+     {
+      "e": "🎺",
+      "t": "Toot toot, the trumpets play!"
+     }
+    ],
+    [
+     {
+      "e": "😊",
+      "t": "I am kind and I am brave!"
+     },
+     {
+      "e": "⭐",
+      "t": "I am a shining star!"
+     },
+     {
+      "e": "💖",
+      "t": "A princess shares her love!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "food",
+   "e": "🍦",
+   "name": "Yummy Food",
+   "lines": [
+    [
+     {
+      "e": "🍦",
+      "t": "Ice cream, ice cream, yum yum yum!"
+     },
+     {
+      "e": "🍕",
+      "t": "Pizza, pizza, cheesy pizza!"
+     },
+     {
+      "e": "🍓",
+      "t": "Strawberries, red and sweet!"
+     }
+    ],
+    [
+     {
+      "e": "🥞",
+      "t": "Pancakes for breakfast, flip flip flip!"
+     },
+     {
+      "e": "🍎",
+      "t": "Crunch crunch, a juicy apple!"
+     },
+     {
+      "e": "🍌",
+      "t": "A banana, peel peel peel!"
+     }
+    ],
+    [
+     {
+      "e": "🥕",
+      "t": "Carrots make me big and strong."
+     },
+     {
+      "e": "🥛",
+      "t": "A glass of milk, gulp gulp gulp!"
+     },
+     {
+      "e": "🧁",
+      "t": "A cupcake with sprinkles on top!"
+     }
+    ],
+    [
+     {
+      "e": "😋",
+      "t": "My tummy says thank you!"
+     },
+     {
+      "e": "🙏",
+      "t": "Thank you for my yummy food!"
+     },
+     {
+      "e": "🍽️",
+      "t": "All gone, it was so good!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "family",
+   "e": "💜",
+   "name": "My Family",
+   "lines": [
+    [
+     {
+      "e": "💜",
+      "t": "I love my family, yes I do!"
+     },
+     {
+      "e": "🏠",
+      "t": "My home is a happy place."
+     },
+     {
+      "e": "🤗",
+      "t": "Big hugs for everyone!"
+     }
+    ],
+    [
+     {
+      "e": "📚",
+      "t": "We read a story every night."
+     },
+     {
+      "e": "🍳",
+      "t": "We cook and bake together."
+     },
+     {
+      "e": "🌳",
+      "t": "We go to the park and play."
+     }
+    ],
+    [
+     {
+      "e": "😂",
+      "t": "We laugh and laugh, ha ha ha!"
+     },
+     {
+      "e": "🎶",
+      "t": "We sing a song together."
+     },
+     {
+      "e": "💃",
+      "t": "We dance in the kitchen!"
+     }
+    ],
+    [
+     {
+      "e": "❤️",
+      "t": "Love, love, love is all around!"
+     },
+     {
+      "e": "😘",
+      "t": "I give a kiss, mwah mwah mwah!"
+     },
+     {
+      "e": "⭐",
+      "t": "My family is the best!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bedtime",
+   "e": "🌙",
+   "name": "Bedtime",
+   "lines": [
+    [
+     {
+      "e": "🌙",
+      "t": "Hello moon, up in the sky."
+     },
+     {
+      "e": "⭐",
+      "t": "Twinkle, twinkle, little stars."
+     },
+     {
+      "e": "🦉",
+      "t": "The owl says hoo, hoo, hoo."
+     }
+    ],
+    [
+     {
+      "e": "🛁",
+      "t": "Splash splash, a warm bubble bath."
+     },
+     {
+      "e": "🪥",
+      "t": "Brush brush, I brush my teeth."
+     },
+     {
+      "e": "📖",
+      "t": "I read a sleepy story book."
+     }
+    ],
+    [
+     {
+      "e": "🧸",
+      "t": "I hug my teddy bear so tight."
+     },
+     {
+      "e": "🛏️",
+      "t": "I snuggle in my cozy bed."
+     },
+     {
+      "e": "🥱",
+      "t": "I give a great big yawn."
+     }
+    ],
+    [
+     {
+      "e": "💤",
+      "t": "Close your eyes and go to sleep."
+     },
+     {
+      "e": "😴",
+      "t": "Good night, sleep tight!"
+     },
+     {
+      "e": "🌟",
+      "t": "Sweet dreams until the morning!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "magic",
+   "e": "🦄",
+   "name": "Magic Land",
+   "lines": [
+    [
+     {
+      "e": "🦄",
+      "t": "A unicorn with a rainbow horn."
+     },
+     {
+      "e": "🧚",
+      "t": "A tiny fairy with sparkly wings."
+     },
+     {
+      "e": "🐉",
+      "t": "A dragon that is friendly and green."
+     }
+    ],
+    [
+     {
+      "e": "🪄",
+      "t": "I wave my wand, swish swish swish!"
+     },
+     {
+      "e": "✨",
+      "t": "Sparkle, sparkle, magic dust!"
+     },
+     {
+      "e": "🫧",
+      "t": "Magic bubbles float up high!"
+     }
+    ],
+    [
+     {
+      "e": "🍄",
+      "t": "We dance on the mushroom hills."
+     },
+     {
+      "e": "🌈",
+      "t": "We slide down a rainbow, wheee!"
+     },
+     {
+      "e": "☁️",
+      "t": "We bounce on the fluffy clouds."
+     }
+    ],
+    [
+     {
+      "e": "💫",
+      "t": "Magic, magic, everywhere!"
+     },
+     {
+      "e": "🎩",
+      "t": "Abracadabra, ta-da!"
+     },
+     {
+      "e": "💖",
+      "t": "The magic is inside of me!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ocean",
+   "e": "🐠",
+   "name": "Under the Sea",
+   "lines": [
+    [
+     {
+      "e": "🐠",
+      "t": "Little fish go swim, swim, swim."
+     },
+     {
+      "e": "🐬",
+      "t": "The dolphin jumps up, splash!"
+     },
+     {
+      "e": "🐙",
+      "t": "An octopus waves eight arms."
+     }
+    ],
+    [
+     {
+      "e": "🐚",
+      "t": "I find a pretty seashell."
+     },
+     {
+      "e": "🦀",
+      "t": "A crab walks side to side."
+     },
+     {
+      "e": "🐢",
+      "t": "A sea turtle swims so slow."
+     }
+    ],
+    [
+     {
+      "e": "🌊",
+      "t": "The waves go swish, swish, swish."
+     },
+     {
+      "e": "🏖️",
+      "t": "I build a castle in the sand."
+     },
+     {
+      "e": "🧜‍♀️",
+      "t": "I swim like a mermaid princess."
+     }
+    ],
+    [
+     {
+      "e": "💙",
+      "t": "I love the big blue sea!"
+     },
+     {
+      "e": "🐳",
+      "t": "The whale sings a song for me!"
+     },
+     {
+      "e": "☀️",
+      "t": "A sunny day at the beach!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "free",
+   "e": "🎤",
+   "name": "My Own Words",
+   "lines": [
+    [
+     {
+      "e": "🎤",
+      "t": "Sing your own words!"
+     },
+     {
+      "e": "🎵",
+      "t": "La la la la la!"
+     },
+     {
+      "e": "🌟",
+      "t": "Make up a happy line!"
+     }
+    ],
+    [
+     {
+      "e": "🎶",
+      "t": "Sing anything you like!"
+     },
+     {
+      "e": "💖",
+      "t": "Sing about what you love!"
+     },
+     {
+      "e": "🎵",
+      "t": "Doo doo doo doo doo!"
+     }
+    ],
+    [
+     {
+      "e": "🎤",
+      "t": "Keep on singing!"
+     },
+     {
+      "e": "🎵",
+      "t": "Na na na na na!"
+     },
+     {
+      "e": "😄",
+      "t": "Sing a silly line!"
+     }
+    ],
+    [
+     {
+      "e": "⭐",
+      "t": "Sing a big ending!"
+     },
+     {
+      "e": "🎵",
+      "t": "La la laaaa!"
+     },
+     {
+      "e": "🎉",
+      "t": "Ta-da!"
+     }
+    ]
+   ]
+  }
+ ],
+ "covers": [
+  "🎤",
+  "🌟",
+  "🦄",
+  "🌈",
+  "👑",
+  "💖",
+  "🦋",
+  "🎀",
+  "🌸",
+  "🐶",
+  "🍦",
+  "🌙"
+ ],
+ "colors": [
+  "#F9C6D8",
+  "#C9B6F2",
+  "#A9D6F5",
+  "#B6EBD3",
+  "#FFE08A",
+  "#FFC9A8"
+ ],
+ "effects": [
+  {
+   "id": "none",
+   "e": "🎤",
+   "name": "My Voice",
+   "say": "Your own voice!"
+  },
+  {
+   "id": "echo",
+   "e": "⛰️",
+   "name": "Echo",
+   "say": "Echo, echo, echo!"
+  },
+  {
+   "id": "hall",
+   "e": "🏰",
+   "name": "Castle Hall",
+   "say": "A big castle hall!"
+  },
+  {
+   "id": "robot",
+   "e": "🤖",
+   "name": "Robot",
+   "say": "Robot voice! Beep boop!"
+  },
+  {
+   "id": "radio",
+   "e": "📻",
+   "name": "Radio",
+   "say": "An old radio!"
+  },
+  {
+   "id": "sparkle",
+   "e": "✨",
+   "name": "Sparkle Choir",
+   "say": "A sparkle choir! Lots of you!"
+  }
+ ],
+ "lines": {
+  "welcome": "Welcome to My Song Studio! Let's make your very own song!",
+  "step_beat": "Step one. Pick a beat! Tap a picture to hear it. Then tap the green arrow.",
+  "step_drums": "Tap the squares to make your own drum beat. Lit up squares play. Tap the turtle for slow, and the bunny for fast.",
+  "step_words": "Step two. Pick your words! Tap a picture to choose what your song is about.",
+  "step_lines": "Now tap a picture on each line to choose your words. I will read them to you.",
+  "step_tune": "Step three. Make a tune! Tap the colorful bells to play music. Your notes go into your song.",
+  "tune_magic": "Magic tune! I made a tune for you.",
+  "tune_clear": "All clean! Tap the bells to make a new tune.",
+  "step_sing": "Step four. Sing it! Tap practice to hear the words. Tap the red button to record your singing.",
+  "practice": "Let's practice! Listen to the words, and sing along.",
+  "count": "Get ready to sing! One, two, three, four!",
+  "rec_done": "Wow! You recorded your song! Tap play to listen.",
+  "no_mic": "I can't hear a microphone, but that's okay! Your song will still play the music.",
+  "fx": "Tap a picture to change how your voice sounds!",
+  "step_save": "Step five. Pick a picture for your song, then tap the star to save it!",
+  "saved": "Your song is saved! Let's put on a concert!",
+  "concert": "It's concert time! Here is your song!",
+  "concert_end": "Hooray! Everybody loves your song!",
+  "my_songs": "Here are all your songs! Tap one to play it on the big stage.",
+  "no_songs": "You don't have any songs yet. Let's make one!",
+  "surprise": "Surprise! I picked a beat, words and a tune for you. Now you can sing it!",
+  "delete_ask": "Do you want to throw this song away? Tap the green check for yes, or the red X to keep it.",
+  "deleted": "Okay, that song is gone.",
+  "full": "Your song shelf is full! Ask a grown-up to throw away an old song.",
+  "next": "Tap the green arrow to go to the next step!",
+  "faster": "Faster!",
+  "slower": "Slower!",
+  "listen": "Listen to your song!",
+  "again": "Let's sing it again!"
+ }
+}

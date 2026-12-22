@@ -25,7 +25,8 @@
   "color": "Coloring! You can color beautiful pictures with magic crayons.",
   "village": "The Friends Village! You can play games with our animal friends.",
   "workout": "Move and Groove! We dance, jump, and do fun moves to music.",
-  "chill": "The Chill Castle! A calm, cozy place with soft lights and gentle sounds."
+  "chill": "The Chill Castle! A calm, cozy place with soft lights and gentle sounds.",
+  "maker": "My Song Studio! Make your very own song. Pick a beat, pick your words, make a tune, and sing it!"
  },
  "acts": {
   "abc:sounds": "Letter sounds! Listen to a sound, and find the letter that makes it.",
@@ -55,6 +56,9 @@
   "chill:rain": "Rain! Touch the sky to make it rain.",
   "chill:switches": "Light switches! Flip switches and press buttons.",
   "chill:breathe": "Breathe! We breathe in and out slowly together.",
-  "stage:songs": "Sing-along songs! Songs with music and pictures."
+  "stage:songs": "Sing-along songs! Songs with music and pictures.",
+  "maker:new": "New song! Let's make a brand new song, step by step.",
+  "maker:songs": "My songs! Listen to the songs you made, on the big stage.",
+  "maker:surprise": "Surprise song! I pick the music and the words, and you sing!"
  }
 }
