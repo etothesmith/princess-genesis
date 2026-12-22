@@ -930,3 +930,9 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 @media (max-height: 700px) { .mk-step { width: 48px; height: 48px; font-size: 22px; } .mk-prev, .mk-next { width: 70px; height: 70px; } .mk-pad { height: 70px; } .mk-word { height: 62px; font-size: 34px; } }
 .scene-maker [hidden] { display: none !important; }
 .mk-grid .sub-btn > small { position: static; display: block; font-size: clamp(14px, 3.6vw, 18px); color: #3B2F63; line-height: 1.1; margin-top: 2px; }
+
+/* short screens: tiles shrink to fit the height, so the bottom studio row is never cut off */
+.hub { overflow-y: auto; justify-content: safe flex-end; scrollbar-width: none; }
+@media (orientation: portrait) { .world-grid .world-btn:not(.wide) { aspect-ratio: auto; height: clamp(76px, min(calc((100vw - 56px) / 3), calc((100dvh - 395px) / 3.4)), 220px); } }
+@media (orientation: landscape) { .world-grid .world-btn:not(.wide) { aspect-ratio: auto; height: clamp(76px, min(calc((100vw - 110px) / 6), calc((100dvh - 300px) / 3.2)), 220px); } .world-grid .world-btn.wide { min-height: 78px; } }
+@media (orientation: portrait) and (max-height: 720px) { .world-grid { gap: 8px; } .world-grid .world-btn:not(.wide) { height: clamp(70px, calc((100dvh - 430px) / 3.2), 120px); } .world-grid .world-btn.wide { min-height: 70px; } }
