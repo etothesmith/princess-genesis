@@ -1,105 +1,572 @@
 {
  "_about": "Creation Castle content: stickers (earned in order, one per finished activity), sticker-castle backdrops (bg = scene art key), crowns (art = Gemini crown in assets/crowns/<k>.png), dress patterns.",
  "stickers": [
-  {"id": "genesis_wave", "e": "👸", "prop": "genesis.idle_wave", "name": "a Princess Genesis"},
-  {"id": "star", "e": "⭐", "name": "a twinkly star"},
-  {"id": "heart", "e": "💜", "name": "a purple heart"},
-  {"id": "crown", "e": "👑", "name": "a royal crown"},
-  {"id": "note", "e": "🎵", "name": "a music note"},
-  {"id": "songbird", "e": "🐦", "name": "a little songbird"},
-  {"id": "bunny", "e": "🐰", "name": "a bouncy bunny"},
-  {"id": "butterfly", "e": "🦋", "name": "a butterfly"},
-  {"id": "microphone", "e": "🎤", "name": "a sparkle microphone"},
-  {"id": "cupcake", "e": "🧁", "name": "a yummy cupcake"},
-  {"id": "unicorn", "e": "🦄", "name": "a unicorn"},
-  {"id": "flower", "e": "🌸", "name": "a pretty flower"},
-  {"id": "gem", "e": "💎", "name": "a shiny gem"},
-  {"id": "kitty", "e": "🐱", "name": "a kitty cat"},
-  {"id": "owl", "e": "🦉", "name": "a wise owl"},
-  {"id": "cloud", "e": "☁️", "name": "a fluffy cloud"},
-  {"id": "wand", "e": "🪄", "name": "a magic wand"},
-  {"id": "rainbow", "e": "🌈", "name": "a rainbow"},
-  {"id": "harp", "e": "🪕", "name": "a golden harp"},
-  {"id": "drum", "e": "🥁", "name": "a little drum"},
-  {"id": "moon", "e": "🌙", "name": "a sleepy moon"},
-  {"id": "genesis_dance", "e": "💃", "prop": "genesis.dancing", "name": "a dancing Princess Genesis"},
-  {"id": "teddy", "e": "🧸", "name": "a teddy bear"},
-  {"id": "duck", "e": "🦆", "name": "a rubber duck"},
-  {"id": "frog", "e": "🐸", "name": "a hoppy frog"},
-  {"id": "genesis_sing", "e": "🎤", "prop": "genesis.singing", "name": "a singing Princess Genesis"},
-  {"id": "fox", "e": "🦊", "name": "a little fox"},
-  {"id": "whale", "e": "🐳", "name": "a happy whale"},
-  {"id": "genesis_cheer", "e": "🎉", "prop": "genesis.celebrate", "name": "a cheering Princess Genesis"},
-  {"id": "sun", "e": "☀️", "name": "a sunny sun"},
-  {"id": "icecream", "e": "🍦", "name": "an ice cream"},
-  {"id": "snowman", "e": "⛄", "name": "a jolly snowman"},
-  {"id": "penguin", "e": "🐧", "name": "a baby penguin"},
-  {"id": "fish", "e": "🐠", "name": "a little fish"},
-  {"id": "rocket", "e": "🚀", "name": "a rocket ship"},
-  {"id": "strawberry", "e": "🍓", "name": "a strawberry"},
-  {"id": "polarbear", "e": "🐻‍❄️", "name": "a polar bear cub"},
-  {"id": "octopus", "e": "🐙", "name": "an octopus"},
-  {"id": "planet", "e": "🪐", "name": "a ringed planet"},
-  {"id": "cocoa", "e": "☕", "name": "a cup of hot cocoa"},
-  {"id": "starfish", "e": "⭐", "name": "a starfish"},
-  {"id": "alien", "e": "👽", "name": "a friendly alien"},
-  {"id": "donut", "e": "🍩", "name": "a sprinkle donut"},
-  {"id": "snowflake", "e": "❄️", "name": "a sparkly snowflake"},
-  {"id": "turtle", "e": "🐢", "name": "a sea turtle"},
-  {"id": "shootingstar", "e": "🌠", "name": "a shooting star"},
-  {"id": "cookie", "e": "🍪", "name": "a cookie"},
-  {"id": "mittens", "e": "🧤", "name": "cozy mittens"},
-  {"id": "seahorse", "e": "🐴", "name": "a seahorse"},
-  {"id": "cake", "e": "🍰", "name": "a slice of cake"},
-  {"id": "sled", "e": "🛷", "name": "a little sled"},
-  {"id": "crab", "e": "🦀", "name": "a smiling crab"},
-  {"id": "jellyfish", "e": "🪼", "name": "a jellyfish"},
-  {"id": "winterhat", "e": "🧢", "name": "a winter hat"},
-  {"id": "dolphin", "e": "🐬", "name": "a dolphin"},
-  {"id": "seashell", "e": "🐚", "name": "a seashell"},
-  {"id": "gingerbread", "e": "🏠", "name": "a gingerbread house"},
-  {"id": "piano", "e": "🎹", "name": "a piano"},
-  {"id": "airplane", "e": "✈️", "name": "an airplane"},
-  {"id": "goldmedal", "e": "🥇", "name": "a gold medal"},
-  {"id": "comb", "e": "🪮", "name": "a pretty comb"},
-  {"id": "earth", "e": "🌎", "name": "the planet Earth"},
-  {"id": "pencil", "e": "✏️", "name": "a pencil"},
-  {"id": "citybus", "e": "🚌", "name": "a city bus"},
-  {"id": "northstar", "e": "🌟", "name": "a glowing star"},
-  {"id": "book", "e": "📚", "name": "a stack of books"},
-  {"id": "computer", "e": "💻", "name": "a computer"}
+  {
+   "id": "genesis_wave",
+   "e": "👸",
+   "prop": "genesis.idle_wave",
+   "name": "a Princess Genesis"
+  },
+  {
+   "id": "star",
+   "e": "⭐",
+   "name": "a twinkly star"
+  },
+  {
+   "id": "heart",
+   "e": "💜",
+   "name": "a purple heart"
+  },
+  {
+   "id": "crown",
+   "e": "👑",
+   "name": "a royal crown"
+  },
+  {
+   "id": "note",
+   "e": "🎵",
+   "name": "a music note"
+  },
+  {
+   "id": "songbird",
+   "e": "🐦",
+   "name": "a little songbird"
+  },
+  {
+   "id": "bunny",
+   "e": "🐰",
+   "name": "a bouncy bunny"
+  },
+  {
+   "id": "butterfly",
+   "e": "🦋",
+   "name": "a butterfly"
+  },
+  {
+   "id": "microphone",
+   "e": "🎤",
+   "name": "a sparkle microphone"
+  },
+  {
+   "id": "cupcake",
+   "e": "🧁",
+   "name": "a yummy cupcake"
+  },
+  {
+   "id": "unicorn",
+   "e": "🦄",
+   "name": "a unicorn"
+  },
+  {
+   "id": "flower",
+   "e": "🌸",
+   "name": "a pretty flower"
+  },
+  {
+   "id": "gem",
+   "e": "💎",
+   "name": "a shiny gem"
+  },
+  {
+   "id": "kitty",
+   "e": "🐱",
+   "name": "a kitty cat"
+  },
+  {
+   "id": "owl",
+   "e": "🦉",
+   "name": "a wise owl"
+  },
+  {
+   "id": "cloud",
+   "e": "☁️",
+   "name": "a fluffy cloud"
+  },
+  {
+   "id": "wand",
+   "e": "🪄",
+   "name": "a magic wand"
+  },
+  {
+   "id": "rainbow",
+   "e": "🌈",
+   "name": "a rainbow"
+  },
+  {
+   "id": "harp",
+   "e": "🪕",
+   "name": "a golden harp"
+  },
+  {
+   "id": "drum",
+   "e": "🥁",
+   "name": "a little drum"
+  },
+  {
+   "id": "moon",
+   "e": "🌙",
+   "name": "a sleepy moon"
+  },
+  {
+   "id": "genesis_dance",
+   "e": "💃",
+   "prop": "genesis.dancing",
+   "name": "a dancing Princess Genesis"
+  },
+  {
+   "id": "teddy",
+   "e": "🧸",
+   "name": "a teddy bear"
+  },
+  {
+   "id": "duck",
+   "e": "🦆",
+   "name": "a rubber duck"
+  },
+  {
+   "id": "frog",
+   "e": "🐸",
+   "name": "a hoppy frog"
+  },
+  {
+   "id": "genesis_sing",
+   "e": "🎤",
+   "prop": "genesis.singing",
+   "name": "a singing Princess Genesis"
+  },
+  {
+   "id": "fox",
+   "e": "🦊",
+   "name": "a little fox"
+  },
+  {
+   "id": "whale",
+   "e": "🐳",
+   "name": "a happy whale"
+  },
+  {
+   "id": "genesis_cheer",
+   "e": "🎉",
+   "prop": "genesis.celebrate",
+   "name": "a cheering Princess Genesis"
+  },
+  {
+   "id": "sun",
+   "e": "☀️",
+   "name": "a sunny sun"
+  },
+  {
+   "id": "icecream",
+   "e": "🍦",
+   "name": "an ice cream"
+  },
+  {
+   "id": "snowman",
+   "e": "⛄",
+   "name": "a jolly snowman"
+  },
+  {
+   "id": "penguin",
+   "e": "🐧",
+   "name": "a baby penguin"
+  },
+  {
+   "id": "fish",
+   "e": "🐠",
+   "name": "a little fish"
+  },
+  {
+   "id": "rocket",
+   "e": "🚀",
+   "name": "a rocket ship"
+  },
+  {
+   "id": "strawberry",
+   "e": "🍓",
+   "name": "a strawberry"
+  },
+  {
+   "id": "polarbear",
+   "e": "🐻‍❄️",
+   "name": "a polar bear cub"
+  },
+  {
+   "id": "octopus",
+   "e": "🐙",
+   "name": "an octopus"
+  },
+  {
+   "id": "planet",
+   "e": "🪐",
+   "name": "a ringed planet"
+  },
+  {
+   "id": "cocoa",
+   "e": "☕",
+   "name": "a cup of hot cocoa"
+  },
+  {
+   "id": "starfish",
+   "e": "⭐",
+   "name": "a starfish"
+  },
+  {
+   "id": "alien",
+   "e": "👽",
+   "name": "a friendly alien"
+  },
+  {
+   "id": "donut",
+   "e": "🍩",
+   "name": "a sprinkle donut"
+  },
+  {
+   "id": "snowflake",
+   "e": "❄️",
+   "name": "a sparkly snowflake"
+  },
+  {
+   "id": "turtle",
+   "e": "🐢",
+   "name": "a sea turtle"
+  },
+  {
+   "id": "shootingstar",
+   "e": "🌠",
+   "name": "a shooting star"
+  },
+  {
+   "id": "cookie",
+   "e": "🍪",
+   "name": "a cookie"
+  },
+  {
+   "id": "mittens",
+   "e": "🧤",
+   "name": "cozy mittens"
+  },
+  {
+   "id": "seahorse",
+   "e": "🐴",
+   "name": "a seahorse"
+  },
+  {
+   "id": "cake",
+   "e": "🍰",
+   "name": "a slice of cake"
+  },
+  {
+   "id": "sled",
+   "e": "🛷",
+   "name": "a little sled"
+  },
+  {
+   "id": "crab",
+   "e": "🦀",
+   "name": "a smiling crab"
+  },
+  {
+   "id": "jellyfish",
+   "e": "🪼",
+   "name": "a jellyfish"
+  },
+  {
+   "id": "winterhat",
+   "e": "🧢",
+   "name": "a winter hat"
+  },
+  {
+   "id": "dolphin",
+   "e": "🐬",
+   "name": "a dolphin"
+  },
+  {
+   "id": "seashell",
+   "e": "🐚",
+   "name": "a seashell"
+  },
+  {
+   "id": "gingerbread",
+   "e": "🏠",
+   "name": "a gingerbread house"
+  },
+  {
+   "id": "piano",
+   "e": "🎹",
+   "name": "a piano"
+  },
+  {
+   "id": "airplane",
+   "e": "✈️",
+   "name": "an airplane"
+  },
+  {
+   "id": "goldmedal",
+   "e": "🥇",
+   "name": "a gold medal"
+  },
+  {
+   "id": "comb",
+   "e": "🪮",
+   "name": "a pretty comb"
+  },
+  {
+   "id": "earth",
+   "e": "🌎",
+   "name": "the planet Earth"
+  },
+  {
+   "id": "pencil",
+   "e": "✏️",
+   "name": "a pencil"
+  },
+  {
+   "id": "citybus",
+   "e": "🚌",
+   "name": "a city bus"
+  },
+  {
+   "id": "northstar",
+   "e": "🌟",
+   "name": "a glowing star"
+  },
+  {
+   "id": "book",
+   "e": "📚",
+   "name": "a stack of books"
+  },
+  {
+   "id": "computer",
+   "e": "💻",
+   "name": "a computer"
+  }
  ],
  "backdrops": [
-  {"k": "castle", "e": "🏰", "cls": "scene-castle", "say": "The castle!", "bg": "castle_hub"},
-  {"k": "garden", "e": "🌷", "cls": "scene-garden", "say": "The garden!", "bg": "garden"},
-  {"k": "stage", "e": "🎤", "cls": "scene-stage", "say": "The starlight stage!", "bg": "stage"},
-  {"k": "night", "e": "🌙", "cls": "scene-tea", "say": "A starry night!", "bg": "tea_party"},
-  {"k": "winter", "e": "❄️", "cls": "scene-winter", "say": "A snowy winter castle!", "bg": "winter"},
-  {"k": "sea", "e": "🐠", "cls": "scene-sea", "say": "Under the sea!", "bg": "sea"},
-  {"k": "space", "e": "🚀", "cls": "scene-space", "say": "Outer space!", "bg": "space"},
-  {"k": "beach", "e": "🏖️", "cls": "scene-beach", "say": "The sunny beach!", "bg": "beach"}
+  {
+   "k": "castle",
+   "e": "🏰",
+   "cls": "scene-castle",
+   "say": "The castle!",
+   "bg": "castle_hub"
+  },
+  {
+   "k": "garden",
+   "e": "🌷",
+   "cls": "scene-garden",
+   "say": "The garden!",
+   "bg": "garden"
+  },
+  {
+   "k": "stage",
+   "e": "🎤",
+   "cls": "scene-stage",
+   "say": "The starlight stage!",
+   "bg": "stage"
+  },
+  {
+   "k": "night",
+   "e": "🌙",
+   "cls": "scene-tea",
+   "say": "A starry night!",
+   "bg": "tea_party"
+  },
+  {
+   "k": "winter",
+   "e": "❄️",
+   "cls": "scene-winter",
+   "say": "A snowy winter castle!",
+   "bg": "winter"
+  },
+  {
+   "k": "sea",
+   "e": "🐠",
+   "cls": "scene-sea",
+   "say": "Under the sea!",
+   "bg": "sea"
+  },
+  {
+   "k": "space",
+   "e": "🚀",
+   "cls": "scene-space",
+   "say": "Outer space!",
+   "bg": "space"
+  },
+  {
+   "k": "beach",
+   "e": "🏖️",
+   "cls": "scene-beach",
+   "say": "The sunny beach!",
+   "bg": "beach"
+  },
+  {
+   "k": "library",
+   "e": "📚",
+   "cls": "scene-library",
+   "say": "The library!",
+   "bg": "library"
+  },
+  {
+   "k": "forest",
+   "e": "🌲",
+   "cls": "scene-forest",
+   "say": "The forest!",
+   "bg": "forest"
+  },
+  {
+   "k": "rainbow",
+   "e": "🌈",
+   "cls": "scene-castle",
+   "say": "The rainbow bridge!",
+   "bg": "rainbow"
+  },
+  {
+   "k": "bedroom",
+   "e": "🛏️",
+   "cls": "scene-tea",
+   "say": "The cozy bedroom!",
+   "bg": "bedroom"
+  },
+  {
+   "k": "petroom",
+   "e": "🐾",
+   "cls": "scene-library",
+   "say": "The pet room!",
+   "bg": "petroom"
+  },
+  {
+   "k": "village",
+   "e": "🏘️",
+   "cls": "scene-garden",
+   "say": "The friends village!",
+   "bg": "village"
+  },
+  {
+   "k": "playroom",
+   "e": "🎨",
+   "cls": "scene-library",
+   "say": "The art room!",
+   "bg": "studio"
+  }
  ],
  "crowns": [
-  {"k": "tiara", "icon": "👸", "say": "A sparkly tiara!"},
-  {"k": "crown", "icon": "👑", "say": "A royal crown!"},
-  {"k": "flowers", "icon": "🌸", "say": "A flower crown!"},
-  {"k": "star", "icon": "⭐", "say": "A twinkle star crown!"},
-  {"k": "g_tiara", "art": "a gem tiara", "say": "A gem tiara! So sparkly!"},
-  {"k": "g_royal", "art": "a royal crown", "say": "A royal crown! So sparkly!"},
-  {"k": "g_flowers", "art": "a rose crown", "say": "A rose crown! So sparkly!"},
-  {"k": "g_snow", "art": "a snowflake tiara", "say": "A snowflake tiara! So sparkly!"},
-  {"k": "g_shells", "art": "a seashell crown", "say": "A seashell crown! So sparkly!"},
-  {"k": "g_stars", "art": "a star crown", "say": "A star crown! So sparkly!"},
-  {"k": "g_rainbow", "art": "a rainbow crown", "say": "A rainbow crown! So sparkly!"},
-  {"k": "g_hearts", "art": "a heart crown", "say": "A heart crown! So sparkly!"},
-  {"k": "g_butterfly", "art": "a butterfly crown", "say": "A butterfly crown! So sparkly!"}
+  {
+   "k": "tiara",
+   "icon": "👸",
+   "say": "A sparkly tiara!"
+  },
+  {
+   "k": "crown",
+   "icon": "👑",
+   "say": "A royal crown!"
+  },
+  {
+   "k": "flowers",
+   "icon": "🌸",
+   "say": "A flower crown!"
+  },
+  {
+   "k": "star",
+   "icon": "⭐",
+   "say": "A twinkle star crown!"
+  },
+  {
+   "k": "g_tiara",
+   "art": "a gem tiara",
+   "say": "A gem tiara! So sparkly!"
+  },
+  {
+   "k": "g_royal",
+   "art": "a royal crown",
+   "say": "A royal crown! So sparkly!"
+  },
+  {
+   "k": "g_flowers",
+   "art": "a rose crown",
+   "say": "A rose crown! So sparkly!"
+  },
+  {
+   "k": "g_snow",
+   "art": "a snowflake tiara",
+   "say": "A snowflake tiara! So sparkly!"
+  },
+  {
+   "k": "g_shells",
+   "art": "a seashell crown",
+   "say": "A seashell crown! So sparkly!"
+  },
+  {
+   "k": "g_stars",
+   "art": "a star crown",
+   "say": "A star crown! So sparkly!"
+  },
+  {
+   "k": "g_rainbow",
+   "art": "a rainbow crown",
+   "say": "A rainbow crown! So sparkly!"
+  },
+  {
+   "k": "g_hearts",
+   "art": "a heart crown",
+   "say": "A heart crown! So sparkly!"
+  },
+  {
+   "k": "g_butterfly",
+   "art": "a butterfly crown",
+   "say": "A butterfly crown! So sparkly!"
+  }
  ],
  "patterns": [
-  {"k": "none", "say": "A plain dress! Simple and pretty!"},
-  {"k": "dots", "say": "Polka dots! Dot, dot, dot!"},
-  {"k": "hearts", "say": "Little hearts! So lovely!"},
-  {"k": "stars", "say": "Twinkly stars!"},
-  {"k": "rainbow", "say": "Rainbow stripes!"},
-  {"k": "sparkle", "say": "Sparkles everywhere!"}
+  {
+   "k": "none",
+   "say": "A plain dress! Simple and pretty!"
+  },
+  {
+   "k": "dots",
+   "say": "Polka dots! Dot, dot, dot!"
+  },
+  {
+   "k": "hearts",
+   "say": "Little hearts! So lovely!"
+  },
+  {
+   "k": "stars",
+   "say": "Twinkly stars!"
+  },
+  {
+   "k": "rainbow",
+   "say": "Rainbow stripes!"
+  },
+  {
+   "k": "sparkle",
+   "say": "Sparkles everywhere!"
+  },
+  {
+   "k": "stripes",
+   "say": "Stripes! Up and down!"
+  },
+  {
+   "k": "checks",
+   "say": "Checks! Like a picnic!"
+  },
+  {
+   "k": "flowers",
+   "say": "Flowers all over!"
+  },
+  {
+   "k": "moons",
+   "say": "Sleepy moons!"
+  },
+  {
+   "k": "sunset",
+   "say": "Sunset colors! Yellow, pink, and purple!"
+  },
+  {
+   "k": "ocean",
+   "say": "Ocean colors! Blue, blue, blue!"
+  },
+  {
+   "k": "galaxy",
+   "say": "A galaxy! Stars in space!"
+  }
  ]
 }

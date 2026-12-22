@@ -27,12 +27,13 @@
         <button class="sub-btn" data-a="shadow" style="--c:var(--lav)" aria-label="Shadow match"><span>🦋</span><small>🌑</small>${PG.levelBadge('count_shadows')}</button>
         <button class="sub-btn" data-a="homes" style="--c:var(--mint)" aria-label="Animal homes"><span>🐝</span><small>🍯</small>${PG.levelBadge('count_homes')}</button>
         <button class="sub-btn" data-a="odd" style="--c:var(--butter)" aria-label="Odd one out"><span>🍎</span><small>🚗</small>${PG.levelBadge('count_odd')}</button>
+        ${PG.learn.buttons(PG.learn.NUM_GAMES)}
       </div></div>`;
     PG.games2.alive = () => alive;
     const g2 = k => r => PG.games2[k](r, () => menu(r));
-    const go = { count: counting, numbers, shapes, colors, pattern, memory, shadow: g2('shadow'), homes: g2('homes'), odd: g2('odd') };
+    const go = { count: counting, numbers, shapes, colors, pattern, memory, shadow: g2('shadow'), homes: g2('homes'), odd: g2('odd'), ...PG.learn.routes(PG.learn.NUM_GAMES, () => alive, () => menu(root)) };
     $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); go[b.dataset.a](root); });
-    PG.app.instruct('Welcome to the Counting Castle! Tap the basket to count, the numbers to find a number, the triangle for shapes, the paint for colors, the star and heart for patterns, the cards to play memory, the butterfly for shadows, the bee for animal homes, or the apple to find the odd one out!', 'count_menu');
+    PG.app.instruct('Welcome to the Counting Castle! Tap the basket to count, the numbers to find a number, the triangle for shapes, the paint for colors, the star and heart for patterns, the cards to play memory, the butterfly for shadows, the bee for animal homes, or the apple to find the odd one out! There are more number games below!', 'count_menu');
   }
 
   /* ---------------- COUNTING 1–10 ---------------- */

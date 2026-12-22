@@ -22,14 +22,15 @@
     root.classList.add('scene-garden');
     root.innerHTML = `<div class="sub-menu">
       <div class="sub-hero">${PG.char('idle_wave', { cls: 'genesis-lg bob' })}</div>
-      <div class="sub-grid">
+      <div class="sub-grid six">
         <button class="sub-btn" data-a="sounds" style="--c:var(--mint)" aria-label="Letter sounds"><span>🅱️</span><small>${PG.prop('butterfly', '🦋')}</small>${PG.levelBadge('abc_sounds')}</button>
         <button class="sub-btn" data-a="trace" style="--c:var(--lav)" aria-label="Star tracing"><span>✍️</span><small>${PG.prop('star', '⭐')}</small>${PG.levelBadge('abc_trace')}</button>
         <button class="sub-btn" data-a="words" style="--c:var(--butter)" aria-label="Word builder"><span>${PG.prop('chest', '🧰')}</span><small>${PG.prop('kitty', '🐱')}</small>${PG.levelBadge('abc_words')}</button>
+        ${PG.learn.buttons(PG.learn.ABC_GAMES)}
       </div></div>`;
-    const go = { sounds: soundMatch, trace: tracePicker, words: wordBuilder };
+    const go = { sounds: soundMatch, trace: tracePicker, words: wordBuilder, ...PG.learn.routes(PG.learn.ABC_GAMES, () => alive, () => menu(root)) };
     $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); go[b.dataset.a](root); });
-    PG.app.instruct("Welcome to the Letter Garden! Tap the butterfly to hear letter sounds, the star to trace letters, or the treasure chest to build words!", 'abc_menu');
+    PG.app.instruct("Welcome to the Letter Garden! Tap the butterfly to hear letter sounds, the star to trace letters, or the treasure chest to build words! There are more letter games below!", 'abc_menu');
   }
 
   /* ---------------- (a) SOUND MATCH ---------------- */
@@ -45,8 +46,7 @@
   function soundRound(root, p, r, total, lvl) {
     return new Promise(async res => {
       const others = shuffle(PG.PHONICS.filter(x => x.L !== p.L && x.s !== p.s)).slice(0, lvl === 1 ? 1 : 2);
-      const useAlt = Math.random() < 0.5;
-      const right = { w: useAlt ? p.w2 : p.w, e: useAlt ? p.e2 : p.e };
+      const all = [[p.w, p.e], [p.w2, p.e2], ...(p.more || [])], one = pick(all), right = { w: one[0], e: one[1] };
       const cards = shuffle([{ ...right, ok: true }, ...others.map(o => ({ w: o.w, e: o.e, s: o.s, ok: false }))]);
       root.innerHTML = `<div class="activity">
         ${progress(r, total)}
@@ -116,6 +116,10 @@
     '4': S('the number four', [[[60, 88], [60, 12], [24, 64], [80, 64]]]),
     '5': S('the number five', [[[72, 12], [34, 12], [31, 47], ...arc(48, 64, 24, -135, 150)]])
   };
+  /* little letters and the rest of the numbers */
+  const HIN = { a: [[...arc(48, 64, 22, -30, -330)], [[70, 42], [70, 88]]], b: [[[30, 10], [30, 88]], arc(30, 65, 23, -90, 90).map(([x, y]) => [x + (x - 30) * .7, y])], c: [arc(54, 64, 24, -45, -315)], d: [[...arc(46, 65, 22, -30, -330)], [[68, 10], [68, 88]]], e: [[[28, 64], [74, 64], ...arc(51, 64, 23, 0, -310)]], f: [[...arc(60, 28, 16, -30, -180), [44, 88]], [[28, 44], [64, 44]]], g: [[...arc(48, 48, 21, -30, -330)], [[69, 28], [69, 74], ...arc(50, 74, 19, 0, 160)]], h: [[[30, 10], [30, 88]], [[30, 58], ...arc(50, 58, 20, 180, 360), [70, 88]]], i: [[[50, 42], [50, 88]], [[50, 20], [50, 25]]], j: [[[58, 36], [58, 78], ...arc(42, 78, 16, 0, 150)], [[58, 14], [58, 19]]], k: [[[32, 10], [32, 88]], [[68, 42], [32, 66]], [[44, 60], [70, 88]]], l: [[[50, 10], [50, 88]]], m: [[[18, 42], [18, 88]], [[18, 56], ...arc(34, 56, 16, 180, 360), [50, 88]], [[50, 56], ...arc(66, 56, 16, 180, 360), [82, 88]]], n: [[[30, 42], [30, 88]], [[30, 60], ...arc(50, 60, 20, 180, 360), [70, 88]]], o: [arc(50, 64, 24, -90, 270)], p: [[[32, 28], [32, 94]], arc(32, 50, 21, -90, 90).map(([x, y]) => [x + (x - 32) * .8, y])], q: [[...arc(46, 50, 21, -30, -330)], [[67, 28], [67, 94]]], r: [[[36, 42], [36, 88]], [[36, 62], ...arc(54, 60, 18, 180, 310)]], s: [[...arc(50, 53, 13, -20, -270), ...arc(50, 77, 12, -90, 160)]], t: [[[48, 18], [48, 76], ...arc(60, 76, 12, 180, 60)], [[30, 42], [68, 42]]], u: [[[30, 42], [30, 68], ...arc(49, 68, 19, 180, 0)], [[68, 42], [68, 88]]], v: [[[28, 42], [50, 88]], [[50, 88], [72, 42]]], w: [[[18, 42], [34, 88], [50, 52], [66, 88], [82, 42]]], x: [[[30, 42], [70, 88]], [[70, 42], [30, 88]]], y: [[[30, 34], [50, 66]], [[72, 34], [38, 94]]], z: [[[30, 42], [70, 42], [30, 88], [70, 88]]] };
+  Object.entries(HIN).forEach(([k, s]) => { SHAPES[k] = S('little ' + k, s); });
+  Object.assign(SHAPES, { '0': S('the number zero', [arc(0, 0, 1, -90, 270).map(([x, y]) => [50 + x * 26, 50 + y * 38])]), '6': S('the number six', [[[64, 14], [44, 34], [31, 60], ...arc(51, 66, 21, 200, -160)]]), '7': S('the number seven', [[[26, 14], [74, 14], [42, 88]]]), '8': S('the number eight', [[...arc(50, 31, 18, 90, -270), ...arc(50, 69, 20, -90, 270)]]), '9': S('the number nine', [[...arc(48, 34, 20, -10, -350)], [[69, 30], [66, 60], [54, 88]]]), '10': S('the number ten', [[[14, 28], [26, 14], [26, 86]], arc(0, 0, 1, -90, 270).map(([x, y]) => [64 + x * 22, 50 + y * 36])]) });
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   function densify(stroke) {
     const out = [];
@@ -129,7 +133,7 @@
   function tracePicker(root) {
     root.innerHTML = `<div class="activity trace-pick">
       <button class="play-session" aria-label="Play tracing">▶<small>✍️</small></button>
-      <div class="letter-grid">${[...LETTERS, '1', '2', '3', '4', '5'].map(k => `<button class="lg-btn ${PG.store.get().completed['trace_' + k] ? 'done' : ''}" data-k="${k}" aria-label="Trace ${k}">${k}</button>`).join('')}
+      <div class="letter-grid">${[...LETTERS, ...LETTERS.map(x => x.toLowerCase()), ...'0123456789'.split(''), '10'].map(k => `<button class="lg-btn ${PG.store.get().completed['trace_' + k] ? 'done' : ''}" data-k="${k}" aria-label="Trace ${k}">${k}</button>`).join('')}
         <button class="lg-btn shape" data-k="circle" aria-label="Trace a circle">◯</button><button class="lg-btn shape" data-k="zigzag" aria-label="Trace a zigzag">〰️</button></div>
     </div>`;
     $('.play-session', root).onclick = () => { A.sparkle(); tracing(root); };
@@ -147,8 +151,8 @@
   async function tracing(root) {
     const lvl = PG.level('abc_trace');
     const keys = lvl === 1 ? ['line', 'circle', ...shuffle(['L', 'T', 'I', 'V', 'O']).slice(0, 2)]
-      : lvl === 2 ? shuffle(['A', 'E', 'F', 'H', 'K', 'M', 'N', 'W', 'X', 'Y', 'Z', '1', '4']).slice(0, 4)
-        : shuffle(['B', 'C', 'D', 'G', 'J', 'P', 'Q', 'R', 'S', 'U', '2', '3', '5']).slice(0, 4);
+      : lvl === 2 ? shuffle(['A', 'E', 'F', 'H', 'K', 'M', 'N', 'W', 'X', 'Y', 'Z', '1', '4', '7', 'i', 'l', 't', 'v', 'x', 'z']).slice(0, 4)
+        : shuffle(['B', 'C', 'D', 'G', 'J', 'P', 'Q', 'R', 'S', 'U', '2', '3', '5', '6', '8', '9', '0', 'a', 'b', 'c', 'd', 'e', 'g', 'h', 'm', 'n', 'o', 'p', 's', 'u']).slice(0, 4);
     for (let r = 0; r < keys.length && alive; r++) await traceRound(root, keys[r], r, keys.length);
     if (!alive) return;
     await PG.ui.celebrate('abc_trace', { line: 'Your tracing made the whole garden sparkle!' });
@@ -177,7 +181,7 @@
         dot.style.left = toPx(p0.x) + 'px'; dot.style.top = toPx(p0.y) + 'px';
       };
       placeDot();
-      const ph = PG.PHONICS.find(x => x.L === key);
+      const ph = PG.PHONICS.find(x => x.L === key.toUpperCase());
       const instr = `Let's trace ${shape.name}! Put your finger on the glowing dot and follow the stars!`;
       PG.app.setInstruction(instr, `abc_trace_${key}`); A.say(instr, { id: `abc_trace_${key}` });
 
@@ -219,11 +223,11 @@
 
   /* ---------------- (c) WORD BUILDER ---------------- */
   const WORDS3 = PG.content.list('games.words3');
-  const WORDS4 = PG.content.list('games.words4');
-  Object.defineProperty(PG, 'WORDS', { get: () => [...WORDS3, ...WORDS4], configurable: true });
+  const WORDS4 = PG.content.list('games.words4'), WORDS5 = PG.content.list('games.words5');
+  Object.defineProperty(PG, 'WORDS', { get: () => [...WORDS3, ...WORDS4, ...WORDS5], configurable: true });
   async function wordBuilder(root) {
-    const lvl = PG.level('abc_words');
-    const list = lvl === 1 ? shuffle(WORDS3).slice(0, 3) : lvl === 2 ? [...shuffle(WORDS3).slice(0, 2), pick(WORDS4)] : [pick(WORDS3), ...shuffle(WORDS4).slice(0, 2)];
+    const lvl = PG.level('abc_words'), big = PG.store.get().completed.abc_words >= 4;
+    const list = big ? [pick(WORDS4), ...shuffle(WORDS5).slice(0, 2)] : lvl === 1 ? shuffle(WORDS3).slice(0, 3) : lvl === 2 ? [...shuffle(WORDS3).slice(0, 2), pick(WORDS4)] : [pick(WORDS3), ...shuffle(WORDS4).slice(0, 2)];
     for (let r = 0; r < list.length && alive; r++) await wordRound(root, list[r], r, list.length, lvl);
     if (!alive) return;
     await PG.ui.celebrate('abc_words', { line: 'You are a super word builder!' });

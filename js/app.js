@@ -73,8 +73,9 @@
       const CRIT = { butterfly: ['sparkle', 'Flutter, flutter! Hello, butterfly!'], bird: ['tweet', 'Tweet tweet! I love to sing with you!'], bunny: ['giggle', 'Hop, hop, hop! Hee hee!'] };
       $$('.critter', root).forEach(c => c.onclick = () => { const [fx, line] = CRIT[c.dataset.c]; PG.audio[fx](); PG.burst(c, 8); c.classList.remove('happy'); void c.offsetWidth; c.classList.add('happy'); PG.audio.say(line); });
       seasonal(root);
+      PG.spr.loop($('.hub-hero', root), 'genesis-xl tappable');
       $('.hub-hero', root).onclick = () => {
-        const g = $('.genesis', root); g.classList.remove('wiggle'); void g.offsetWidth; g.classList.add('wiggle');
+        const g = $('.hub-hero', root); PG.spr.trick(g);
         PG.audio.giggle(); PG.burst(g, 10);
         PG.audio.say(PG.ui.pick(['Hee hee! That tickles!', 'Hello, friend! I love to sing!', 'La la laaa! Pick a magic place to play!']));
       };

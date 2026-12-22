@@ -59,6 +59,17 @@
   "stage:songs": "Sing-along songs! Songs with music and pictures.",
   "maker:new": "New song! Let's make a brand new song, step by step.",
   "maker:songs": "My songs! Listen to the songs you made, on the big stage.",
-  "maker:surprise": "Surprise song! I pick the music and the words, and you sing!"
+  "maker:surprise": "Surprise song! I pick the music and the words, and you sing!",
+  "abc:learn_cards": "Word cards! Tap a picture to hear its name.",
+  "abc:learn_bigsmall": "Big and little! Match the big letter with the little letter.",
+  "abc:learn_hunt": "Letter hunt! Find all the letters that are the same.",
+  "abc:learn_train": "Letter train! Find the letter that is missing.",
+  "abc:learn_rhyme": "Rhyme time! Find words that sound the same at the end.",
+  "abc:learn_read": "Read it! Look at the word, and find the picture.",
+  "count:learn_board": "Number board! Count all the way to one hundred.",
+  "count:learn_teens": "Count to twenty! Count big groups of things.",
+  "count:learn_more": "More or less! Find which one has more.",
+  "count:learn_add": "Add and take away! Put things together and count them.",
+  "count:learn_missing": "Missing number! Find the number that is hiding."
  }
 }

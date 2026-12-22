@@ -7,8 +7,8 @@ const ROOT = path.join(__dirname, '..');
 global.window = global; global.PG = { modules: {} };
 global.document = { addEventListener() {} };
 global.localStorage = { getItem() { return null; }, setItem() {} };
-['js/assetManifest.js', 'js/content.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/app.js', 'js/guide.js',
-  'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/games2.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/village.js', 'js/modules/workout.js', 'js/modules/chill.js', 'js/modules/maker.js', 'js/modules/coloring.js']
+['js/assetManifest.js', 'js/content.js', 'js/store.js', 'js/audio.js', 'js/looks.js', 'js/genesis.js', 'js/ui.js', 'js/sprites.js', 'js/app.js', 'js/guide.js',
+  'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/games2.js', 'js/modules/learn.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/village.js', 'js/modules/workout.js', 'js/modules/chill.js', 'js/modules/maker.js', 'js/modules/coloring.js']
   .forEach(f => require(path.join(ROOT, f)));
 // fill the modules from the content database (data/*.json), as the app does at boot
 const DBF = {}; PG.content.FILES.forEach(k => { DBF[k] = JSON.parse(fs.readFileSync(path.join(ROOT, `data/${k}.json`))); });
@@ -113,7 +113,7 @@ const P = PG.PHONICS;
 P.forEach(p => {
   add('Letters', `${p.L} says ${p.s}! ${p.L} is for ${p.w}${p.w2 !== p.w ? ' and ' + p.w2 : ''}! Which picture starts with ${p.s}? Drag the letter to it!`);
   add('Letters', `${p.L} says ${p.s}!`);
-  [p.w, p.w2].forEach(w => add('Letters', `Yes! ${p.L}, ${p.s}, ${w}! Great job!`));
+  [p.w, p.w2, ...(p.more || []).map(x => x[0])].forEach(w => add('Letters', `Yes! ${p.L}, ${p.s}, ${w}! Great job!`));
 });
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(L => { add('Letters', L); add('Letters', `Now find ${L}!`); });
 Object.entries(PG.TRACE_SHAPES).forEach(([key, sh]) => {
@@ -155,6 +155,9 @@ C.PAIRS.forEach(([a, b]) => ['AB', 'AAB', 'ABB', 'ABC'].forEach(kind => (kind ==
   add('Counting & sorting', `Hmm, listen again: ${seq.slice(-unit.length).map(x => x.n).join(', ')}... what comes next?`);
 })));
 C.MEM.forEach(m => { add('Counting & sorting', m.n); add('Counting & sorting', `Two ${m.n === 'bunny' ? 'bunnies' : m.n === 'fox' ? 'foxes' : m.n + 's'}! A match!`); });
+
+PG.voiceData.learn.lines().forEach(t => add('Learn more', t));
+PG.voiceData.studio.extra().forEach(t => add('Studio & coloring', t));
 
 // 7) studio & coloring
 const S = PG.voiceData.studio;

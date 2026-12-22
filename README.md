@@ -61,3 +61,10 @@ To add a story, copy any story object in `stories.json`, give it a new `id` (e.g
 
 Poses: idle_wave, thinking, singing, dancing, reading, celebrate, detective, hug, sleepy. Sounds: tweet, chime, sparkle, giggle, notes, hoot, pop, pour, twinkle, clap, whoosh, breathe, brush, lullaby, loud, soft. Props are the keys in `js/assetManifest.js`.
 After editing, run `node tools/build_voice_lines.js` so new lines show up in Voice Studio and the Gemini voice generator.
+
+## Letters, words, numbers and sprites
+
+- `js/modules/learn.js` + `data/learn.json`: Word Cards, Big & Little, Letter Hunt, Letter Train, Rhyme Time, Read It, Number Board (to 100), Count to 20, More or Less, Add & Take Away, Missing Number. Add words in the JSON file.
+- `js/sprites.js`: character animation. A trick is a list of `[pose, milliseconds]`; frames live with the other poses.
+- `js/looks.js`: wings, sparkle trails and scene weather.
+- `data/games.json` `decor`: things to place in a room. `anim` can be sway, float, glow, rock, spin or breathe.

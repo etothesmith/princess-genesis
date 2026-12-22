@@ -16,6 +16,24 @@ window.PG = window.PG || {};
 PG.assetManifest = {
   // Character poses — assets/genesis/
   genesis: {
+    // animation frames (js/sprites.js)
+    walk1: 'assets/genesis/genesis_walk1.webp',
+    walk2: 'assets/genesis/genesis_walk2.webp',
+    twirl: 'assets/genesis/genesis_twirl.webp',
+    twirl_back: 'assets/genesis/genesis_twirl_back.webp',
+    jump: 'assets/genesis/genesis_jump.webp',
+    kiss: 'assets/genesis/genesis_kiss.webp',
+    curtsy: 'assets/genesis/genesis_curtsy.webp',
+    blink: 'assets/genesis/genesis_blink.webp',
+    clap1: 'assets/genesis/genesis_clap1.webp',
+    clap2: 'assets/genesis/genesis_clap2.webp',
+    sit: 'assets/genesis/genesis_sit.webp',
+    wand: 'assets/genesis/genesis_wand.webp',
+    idea: 'assets/genesis/genesis_idea.webp',
+    dance_l: 'assets/genesis/genesis_dance_l.webp',
+    dance_r: 'assets/genesis/genesis_dance_r.webp',
+    peek: 'assets/genesis/genesis_peek.webp',
+
     idle_wave:  'assets/genesis/genesis_idle_wave.png',
     singing:    'assets/genesis/genesis_singing.png',
     celebrate:  'assets/genesis/genesis_celebrate.png',

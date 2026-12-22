@@ -202,7 +202,7 @@
   };
 
   /* Main component: <div class="genesis ..."> with Gemini PNG (layered for dress color + crown) or SVG fallback */
-  const DRESS_HEX = { lavender: null, yellow: '#FFE08A', blue: '#A9D6F5', mint: '#B6EBD3', peach: '#FFC9A8', pink: '#F9C6D8' };
+  const DRESS_HEX = { lavender: null, yellow: '#FFE08A', blue: '#A9D6F5', mint: '#B6EBD3', peach: '#FFC9A8', pink: '#F9C6D8', red: '#F28B8B', gold: '#F2CF63', teal: '#7FD6CF', royal: '#8E9BEA', rose: '#EE8FB4', grape: '#A98BE0', silver: '#DDE1EC', white: '#FFFFFF' };
   PG.DRESS_HEX = DRESS_HEX;
   const DRESS_LAYER = 'assets/genesis/genesis_POSE_dress.png';
   function crownOverlay(pose, type) {
@@ -220,12 +220,12 @@
     let inner;
     if (src && !opts.forceSvg) {
       const hex = DRESS_HEX[outfit.dress];
-      const layer = DRESS_LAYER.replace('POSE', pose);
-      inner = `<div class="g-img"><img src="${src}" alt="Princess Genesis" draggable="false">` +
+      const layer = DRESS_LAYER.replace('POSE', pose).replace('.png', '.' + (((PG.POSE_META || {})[pose] || {}).ext || 'png'));
+      inner = `<div class="g-img">${PG.wearBehind ? PG.wearBehind(pose, outfit) : ''}<img src="${src}" alt="Princess Genesis" draggable="false">` +
         (hex && PG.POSE_META && PG.POSE_META[pose] ? `<div class="g-dress" style="background:${hex};-webkit-mask-image:url(${layer});mask-image:url(${layer})"></div>` : '') +
         (outfit.pattern && outfit.pattern !== 'none' && PG.POSE_META && PG.POSE_META[pose] ? `<div class="g-dress g-pattern pat-${outfit.pattern}" style="-webkit-mask-image:url(${layer});mask-image:url(${layer})"></div>` : '') +
         (hex && PG.POSE_META && PG.POSE_META[pose] ? `<img class="g-shade" src="${layer}" alt="" draggable="false">` : '') +
-        crownOverlay(pose, outfit.crown) + `</div>`;
+        crownOverlay(pose, outfit.crown) + (PG.wearFront ? PG.wearFront(outfit) : '') + `</div>`;
     } else inner = PG.genesisSVG(pose, opts);
     return `<div class="genesis ${opts.cls || ''}" data-pose="${pose}">${inner}<div class="genesis-sparkles"></div></div>`;
   };
