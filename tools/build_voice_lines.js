@@ -29,6 +29,8 @@ for (const f of ['js/app.js', 'js/ui.js', ...fs.readdirSync(path.join(ROOT, 'js/
 
 // 2) home + rewards
 PG.voiceData.app.WORLDS.forEach(w => add('Home & rewards', w.say));
+add('Home & rewards', "Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!");
+PG.voiceData.app.TOUR.forEach(t => { add('Home & rewards', t.say); if (t.noPet) add('Home & rewards', t.noPet.say); });
 add('Home & rewards', 'Hooray! You did it, Princess Genesis!');
 add('Home & rewards', 'You are a superstar!');
 ['Flutter, flutter! Hello, butterfly!', 'Tweet tweet! I love to sing with you!', 'Hop, hop, hop! Hee hee!'].forEach(t => add('Home & rewards', t));

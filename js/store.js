@@ -2,7 +2,7 @@
 (function () {
   const KEY = 'princessGenesis.v1';
   const defaults = () => ({
-    settings: { voiceOn: true, musicVolume: 0.6, voiceRate: 0.95, voicePitch: 1.45, micMode: false, seasonal: true },
+    settings: { voiceOn: true, musicVolume: 0.6, voiceRate: 0.95, voicePitch: 1.45, micMode: false, seasonal: true, tour: true },
     stickers: ['genesis_wave', 'star', 'heart', 'crown'],   // starter stickers
     completed: {},                                  // activityId -> times completed
     outfit: { dress: 'lavender', crown: 'tiara' },

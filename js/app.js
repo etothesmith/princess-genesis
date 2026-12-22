@@ -27,13 +27,15 @@
     const root = $('#screen'); root.innerHTML = ''; root.className = 'screen screen-' + name; root.removeAttribute('style');
     window.scrollTo(0, 0);
     $('#homeBtn').classList.toggle('hidden', name === 'hub');
+    $('#tourBtn').classList.toggle('hidden', name !== 'hub');
+    if (name !== 'hub') endTour();
     current = name === 'hub' ? hub : PG.modules[name];
     current.render(root, params);
   };
 
   /* ------------------------- HUB ------------------------- */
   const hub = {
-    render(root) {
+    render(root, params = {}) {
       const m = new Date().getMonth(), wintry = PG.store.get().settings.seasonal !== false && (m === 11 || m <= 1) && PG.assetOk['scenes.winter'];
       root.setAttribute('style', PG.sceneBg(wintry ? 'winter' : 'castle_hub'));
       root.innerHTML = `
@@ -74,10 +76,86 @@
       };
       const hp = $('.hub-pet', root);
       if (hp) hp.onclick = () => { PG.audio.sparkle(); PG.burst(hp, 10); const p = PG.store.get().pet; PG.audio.say(p ? `${p.name}!` : 'A surprise!'); setTimeout(() => app.go('pet'), 700); };
-      app.instruct("Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!", 'hub_welcome')
-        .then(() => setTimeout(() => { if ($('.hub', root) && root.isConnected) PG.pet && PG.pet.nudge(root); }, 600));
+      const afterWelcome = () => setTimeout(() => { if ($('.hub', root) && root.isConnected) PG.pet && PG.pet.nudge(root); }, 600);
+      if (params.tour) { app.setInstruction(WELCOME, 'hub_welcome'); tour(root).then(afterWelcome); }
+      else app.instruct(WELCOME, 'hub_welcome').then(afterWelcome);
     }
   };
+
+  const WELCOME = "Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!";
+
+  /* ------------------------- BUTTON TOUR -------------------------
+     After ▶ (and from the ❓ button on the castle), Genesis points at each button and says what it does.
+     A tap anywhere moves to the next button; "Skip" ends the tour. Grown-ups can turn the start tour off in Settings. */
+  const TOUR = [
+    { sel: '.hub-hero', id: 'tour_hello', say: "Hi! I'm Princess Genesis! Let me show you what every button does!" },
+    { sel: '.world-btn[data-w=story]', id: 'tour_story', say: "Storytime! Tap here, and I will read you fairy tales, and true stories about amazing women." },
+    { sel: '.world-btn[data-w=stage]', id: 'tour_stage', say: "Sing-Along! Tap here to sing songs with me." },
+    { sel: '.world-btn[data-w=abc]', id: 'tour_abc', say: "Sparkle ABCs! Tap here to play with letters and their sounds." },
+    { sel: '.world-btn[data-w=count]', id: 'tour_count', say: "Count and Sort! Tap here to count, match colors, and sort shapes." },
+    { sel: '.world-btn[data-w=studio]', id: 'tour_studio', say: "Creation Castle! Tap here to dress me up, build a castle, and play with your stickers." },
+    { sel: '.world-btn[data-w=color]', id: 'tour_color', say: "Coloring! Tap here to color beautiful pictures." },
+    { sel: '.world-btn[data-w=village]', id: 'tour_village', say: "Friends Village! Tap here to play games with our animal friends." },
+    { sel: '.hub-pet', id: 'tour_pet', say: "This is your pet! Tap here to feed, hug, and play with your pet every day.",
+      noPet: { id: 'tour_pet_new', say: "There is a surprise in this basket! Tap here to meet your very own pet." } },
+    { sel: '.sticker-meter', id: 'tour_stickers', say: "This star counts your stickers. Finish a game to earn a new sticker!" },
+    { sel: '#replayBtn', id: 'tour_replay', say: "Tap the speaker any time, and I will say it again!" },
+    { sel: '#homeBtn', id: 'tour_home', say: "When you are playing, tap the castle to come back home.", show: true },
+    { sel: '#tourBtn', id: 'tour_again', say: "Tap the question mark, and I will show you the buttons again." },
+    { sel: '#gearBtn', id: 'tour_gear', say: "The little gear is just for grown-ups." },
+    { sel: '.world-grid', id: 'tour_bye', say: "Now you know all the buttons! Pick a sparkly picture to play!" }
+  ];
+  let tourEnd = null;
+  function endTour() { if (tourEnd) tourEnd(); }
+  function tour(root) {
+    endTour();
+    return new Promise(finish => {
+      const layer = document.createElement('div');
+      layer.className = 'tour-layer';
+      layer.innerHTML = `<div class="tour-ring"></div><div class="tour-hand">👆</div><div class="tour-cap"></div><button class="tour-skip" aria-label="Skip">Skip ⏭</button>`;
+      document.body.appendChild(layer);
+      const ring = $('.tour-ring', layer), hand = $('.tour-hand', layer), cap = $('.tour-cap', layer);
+      let next = null, over = false, place = () => {};
+      const keep = setInterval(() => place(), 250);   // follow images that load or move
+      const close = () => {
+        if (over) return; over = true; tourEnd = null; clearInterval(keep);
+        PG.audio.stopSpeech(); $('#homeBtn').classList.add('hidden'); layer.remove(); finish();
+      };
+      tourEnd = close;
+      $('.tour-skip', layer).onclick = e => { e.stopPropagation(); PG.audio.whoosh(); close(); };
+      layer.onclick = () => { if (next) { PG.audio.pop && PG.audio.pop(); PG.audio.stopSpeech(); next(); } };
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      (async () => {
+        await wait(500);   // let the castle and Genesis finish loading
+        for (const step of TOUR) {
+          if (over) return;
+          const el = document.querySelector(step.sel);
+          if (!el || (!step.show && el.classList.contains('hidden'))) continue;
+          $('#homeBtn').classList.toggle('hidden', !step.show);
+          const line = step.noPet && !PG.store.get().pet ? step.noPet : step;
+          place = () => {
+            const r = el.getBoundingClientRect(), pad = 10;
+            Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px',
+              borderRadius: el.matches('.top-btn, .gear-btn, .sticker-meter') ? '50%' : '28px' });
+            const below = r.bottom + 80 < innerHeight;
+            Object.assign(hand.style, { left: r.left + r.width / 2 - 28 + 'px', top: (below ? r.bottom + 6 : r.top - 66) + 'px' });
+            hand.classList.toggle('up', below); hand.classList.toggle('down', !below);
+            cap.classList.toggle('low', r.top + r.height / 2 > innerHeight * .5);
+          };
+          cap.textContent = line.say; place();
+          ring.classList.remove('pop'); void ring.offsetWidth; ring.classList.add('pop');
+          PG.audio.chime && PG.audio.chime();
+          const voiceOn = PG.store.get().settings.voiceOn;
+          await Promise.race([
+            Promise.all([PG.audio.say(line.say, { id: line.id }), wait(voiceOn ? 700 : 1800 + line.say.length * 40)]).then(() => wait(450)),
+            new Promise(res => { next = res; })
+          ]);
+          next = null;
+        }
+        close();
+      })();
+    });
+  }
 
   // gentle seasonal touch (Sago-Mini-style): soft snow Dec–Feb, if the grown-up setting allows it
   function seasonal(root) {
@@ -112,6 +190,7 @@
         <h1>Grown-up Settings</h1>
         <label class="row"><span>Narrator voice</span><input type="checkbox" id="sVoice" ${s.voiceOn ? 'checked' : ''}></label>
         <button class="adult-btn voice-btn" id="sVoiceStudio">🎙️ Narrator voice and recording studio</button>
+        <label class="row"><span>Show the button tour each time the app starts</span><input type="checkbox" id="sTour" ${s.tour !== false ? 'checked' : ''}></label>
         <label class="row"><span>Gentle seasonal touches (snow in winter)</span><input type="checkbox" id="sSeason" ${s.seasonal !== false ? 'checked' : ''}></label>
         <label class="row"><span>Music & sound volume</span><input type="range" id="sVol" min="0" max="1" step="0.05" value="${s.musicVolume}"></label>
         <label class="row"><span>Allow Mic Mode on the Sing-Along Stage</span><input type="checkbox" id="sMic" ${s.micMode ? 'checked' : ''}></label>
@@ -130,6 +209,7 @@
       const save = () => { PG.store.save(); PG.audio.applyVolumes(); };
       $('#sVoice').onchange = e => { s.voiceOn = e.target.checked; save(); };
       $('#sVoiceStudio').onclick = () => app.go('voice');
+      $('#sTour').onchange = e => { s.tour = e.target.checked; save(); };
       $('#sSeason').onchange = e => { s.seasonal = e.target.checked; save(); };
       $('#sVol').oninput = e => { s.musicVolume = +e.target.value; save(); PG.audio.xylo('E5'); };
       $('#sMic').onchange = e => { s.micMode = e.target.checked; save(); };
@@ -158,9 +238,10 @@
     $('#startBtn').onclick = () => {
       PG.audio.unlock(); PG.audio.chime();
       $('#splash').classList.add('fade-out'); setTimeout(() => $('#splash').remove(), 400);
-      app.go('hub');
+      app.go('hub', { tour: PG.store.get().settings.tour !== false });
     };
     $('#homeBtn').onclick = () => { PG.audio.whoosh(); app.go('hub'); };
+    $('#tourBtn').onclick = () => { PG.audio.sparkle(); const root = $('#screen'); if ($('.hub', root)) tour(root); };
     $('#replayBtn').onclick = () => { PG.audio.xylo('G5'); app.speakInstruction(); };
     // Parent gate on the small gear (also requires a 3s hold inside)
     $('#gearBtn').onclick = async () => { PG.audio.stopSpeech(); if (await PG.ui.parentGate()) app.go('settings'); };
@@ -171,5 +252,5 @@
   }
   document.addEventListener('DOMContentLoaded', boot);
   PG.voiceData = PG.voiceData || {};
-  PG.voiceData.app = { WORLDS };
+  PG.voiceData.app = { WORLDS, TOUR };
 })();
