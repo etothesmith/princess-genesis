@@ -1,0 +1,201 @@
+{
+ "_about": "Move & Groove: workouts are a song (assets/workout/<file>.mp3, made with Gemini) plus a list of moves. mode freeze = freeze-dance game. Each move lasts 'counts' beats.",
+ "moves": {
+  "march": {
+   "e": "🥁",
+   "name": "March",
+   "anim": "march",
+   "say": "March like a royal guard! Knees up high!"
+  },
+  "jump": {
+   "e": "🦘",
+   "name": "Jump",
+   "anim": "jump",
+   "say": "Jump, jump, jump like a kangaroo!"
+  },
+  "stretch": {
+   "e": "☀️",
+   "name": "Reach High",
+   "anim": "reach",
+   "say": "Reach up high, up to the sun!"
+  },
+  "twirl": {
+   "e": "🩰",
+   "name": "Twirl",
+   "anim": "twirl",
+   "say": "Twirl around like a ballerina!"
+  },
+  "frog": {
+   "e": "🐸",
+   "name": "Frog Hops",
+   "anim": "squat",
+   "say": "Squat down low, and hop like a frog! Ribbit!"
+  },
+  "flamingo": {
+   "e": "🦩",
+   "name": "Flamingo",
+   "anim": "tilt",
+   "say": "Stand on one foot like a flamingo! Can you balance?"
+  },
+  "star": {
+   "e": "⭐",
+   "name": "Star Jumps",
+   "anim": "jump",
+   "say": "Star jumps! Arms and legs out wide, like a star!"
+  },
+  "arms": {
+   "e": "🦋",
+   "name": "Butterfly Arms",
+   "anim": "flap",
+   "say": "Flap your arms like a butterfly!"
+  },
+  "toes": {
+   "e": "👣",
+   "name": "Touch Toes",
+   "anim": "squat",
+   "say": "Bend down and touch your toes!"
+  },
+  "bunny": {
+   "e": "🐰",
+   "name": "Bunny Hops",
+   "anim": "jump",
+   "say": "Hop, hop, hop like a little bunny!"
+  },
+  "wiggle": {
+   "e": "🐛",
+   "name": "Wiggle",
+   "anim": "wiggle",
+   "say": "Wiggle, wiggle, wiggle your whole body!"
+  },
+  "swim": {
+   "e": "🐠",
+   "name": "Swim",
+   "anim": "flap",
+   "say": "Swim with your arms, like a fish in the sea!"
+  },
+  "tiptoe": {
+   "e": "👑",
+   "name": "Tiptoe",
+   "anim": "reach",
+   "say": "Walk on your tiptoes, quiet as a princess!"
+  },
+  "shake": {
+   "e": "🎉",
+   "name": "Shake It",
+   "anim": "wiggle",
+   "say": "Shake your hands up high! Shake, shake, shake!"
+  },
+  "clap": {
+   "e": "👏",
+   "name": "Clap",
+   "anim": "march",
+   "say": "Clap your hands to the music! Clap, clap, clap!"
+  },
+  "rocket": {
+   "e": "🚀",
+   "name": "Rocket Blast",
+   "anim": "jump",
+   "say": "Crouch down small, then blast off like a rocket!"
+  },
+  "breathe": {
+   "e": "🌬️",
+   "name": "Breathe",
+   "anim": "breathe",
+   "say": "Breathe in slowly, and breathe out. So calm."
+  }
+ },
+ "workouts": [
+  {
+   "id": "warmup",
+   "title": "Wake-Up Wiggle",
+   "icon": "🌞",
+   "color": "var(--butter)",
+   "file": "wake_up_wiggle.mp3",
+   "bpm": 100,
+   "counts": 8,
+   "intro": "Wake-Up Wiggle! Let's wake up our bodies!",
+   "moves": [
+    "stretch",
+    "arms",
+    "wiggle",
+    "toes",
+    "twirl",
+    "clap"
+   ]
+  },
+  {
+   "id": "jump",
+   "title": "Jump Jump Jamboree",
+   "icon": "🦘",
+   "color": "var(--mint)",
+   "file": "jump_jump_jamboree.mp3",
+   "bpm": 120,
+   "counts": 8,
+   "intro": "Jump Jump Jamboree! Get ready to bounce!",
+   "moves": [
+    "jump",
+    "bunny",
+    "star",
+    "frog",
+    "rocket",
+    "shake"
+   ]
+  },
+  {
+   "id": "parade",
+   "title": "Royal Parade March",
+   "icon": "🥁",
+   "color": "var(--lav)",
+   "file": "royal_parade_march.mp3",
+   "bpm": 110,
+   "counts": 8,
+   "intro": "Royal Parade March! Line up for the royal parade!",
+   "moves": [
+    "march",
+    "tiptoe",
+    "clap",
+    "march",
+    "flamingo",
+    "arms"
+   ]
+  },
+  {
+   "id": "freeze",
+   "title": "Freeze Dance Party",
+   "icon": "🧊",
+   "color": "var(--sky)",
+   "file": "freeze_dance_party.mp3",
+   "bpm": 124,
+   "mode": "freeze",
+   "rounds": 6,
+   "intro": "Freeze Dance Party! Dance when the music plays. When the music stops, freeze!"
+  },
+  {
+   "id": "cooldown",
+   "title": "Cloud Cool-Down",
+   "icon": "☁️",
+   "color": "var(--pink)",
+   "file": "cloud_cool_down.mp3",
+   "bpm": 80,
+   "counts": 8,
+   "intro": "Cloud Cool-Down. Let's slow down and stretch, soft as a cloud.",
+   "moves": [
+    "stretch",
+    "toes",
+    "swim",
+    "flamingo",
+    "breathe",
+    "breathe"
+   ]
+  },
+  {
+   "id": "echo",
+   "title": "Copy My Beat",
+   "icon": "🪘",
+   "color": "var(--butter)",
+   "mode": "echo",
+   "rounds": 5,
+   "intro": "Copy My Beat! Listen to my drums, then play them back!"
+  }
+ ]
+}

@@ -3946,6 +3946,1047 @@
      "text": "How did Tico feel on the rainy day?"
     }
    ]
+  },
+  {
+   "id": "story21",
+   "title": "Daisy's Dance Day",
+   "cover": "🐥",
+   "color": "var(--peach)",
+   "pages": [
+    {
+     "scene": "stage",
+     "pose": "idle_wave",
+     "text": "Music was playing on the royal stage! Everyone was dancing. But Daisy the Duck hid behind the curtain.",
+     "taps": [
+      [
+       "🐥",
+       "f_daisy",
+       16,
+       62,
+       "soft",
+       "Quack... I am shy.",
+       1.1,
+       "wiggle"
+      ],
+      [
+       "🎵",
+       "note",
+       82,
+       24,
+       "notes",
+       "La la la!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "thinking",
+     "text": "\"I don't know how to dance,\" said Daisy. Princess Genesis smiled. \"Dancing is just moving to the music. Any way you like!\"",
+     "taps": [
+      [
+       "🐥",
+       "f_daisy",
+       16,
+       62,
+       "soft",
+       "Any way I like?",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": "What move should Daisy try first?",
+     "choice": {
+      "q": "What should Daisy try first? Twirl around, or jump up and down?",
+      "key": "move",
+      "opts": [
+       {
+        "v": "twirl",
+        "icon": "🩰",
+        "color": "#F9C6D8",
+        "say": "Twirl! Round and round!"
+       },
+       {
+        "v": "jump",
+        "icon": "🦘",
+        "color": "#B6EBD3",
+        "say": "Jump! Up and down!"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": {
+      "if": "move",
+      "twirl": "Daisy twirled around and around. Her feathers went swish, swish! \"Wheee!\" she quacked.",
+      "jump": "Daisy jumped up and down. Boing, boing, boing! \"Wheee!\" she quacked."
+     },
+     "taps": [
+      [
+       "🐥",
+       "f_daisy_cheer",
+       18,
+       58,
+       "giggle",
+       "Wheee! Quack!",
+       1.3,
+       "hop"
+      ],
+      [
+       "✨",
+       null,
+       80,
+       24,
+       "sparkle",
+       "Sparkle dance!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "dancing",
+     "text": "Then Leo did a lion stomp, Pip did a penguin waddle, and Gigi did a long-neck wiggle. Everyone danced their own way!",
+     "taps": [
+      [
+       "🦁",
+       "f_leo",
+       16,
+       60,
+       "pop",
+       "Stomp, stomp!",
+       1.2,
+       "hop"
+      ],
+      [
+       "🐧",
+       "f_pip",
+       50,
+       22,
+       "giggle",
+       "Waddle, waddle!",
+       1.2
+      ],
+      [
+       "🦒",
+       "f_gigi",
+       84,
+       58,
+       "tweet",
+       "Wiggle, wiggle!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "text": "Let's dance with Daisy! Stand up and wiggle your whole body. Wiggle, wiggle, wiggle!",
+     "taps": [
+      [
+       "🎶",
+       null,
+       82,
+       24,
+       "notes",
+       "Wiggle with me!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "stage",
+     "pose": "celebrate",
+     "text": "How did Daisy feel when she danced?",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Dancing made Daisy so happy!"
+      },
+      {
+       "v": "brave",
+       "icon": "🦁",
+       "say": "Brave! Daisy tried something new!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Daisy danced her own way!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story22",
+   "title": "Fifi and the Big Grumpy Cloud",
+   "cover": "🦊",
+   "color": "var(--lav)",
+   "pages": [
+    {
+     "scene": "garden",
+     "pose": "idle_wave",
+     "text": "Fifi the Fox was building a tall tower of blocks. One, two, three, four... Then CRASH! The tower fell down.",
+     "taps": [
+      [
+       "🧱",
+       null,
+       80,
+       60,
+       "pop",
+       "Crash!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🦊",
+       "f_fifi",
+       18,
+       60,
+       "soft",
+       "Oh no!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "thinking",
+     "text": "Fifi stomped her feet. Her face got hot. \"Grr! I feel grumpy!\" A big grumpy feeling was inside her, like a stormy cloud.",
+     "taps": [
+      [
+       "🌩️",
+       null,
+       82,
+       22,
+       "whoosh",
+       "Rumble, rumble.",
+       1.2
+      ],
+      [
+       "🦊",
+       "f_fifi",
+       18,
+       60,
+       "soft",
+       "Grr!",
+       1.1,
+       "wiggle"
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "hug",
+     "text": "\"It's okay to feel grumpy,\" said Princess Genesis. \"Let's go to the Chill Castle, where it is calm and cozy.\"",
+     "taps": [
+      [
+       "🏰",
+       null,
+       82,
+       24,
+       "chime",
+       "The Chill Castle.",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "sleepy",
+     "text": "What will help Fifi feel calm?",
+     "choice": {
+      "q": "What will help Fifi feel calm? Big slow breaths, or a cozy hug?",
+      "key": "calm",
+      "opts": [
+       {
+        "v": "breathe",
+        "icon": "🌬️",
+        "color": "#A9D6F5",
+        "say": "Big slow breaths!"
+       },
+       {
+        "v": "hug",
+        "icon": "🤗",
+        "color": "#F9C6D8",
+        "say": "A cozy hug!"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "bedroom",
+     "pose": "sleepy",
+     "text": {
+      "if": "calm",
+      "breathe": "Fifi breathed in slowly, like smelling a flower. Then she breathed out slowly, like blowing a bubble. In, and out.",
+      "hug": "Princess Genesis gave Fifi a big, cozy hug. Squeeze! Fifi felt warm and safe."
+     },
+     "taps": [
+      [
+       "🌸",
+       null,
+       18,
+       58,
+       "breathe",
+       "Smell the flower.",
+       1.2
+      ],
+      [
+       "🫧",
+       null,
+       82,
+       26,
+       "pop",
+       "Blow the bubble.",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "text": "The grumpy cloud floated away. Fifi felt calm again. \"Let's build the tower again,\" she said. \"Slowly, together!\"",
+     "taps": [
+      [
+       "🦊",
+       "f_fifi_cheer",
+       18,
+       58,
+       "giggle",
+       "I feel better!",
+       1.3,
+       "hop"
+      ],
+      [
+       "☀️",
+       null,
+       82,
+       22,
+       "sparkle",
+       "Hello, sunshine!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "celebrate",
+     "text": "How did Fifi feel at the end?",
+     "feelings": [
+      {
+       "v": "calm",
+       "icon": "😌",
+       "say": "Calm! Fifi felt calm and cozy!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! The grumpy cloud went away!"
+      },
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Fifi tried again!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story23",
+   "title": "The Little Lost Star",
+   "cover": "⭐",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "tea",
+     "pose": "idle_wave",
+     "text": "One night, Princess Genesis looked up at the sky. \"One little star is missing!\" she said. \"Where did it go?\"",
+     "taps": [
+      [
+       "🌙",
+       null,
+       82,
+       20,
+       "lullaby",
+       "Good evening, Moon!",
+       1.2
+      ],
+      [
+       "✨",
+       null,
+       18,
+       26,
+       "twinkle",
+       "Twinkle, twinkle.",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "detective",
+     "text": "Ollie the Owl flew down. \"Hoo, hoo! I saw something shiny fall into the garden!\" Let's look for it.",
+     "taps": [
+      [
+       "🦉",
+       "f_ollie",
+       82,
+       26,
+       "hoot",
+       "Hoo, hoo! Over here!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "garden",
+     "pose": "detective",
+     "text": "Can you find the little lost star? Tap the star!",
+     "find": {
+      "q": "Can you find the little lost star? Tap the star!",
+      "opts": [
+       {
+        "e": "🍄",
+        "n": "mushroom"
+       },
+       {
+        "e": "⭐",
+        "n": "star",
+        "ok": true
+       },
+       {
+        "e": "🐞",
+        "n": "ladybug"
+       }
+      ],
+      "yes": "You found it! The little star was hiding by the flowers!",
+      "hint": "That's not it. Find the shiny star!"
+     }
+    },
+    {
+     "scene": "garden",
+     "pose": "hug",
+     "text": "The little star was sleepy and a bit scared. \"I want to go home to the sky,\" it whispered. \"We will help you!\" said Princess Genesis.",
+     "taps": [
+      [
+       "⭐",
+       null,
+       80,
+       50,
+       "twinkle",
+       "Thank you!",
+       1.1
+      ]
+     ]
+    },
+    {
+     "scene": "space",
+     "pose": "thinking",
+     "text": "How should we send the star home?",
+     "choice": {
+      "q": "How should we take the star home? Fly in a rocket, or float up on a balloon?",
+      "key": "ride",
+      "opts": [
+       {
+        "v": "rocket",
+        "icon": "🚀",
+        "color": "#C9B6F2",
+        "say": "A rocket! Blast off!"
+       },
+       {
+        "v": "balloon",
+        "icon": "🎈",
+        "color": "#F9C6D8",
+        "say": "A balloon! Float up high!"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "space",
+     "pose": "celebrate",
+     "text": {
+      "if": "ride",
+      "rocket": "Three, two, one, blast off! The rocket zoomed up, up, up, all the way to the sky!",
+      "balloon": "The balloon floated up, up, up, slowly and softly, all the way to the sky!"
+     },
+     "taps": [
+      [
+       "⭐",
+       null,
+       50,
+       20,
+       "twinkle",
+       "I am home!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🌙",
+       null,
+       84,
+       24,
+       "lullaby",
+       "Welcome home, little star.",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "sleepy",
+     "text": "The little star twinkled brighter than ever. \"Goodnight, Princess Genesis!\" Goodnight, little star.",
+     "taps": [
+      [
+       "⭐",
+       null,
+       82,
+       22,
+       "twinkle",
+       "Goodnight!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "bedroom",
+     "pose": "celebrate",
+     "text": "How did the little star feel when it got home?",
+     "feelings": [
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! The star was home!"
+      },
+      {
+       "v": "safe",
+       "icon": "🏠",
+       "say": "Safe! Home feels safe!"
+      },
+      {
+       "v": "thankful",
+       "icon": "💜",
+       "say": "Thankful! Thank you for helping!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story24",
+   "title": "Ellie's Bubble Bath",
+   "cover": "🐘",
+   "color": "var(--mint)",
+   "pages": [
+    {
+     "scene": "beach",
+     "pose": "idle_wave",
+     "text": "Ellie the Elephant played in the mud all day. Splish, splash, splosh! Now she was muddy from her ears to her toes!",
+     "taps": [
+      [
+       "🐘",
+       "f_ellie",
+       18,
+       60,
+       "giggle",
+       "Muddy, muddy me!",
+       1.2,
+       "wiggle"
+      ],
+      [
+       "🟤",
+       null,
+       82,
+       64,
+       "pop",
+       "Squish!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "thinking",
+     "text": "\"Time for a bath!\" said Princess Genesis. Ellie filled her long trunk with water and sprayed it, whoosh!",
+     "taps": [
+      [
+       "💦",
+       null,
+       80,
+       26,
+       "whoosh",
+       "Whoosh!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "thinking",
+     "text": "What color bubbles?",
+     "choice": {
+      "q": "What color bubbles should Ellie have? Pink bubbles, or blue bubbles?",
+      "key": "bub",
+      "opts": [
+       {
+        "v": "pink",
+        "icon": "🩷",
+        "color": "#F9C6D8",
+        "say": "Pink bubbles!"
+       },
+       {
+        "v": "blue",
+        "icon": "🩵",
+        "color": "#A9D6F5",
+        "say": "Blue bubbles!"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "beach",
+     "pose": "celebrate",
+     "text": {
+      "if": "bub",
+      "pink": "Pink bubbles filled the tub! Tap the bubbles and count them with Ellie. One, two, three!",
+      "blue": "Blue bubbles filled the tub! Tap the bubbles and count them with Ellie. One, two, three!"
+     },
+     "taps": [
+      [
+       "🫧",
+       null,
+       16,
+       30,
+       "pop",
+       "One!",
+       1.1,
+       "hop"
+      ],
+      [
+       "🫧",
+       null,
+       50,
+       18,
+       "pop",
+       "Two!",
+       1.1,
+       "hop"
+      ],
+      [
+       "🫧",
+       null,
+       84,
+       30,
+       "pop",
+       "Three!",
+       1.1,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "dancing",
+     "text": "Scrub, scrub, scrub! Ellie washed her big ears, her long trunk, and her four big feet.",
+     "taps": [
+      [
+       "🧽",
+       null,
+       18,
+       62,
+       "brush",
+       "Scrub, scrub!",
+       1.2
+      ],
+      [
+       "🐘",
+       "f_ellie_cheer",
+       82,
+       58,
+       "giggle",
+       "That tickles!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "celebrate",
+     "text": "Now Ellie was clean and shiny! \"Thank you, Genesis!\" she said, and gave a happy trumpet. Toot, toot!",
+     "taps": [
+      [
+       "🎺",
+       null,
+       82,
+       24,
+       "loud",
+       "Toot, toot!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "beach",
+     "pose": "celebrate",
+     "text": "How did Ellie feel after her bath?",
+     "feelings": [
+      {
+       "v": "clean",
+       "icon": "✨",
+       "say": "Clean! Squeaky clean!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Bath time was fun!"
+      },
+      {
+       "v": "silly",
+       "icon": "🤪",
+       "say": "Silly! Splish, splash!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story25",
+   "title": "Pip's Snowy Surprise",
+   "cover": "🐧",
+   "color": "var(--sky)",
+   "pages": [
+    {
+     "scene": "winter",
+     "pose": "idle_wave",
+     "text": "Today was Pip the Penguin's birthday! The friends wanted to make a snowy surprise party. \"Shh! It's a secret!\"",
+     "taps": [
+      [
+       "🤫",
+       null,
+       82,
+       24,
+       "soft",
+       "Shh!",
+       1.2
+      ],
+      [
+       "❄️",
+       null,
+       18,
+       26,
+       "twinkle",
+       "Snowflakes!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "thinking",
+     "text": "Benny made a snow cake. Gigi hung paper stars up high with her long neck. Leo wrapped a present.",
+     "taps": [
+      [
+       "🐻",
+       "f_benny",
+       16,
+       60,
+       "pop",
+       "A snow cake!",
+       1.2
+      ],
+      [
+       "🦒",
+       "f_gigi",
+       84,
+       56,
+       "tweet",
+       "Up high!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "detective",
+     "text": "Oh no, where is Leo's present? Tap the present!",
+     "find": {
+      "q": "Oh no, where is Leo's present? Tap the present!",
+      "opts": [
+       {
+        "e": "⛄",
+        "n": "snowman"
+       },
+       {
+        "e": "🧤",
+        "n": "mitten"
+       },
+       {
+        "e": "🎁",
+        "n": "present",
+        "ok": true
+       }
+      ],
+      "yes": "There it is! The present was behind the snowman!",
+      "hint": "That's not it. Find the present!"
+     }
+    },
+    {
+     "scene": "winter",
+     "pose": "detective",
+     "text": "Here comes Pip! Waddle, waddle. Everyone hid. One, two, three...",
+     "taps": [
+      [
+       "🐧",
+       "f_pip",
+       50,
+       62,
+       "giggle",
+       "Waddle, waddle!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "celebrate",
+     "text": "\"SURPRISE!\" shouted all the friends. \"Happy birthday, Pip!\" Pip flapped his little wings with joy!",
+     "taps": [
+      [
+       "🎉",
+       null,
+       18,
+       24,
+       "clap",
+       "Surprise!",
+       1.3,
+       "hop"
+      ],
+      [
+       "🐧",
+       "f_pip_cheer",
+       82,
+       58,
+       "giggle",
+       "Wow! For me?",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "singing",
+     "text": "Let's sing for Pip! Clap your hands and cheer: Hip, hip, hooray! Hip, hip, hooray!",
+     "taps": [
+      [
+       "🎂",
+       null,
+       50,
+       24,
+       "notes",
+       "Happy birthday, Pip!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "winter",
+     "pose": "celebrate",
+     "text": "How did Pip feel at his surprise party?",
+     "feelings": [
+      {
+       "v": "surprised",
+       "icon": "😮",
+       "say": "Surprised! Wow!"
+      },
+      {
+       "v": "loved",
+       "icon": "💜",
+       "say": "Loved! His friends love him!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! Happy birthday!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story26",
+   "title": "Tico's Rainbow Race",
+   "cover": "🐢",
+   "color": "var(--butter)",
+   "pages": [
+    {
+     "scene": "rainbow",
+     "pose": "idle_wave",
+     "text": "Tico the Turtle wanted to see the rainbow up close. But Tico was very, very slow. Step... by... step.",
+     "taps": [
+      [
+       "🐢",
+       "f_tico",
+       18,
+       62,
+       "soft",
+       "Slow and steady.",
+       1.2
+      ],
+      [
+       "🌈",
+       null,
+       80,
+       22,
+       "sparkle",
+       "So far away!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "thinking",
+     "text": "Gigi the Giraffe ran past. \"I will get there first!\" Zoom! But Gigi ran so fast, she ran the wrong way!",
+     "taps": [
+      [
+       "🦒",
+       "f_gigi",
+       82,
+       56,
+       "whoosh",
+       "Zoom! Oops!",
+       1.2,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "detective",
+     "text": "Tico kept going, step by step. He looked at the rainbow colors: red, orange, yellow, green, blue, and purple.",
+     "taps": [
+      [
+       "🔴",
+       null,
+       14,
+       22,
+       "chime",
+       "Red!",
+       1.2
+      ],
+      [
+       "🟡",
+       null,
+       50,
+       16,
+       "chime",
+       "Yellow!",
+       1.2
+      ],
+      [
+       "🔵",
+       null,
+       86,
+       22,
+       "chime",
+       "Blue!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "detective",
+     "text": "Which color is at the top of the rainbow? Tap red!",
+     "find": {
+      "q": "Which color is at the top of the rainbow? Tap red!",
+      "opts": [
+       {
+        "e": "🟢",
+        "n": "green"
+       },
+       {
+        "e": "🔴",
+        "n": "red",
+        "ok": true
+       },
+       {
+        "e": "🟣",
+        "n": "purple"
+       }
+      ],
+      "yes": "Yes! Red is at the top of the rainbow!",
+      "hint": "That's not red. Find the red one!"
+     }
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "text": "Step, step, step... Tico made it to the rainbow! \"Slow and steady gets you there,\" he smiled.",
+     "taps": [
+      [
+       "🐢",
+       "f_tico_cheer",
+       18,
+       58,
+       "giggle",
+       "I made it!",
+       1.3,
+       "hop"
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "hug",
+     "text": "Then Tico waved to Gigi. \"Come this way, Gigi!\" They sat under the rainbow together. Friends help each other!",
+     "taps": [
+      [
+       "🦒",
+       "f_gigi",
+       82,
+       56,
+       "tweet",
+       "Thank you, Tico!",
+       1.2
+      ]
+     ]
+    },
+    {
+     "scene": "rainbow",
+     "pose": "celebrate",
+     "text": "How did Tico feel when he reached the rainbow?",
+     "feelings": [
+      {
+       "v": "proud",
+       "icon": "🌟",
+       "say": "Proud! Tico never gave up!"
+      },
+      {
+       "v": "happy",
+       "icon": "😊",
+       "say": "Happy! What a pretty rainbow!"
+      },
+      {
+       "v": "kind",
+       "icon": "💜",
+       "say": "Kind! Tico helped his friend!"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
