@@ -3,6 +3,10 @@ name: Gemini narrator voice
 # Run from GitHub: Actions → "Gemini narrator voice" → Run workflow.
 # Needs a repository secret named GEMINI_API_KEY (Settings → Secrets and variables → Actions).
 on:
+  # Tier 1 allows ~250 voice clips a day (100 + 100 + 50 across the 3 TTS models), resetting at midnight Pacific.
+  # This runs every day just after the reset and picks up where the last run stopped, until every line has a voice.
+  schedule:
+    - cron: '17 8 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -40,8 +44,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python3 tools/gemini_voice.py --mode "${{ inputs.mode }}" --voice "${{ inputs.voice }}" \
-            --pitch "${{ inputs.pitch }}" --group "${{ inputs.group }}" --style "${{ inputs.style }}" \
+          python3 tools/gemini_voice.py --mode "${{ inputs.mode || 'full' }}" --voice "${{ inputs.voice || 'Leda' }}" \
+            --pitch "${{ inputs.pitch || '1.06' }}" --group "${{ inputs.group || 'all' }}" --style "${{ inputs.style }}" \
             --delay 1.5 --max-minutes 320
       - name: Save to the repo
         if: always()
@@ -50,5 +54,5 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add assets/audio/voice
           git diff --cached --quiet && echo "nothing new" && exit 0
-          git commit -m "Gemini voice: ${{ inputs.mode }} (${{ inputs.voice }})"
+          git commit -m "Gemini voice: ${{ inputs.mode || 'full' }} (${{ inputs.voice || 'Leda' }})"
           git pull --rebase && git push

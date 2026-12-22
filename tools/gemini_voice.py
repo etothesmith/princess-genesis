@@ -117,6 +117,9 @@ def main():
     if a.force or idx.get('voice') not in (None, a.voice): idx['keys'] = []
     have = set(idx['keys'])
     todo = [l for l in lines if (a.group == 'all' or l['g'] == a.group) and l['k'] not in have]
+    # most-heard lines first: home screen + button tour, then stories, then the games
+    ORDER = ['Home & rewards', 'Stories', 'Letters', 'Counting & sorting', 'Studio & coloring', 'Songs']
+    todo.sort(key=lambda l: ORDER.index(l['g']) if l['g'] in ORDER else len(ORDER))
     print(f'{len(todo)} lines to make ({len(have)} already done) with voice {a.voice}', flush=True)
     made = 0; t_start = time.time()
     for l in todo:
