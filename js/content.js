@@ -32,7 +32,7 @@
   };
 
   PG.content = {
-    FILES: ['stories', 'heroes', 'games', 'pets', 'friends', 'studio', 'music', 'coloring', 'workout'],
+    FILES: ['stories', 'heroes', 'games', 'pets', 'friends', 'studio', 'music', 'coloring', 'workout', 'guide'],
     list(path) { return lists[path] || (lists[path] = []); },
     map(path) { return maps[path] || (maps[path] = {}); },
     apply(db) {

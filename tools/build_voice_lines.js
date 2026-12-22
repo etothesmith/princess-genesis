@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 global.window = global; global.PG = { modules: {} };
 global.document = { addEventListener() {} };
 global.localStorage = { getItem() { return null; }, setItem() {} };
-['js/assetManifest.js', 'js/content.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/app.js',
+['js/assetManifest.js', 'js/content.js', 'js/store.js', 'js/audio.js', 'js/genesis.js', 'js/ui.js', 'js/app.js', 'js/guide.js',
   'js/modules/story.js', 'js/modules/stage.js', 'js/modules/abc.js', 'js/modules/games2.js', 'js/modules/count.js', 'js/modules/studio.js', 'js/modules/pet.js', 'js/modules/village.js', 'js/modules/workout.js', 'js/modules/chill.js', 'js/modules/coloring.js']
   .forEach(f => require(path.join(ROOT, f)));
 // fill the modules from the content database (data/*.json), as the app does at boot
@@ -30,6 +30,7 @@ for (const f of ['js/app.js', 'js/ui.js', ...fs.readdirSync(path.join(ROOT, 'js/
 // 2) home + rewards
 PG.voiceData.app.WORLDS.forEach(w => add('Home & rewards', w.say));
 add('Home & rewards', "Hi! I'm Princess Genesis! Welcome to my magic castle! Tap a sparkly picture to play with me!");
+PG.voiceData.guide.lines().forEach(t => add('Home & rewards', t));
 PG.voiceData.games2.lines().forEach(t => add('Counting & sorting', t));
 PG.voiceData.workout.lines().forEach(t => add('Home & rewards', t));
 PG.voiceData.chill.ACTS.forEach(a => add('Home & rewards', a.say)); PG.voiceData.chill.extra.forEach(t => add('Home & rewards', t));
