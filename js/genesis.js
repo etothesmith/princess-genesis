@@ -206,7 +206,7 @@
   PG.DRESS_HEX = DRESS_HEX;
   const DRESS_LAYER = 'assets/genesis/genesis_POSE_dress.png';
   function crownOverlay(pose, type) {
-    const m = PG.POSE_META && PG.POSE_META[pose]; if (!m || type === 'tiara') return '';
+    const m = PG.POSE_META && PG.POSE_META[pose]; if (!m || !m.tiara || type === 'tiara') return '';
     const [x, y, w, h] = m.tiara; const cw = Math.max(w, 16) * 1.45, cx = x + w / 2, cy = y + h / 2;
     if (PG.CROWN_ART[type]) return `<img class="g-crown g-crown-img" src="assets/crowns/${type}.png" alt="" draggable="false" style="left:${cx - cw * 0.55}%;top:${y + h * 0.92}%;width:${cw * 1.1}%" onerror="this.remove()">`;
     return `<svg class="g-crown" viewBox="66 8 68 46" style="left:${cx - cw / 2}%;top:${cy - cw * 0.42}%;width:${cw}%">${crown(type)}</svg>`;
