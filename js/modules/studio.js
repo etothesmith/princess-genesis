@@ -13,7 +13,7 @@
   const itemInfo = id => id && id.startsWith('d:') ? (d => d && Object.assign({ decor: true }, d))(DECOR.find(x => x.id === id.slice(2))) : PG.STICKERS.find(x => x.id === id);
 
   PG.modules.studio = {
-    render(root) { home(root); },
+    render(root, params) { if (params && params.open === 'dress') dress(root); else home(root); },
     leave() { PG.store.save(); }
   };
 
@@ -24,8 +24,9 @@
       <div class="sub-grid">
         <button class="sub-btn" data-a="stickers" style="--c:var(--butter)" aria-label="Sticker castle"><span>🖼️</span><small>${PG.prop('star', '⭐')}</small></button>
         <button class="sub-btn" data-a="dress" style="--c:var(--lav)" aria-label="Dress up"><span>👗</span><small>${PG.prop('crown', '👑')}</small></button>
+        <button class="sub-btn" data-a="makeup" style="--c:var(--pink)" aria-label="Makeup mirror"><span>💄</span><small>🪞</small></button>
       </div></div>`;
-    $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); (b.dataset.a === 'stickers' ? stickers : dress)(root); });
+    $$('.sub-btn', root).forEach(b => b.onclick = () => { A.sparkle(); PG.burst(b); if (b.dataset.a === 'makeup') return PG.app.go('glam'); (b.dataset.a === 'stickers' ? stickers : dress)(root); });
     PG.app.instruct("It's the Creation Castle! Tap the picture frame to play with your stickers, or the dress to dress up Princess Genesis!", 'studio_menu');
   }
 
@@ -116,8 +117,8 @@
 
   /* ---------------- DRESS-UP ---------------- */
   const DRESS_SWATCH = { lavender: '#C9B6F2', ...Object.fromEntries(Object.entries(PG.DRESS_HEX).filter(([, v]) => v)) };
-  const WING_SAY = { none: 'No wings today!', butterfly: 'Butterfly wings!', fairy: 'Fairy wings!', angel: 'Soft white wings!', rainbow: 'Rainbow wings!', dragon: 'Dragon wings! Roar!', star: 'Star wings!' };
-  const TRAIL_SAY = { none: 'No sparkles today!', stars: 'Sparkly stars!', hearts: 'Floating hearts!', bubbles: 'Bubbles everywhere!', petals: 'Flower petals!', snow: 'Snow is falling!', notes: 'Music notes!', butterflies: 'So many butterflies!' };
+  const WING_SAY = { none: 'No wings today!', butterfly: 'Butterfly wings!', fairy: 'Fairy wings!', angel: 'Soft white wings!', rainbow: 'Rainbow wings!', dragon: 'Dragon wings! Roar!', star: 'Star wings!', heart: 'Heart wings! Full of love!', bee: 'Busy bee wings! Buzz, buzz!', ice: 'Sparkly ice wings!', leaf: 'Leafy forest wings!', cloud: 'Fluffy cloud wings!' };
+  const TRAIL_SAY = { none: 'No sparkles today!', stars: 'Sparkly stars!', hearts: 'Floating hearts!', bubbles: 'Bubbles everywhere!', petals: 'Flower petals!', snow: 'Snow is falling!', notes: 'Music notes!', butterflies: 'So many butterflies!', rainbows: 'Rainbows everywhere!', gems: 'Shiny jewels!', moons: 'Moons and stars!', candy: 'Candy and treats!', sunflowers: 'Sunny sunflowers!', ladybugs: 'Lucky ladybugs!' };
   // crowns + patterns: data/studio.json
   const crownOf = k => PG.CROWN_DATA.find(c => c.k === k) || {};
   const CROWN_SAY = k => crownOf(k).say || 'A pretty crown!';

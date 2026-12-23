@@ -66,15 +66,19 @@
   "abc:learn_train": "Letter train! Find the letter that is missing.",
   "abc:learn_rhyme": "Rhyme time! Find words that sound the same at the end.",
   "abc:learn_first": "First sound! Find what starts with the letter.",
-    "abc:learn_opp": "Opposites! Big and little, hot and cold. Find the match.",
-    "count:learn_dots": "Dot to dot! Touch the numbers and make a picture.",
-    "count:learn_bigger": "Which is bigger? Find the biggest number.",
-    "count:learn_order": "Line them up! Put the numbers in order.",
-    "abc:learn_read": "Read it! Look at the word, and find the picture.",
+  "abc:learn_opp": "Opposites! Big and little, hot and cold. Find the match.",
+  "count:learn_dots": "Dot to dot! Touch the numbers and make a picture.",
+  "count:learn_bigger": "Which is bigger? Find the biggest number.",
+  "count:learn_order": "Line them up! Put the numbers in order.",
+  "abc:learn_read": "Read it! Look at the word, and find the picture.",
   "count:learn_board": "Number board! Count all the way to one hundred.",
   "count:learn_teens": "Count to twenty! Count big groups of things.",
   "count:learn_more": "More or less! Find which one has more.",
   "count:learn_add": "Add and take away! Put things together and count them.",
-  "count:learn_missing": "Missing number! Find the number that is hiding."
+  "count:learn_missing": "Missing number! Find the number that is hiding.",
+  "studio:makeup": "The Makeup Mirror! Put on lipstick, sparkles and pretty eyelashes, and paint your nails!",
+  "glam:makeup": "Makeup! Lipstick, blush, eyelashes and sparkles on your face.",
+  "glam:nails": "The nail salon! Paint your nails with pretty colors.",
+  "glam:dress": "Dress up! Pick a dress, a crown and wings."
  }
 }

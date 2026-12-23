@@ -1,0 +1,453 @@
+{
+ "_about": "Makeup Mirror content: face landmarks in % of the face picture, makeup tools and their colors, and the spoken lines.",
+ "face": {
+  "img": "assets/glam/genesis_face.png",
+  "smile": true,
+  "lips": [
+   52.5,
+   69.2,
+   17.5,
+   7.8
+  ],
+  "cheeks": [
+   [
+    42.5,
+    66.5,
+    6.2
+   ],
+   [
+    75.5,
+    64.5,
+    5.6
+   ]
+  ],
+  "lids": [
+   [
+    41,
+    52,
+    14,
+    3.4
+   ],
+   [
+    68.5,
+    51.5,
+    12,
+    3.4
+   ]
+  ],
+  "glasses": [
+   36,
+   48.5,
+   48
+  ]
+ },
+ "tools": [
+  {
+   "k": "lip",
+   "item": "lipstick",
+   "e": "💄",
+   "name": "Lipstick",
+   "say": "Lipstick! Pick a color.",
+   "colors": [
+    [
+     "rose",
+     "#C95C74"
+    ],
+    [
+     "coral",
+     "#EE7B62"
+    ],
+    [
+     "berry",
+     "#9C3F72"
+    ],
+    [
+     "plum",
+     "#7C4F9E"
+    ],
+    [
+     "peach",
+     "#F1A07E"
+    ],
+    [
+     "ruby",
+     "#C2243B"
+    ],
+    [
+     "bubblegum",
+     "#F27CB0"
+    ],
+    [
+     "grape",
+     "#7A3FA8"
+    ],
+    [
+     "chocolate",
+     "#7B4130"
+    ],
+    [
+     "gold",
+     "#D9A441"
+    ],
+    [
+     "cherry",
+     "#D8344F"
+    ],
+    [
+     "lilac",
+     "#B98ADB"
+    ],
+    [
+     "caramel",
+     "#B5714B"
+    ],
+    [
+     "candy pink",
+     "#FF6FA8"
+    ]
+   ]
+  },
+  {
+   "k": "blush",
+   "item": "blush",
+   "e": "🌸",
+   "name": "Blush",
+   "say": "Rosy cheeks! Pick a blush color.",
+   "colors": [
+    [
+     "pink",
+     "#F49AB0"
+    ],
+    [
+     "peach",
+     "#F5A982"
+    ],
+    [
+     "lilac",
+     "#D3A2EA"
+    ],
+    [
+     "rose",
+     "#E8708A"
+    ],
+    [
+     "coral",
+     "#F48A6C"
+    ],
+    [
+     "gold",
+     "#EBC46A"
+    ],
+    [
+     "berry",
+     "#D1608F"
+    ],
+    [
+     "apricot",
+     "#F7B07A"
+    ],
+    [
+     "bubblegum",
+     "#FF9AC9"
+    ]
+   ]
+  },
+  {
+   "k": "shadow",
+   "item": "palette",
+   "e": "🎨",
+   "name": "Eye Shadow",
+   "say": "Eye shadow! Pick a sparkly color.",
+   "colors": [
+    [
+     "lavender",
+     "#B597E8"
+    ],
+    [
+     "sky",
+     "#86BFEF"
+    ],
+    [
+     "gold",
+     "#E5BD52"
+    ],
+    [
+     "mint",
+     "#86D9BC"
+    ],
+    [
+     "rose",
+     "#F08FB0"
+    ],
+    [
+     "violet",
+     "#8A5CD6"
+    ],
+    [
+     "teal",
+     "#3FB6B0"
+    ],
+    [
+     "silver",
+     "#C3CBDD"
+    ],
+    [
+     "sunset",
+     "#F59A5B"
+    ],
+    [
+     "emerald",
+     "#3FA66B"
+    ],
+    [
+     "ocean",
+     "#3F8FD9"
+    ],
+    [
+     "bronze",
+     "#B57B45"
+    ],
+    [
+     "pink",
+     "#F49AC2"
+    ],
+    [
+     "rainbow",
+     "#C98BF0"
+    ]
+   ]
+  },
+  {
+   "k": "lashes",
+   "item": null,
+   "e": "👁️",
+   "name": "Lashes",
+   "say": "Long, fluttery eyelashes! Pick a color.",
+   "colors": [
+    [
+     "black",
+     "#1E1420"
+    ],
+    [
+     "brown",
+     "#5A3524"
+    ],
+    [
+     "purple",
+     "#6B3FA0"
+    ],
+    [
+     "blue",
+     "#2F6FC9"
+    ],
+    [
+     "pink",
+     "#E0559A"
+    ],
+    [
+     "gold",
+     "#C9962E"
+    ]
+   ]
+  },
+  {
+   "k": "gloss",
+   "item": null,
+   "e": "💋",
+   "name": "Lip Gloss",
+   "say": "Shiny, sparkly lip gloss! Tap again to take it off."
+  },
+  {
+   "k": "paint",
+   "item": "brush",
+   "e": "🖌️",
+   "name": "Face Paint",
+   "say": "Face paint! Draw on your face with your finger.",
+   "colors": [
+    [
+     "purple",
+     "#A77BE0"
+    ],
+    [
+     "blue",
+     "#6FB3EE"
+    ],
+    [
+     "pink",
+     "#F29BBF"
+    ],
+    [
+     "gold",
+     "#EBC04D"
+    ],
+    [
+     "white",
+     "#FFFFFF"
+    ],
+    [
+     "red",
+     "#E8505B"
+    ],
+    [
+     "green",
+     "#63C288"
+    ],
+    [
+     "orange",
+     "#FF9F55"
+    ],
+    [
+     "black",
+     "#3A3347"
+    ],
+    [
+     "silver",
+     "#CBD3E3"
+    ],
+    [
+     "yellow",
+     "#FFD84A"
+    ],
+    [
+     "sky",
+     "#7CC8F5"
+    ],
+    [
+     "lime",
+     "#9BE15D"
+    ],
+    [
+     "magenta",
+     "#E040A0"
+    ]
+   ]
+  },
+  {
+   "k": "glitter",
+   "item": "wand",
+   "e": "✨",
+   "name": "Glitter",
+   "say": "Magic glitter! Tap your face to add sparkles."
+  },
+  {
+   "k": "gem",
+   "item": "gem",
+   "e": "💜",
+   "name": "Face Gems",
+   "say": "Face gems! Tap where you want a gem."
+  },
+  {
+   "k": "stamp",
+   "item": null,
+   "e": "🦋",
+   "name": "Stickers",
+   "say": "Face stickers! Pick one, then tap your face.",
+   "colors": [
+    [
+     "star",
+     "⭐"
+    ],
+    [
+     "heart",
+     "💖"
+    ],
+    [
+     "butterfly",
+     "🦋"
+    ],
+    [
+     "flower",
+     "🌸"
+    ],
+    [
+     "rainbow",
+     "🌈"
+    ],
+    [
+     "moon",
+     "🌙"
+    ],
+    [
+     "cat",
+     "🐱"
+    ],
+    [
+     "crown",
+     "👑"
+    ],
+    [
+     "strawberry",
+     "🍓"
+    ],
+    [
+     "music note",
+     "🎵"
+    ],
+    [
+     "bow",
+     "🎀"
+    ],
+    [
+     "unicorn",
+     "🦄"
+    ],
+    [
+     "sunflower",
+     "🌻"
+    ],
+    [
+     "ladybug",
+     "🐞"
+    ],
+    [
+     "cupcake",
+     "🧁"
+    ],
+    [
+     "sunshine",
+     "☀️"
+    ],
+    [
+     "diamond",
+     "💎"
+    ],
+    [
+     "lollipop",
+     "🍭"
+    ]
+   ]
+  },
+  {
+   "k": "glasses",
+   "item": "glasses",
+   "e": "🕶️",
+   "name": "Sunglasses",
+   "say": "Cool heart sunglasses!"
+  },
+  {
+   "k": "mirror",
+   "item": "mirror",
+   "e": "🪞",
+   "name": "Mirror",
+   "say": "Look in the mirror. You look beautiful!"
+  },
+  {
+   "k": "surprise",
+   "item": "polish",
+   "e": "💅",
+   "name": "Surprise!",
+   "say": "Surprise makeover! Ta-da!"
+  },
+  {
+   "k": "wash",
+   "item": null,
+   "e": "🫧",
+   "name": "Wash",
+   "say": "Splish, splash! A clean face."
+  }
+ ],
+ "lines": {
+  "welcome": "Welcome to the Makeup Mirror! Do your makeup, paint your nails, and dress up like a princess!",
+  "makeup": "Makeup time! Tap a makeup tool, then pick a color."
+ }
+}

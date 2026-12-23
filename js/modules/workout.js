@@ -64,7 +64,7 @@
 
   async function run(root, w) {
     if (w.mode === 'echo') { PG.games2.alive = () => alive; return PG.games2.echo(root, () => menu(root)); }
-    stage(root, w);
+    stage(root, w); root.dataset.wo = w.id + ':' + Date.now();
     PG.app.setInstruction(w.intro, 'workout_' + w.id + '_intro');
     await A.say(w.intro, { id: 'workout_' + w.id + '_intro' });
     if (!alive) return;
@@ -78,9 +78,11 @@
 
   async function moves(root, w) {
     const list = w.moves.map(k => W.moves[k]).filter(Boolean);
+    const run = root.dataset.wo;
     const beatMs = Math.max(650, 60000 / (w.bpm || 100) * 1.6); // toddler pace: slower than the song
     for (let i = 0; i < list.length && alive; i++) {
       const m = list[i];
+      if (!$('.wo-top', root) || root.dataset.wo !== run) return;   // she left (or started another workout)
       $('.wo-top', root).innerHTML = PG.progressDots(i, list.length);
       setMove(root, m);
       PG.app.setInstruction(m.say, 'move_' + w.moves[i]);

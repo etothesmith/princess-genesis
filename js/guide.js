@@ -72,6 +72,7 @@
     });
   }
 
+  const HUB_LINE = 'Pick a place to play! Tap a big picture.';
   const BROWSER = typeof MutationObserver !== 'undefined';
   if (BROWSER)   document.addEventListener('click', async e => {
     const el = e.target.closest && e.target.closest(SEL);
@@ -133,7 +134,22 @@
     lines: () => {
       const out = [G.pick, G.remind, G.menuTour, G.menuTourEnd, G.back, G.idle, ...Object.values(G.ask || {}), ...Object.values(G.worlds || {}), ...Object.values(G.acts || {})];
       (PG.content.list('friends.friends') || []).forEach(f => out.push(`${f.name}! Let's play ${f.title}!`));
+      out.push(HUB_LINE);
       return out.filter(Boolean);
     }
   };
+
+  /* coming back to the home screen: say what to do there too (at most every 45 seconds) */
+  if (BROWSER) {
+    let spoke = 0, lastHub = 0;
+    const sayWrap = A.say; A.say = function () { spoke++; return sayWrap.apply(this, arguments); };
+    const goWrap = PG.app.go; PG.app.go = function (name) {
+      const from = PG.app.screen, r = goWrap.apply(this, arguments), n0 = spoke;
+      if (name === 'hub' && from && from !== 'hub' && Date.now() - lastHub > 45000) setTimeout(() => {
+        if (spoke !== n0 || PG.app.screen !== 'hub' || document.querySelector('.guide-layer, .tour-layer, .overlay')) return;
+        lastHub = Date.now(); PG.app.instruct(HUB_LINE, 'guide_hub_back');
+      }, 1300);
+      return r;
+    };
+  }
 })();

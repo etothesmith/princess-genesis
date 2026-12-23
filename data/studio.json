@@ -513,6 +513,46 @@
    "k": "g_butterfly",
    "art": "a butterfly crown",
    "say": "A butterfly crown! So sparkly!"
+  },
+  {
+   "k": "bow",
+   "icon": "🎀",
+   "say": "A big pink bow!"
+  },
+  {
+   "k": "unicorn",
+   "icon": "🦄",
+   "say": "A unicorn horn! So magical!"
+  },
+  {
+   "k": "cat",
+   "icon": "🐱",
+   "say": "Kitty cat ears! Meow!"
+  },
+  {
+   "k": "bunny",
+   "icon": "🐰",
+   "say": "Bunny ears! Hop, hop, hop!"
+  },
+  {
+   "k": "halo",
+   "icon": "😇",
+   "say": "A shiny golden halo!"
+  },
+  {
+   "k": "party",
+   "icon": "🥳",
+   "say": "A party hat! Hooray!"
+  },
+  {
+   "k": "sunflower",
+   "icon": "🌻",
+   "say": "Sunflowers in your hair!"
+  },
+  {
+   "k": "hearts",
+   "icon": "💖",
+   "say": "A headband with hearts!"
   }
  ],
  "patterns": [
@@ -567,6 +607,30 @@
   {
    "k": "galaxy",
    "say": "A galaxy! Stars in space!"
+  },
+  {
+   "k": "zigzag",
+   "say": "Zig, zag, zig, zag!"
+  },
+  {
+   "k": "spots",
+   "say": "Leopard spots! Roar!"
+  },
+  {
+   "k": "bubbles",
+   "say": "Bubbles! Pop, pop!"
+  },
+  {
+   "k": "butterflies",
+   "say": "Butterflies all over!"
+  },
+  {
+   "k": "candy",
+   "say": "Candy stripes! Yum!"
+  },
+  {
+   "k": "snowflakes",
+   "say": "Snowflakes! Brrr!"
   }
  ]
 }
