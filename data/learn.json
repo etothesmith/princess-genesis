@@ -1,5 +1,5 @@
 {
- "_about": "Extra letter, word and number games (js/modules/learn.js). sets: word cards, each item [word, picture]. rhymes: groups of words that rhyme. Add items here; no code changes needed.",
+ "_about": "Extra letter, word and number games (js/modules/learn.js). sets: word cards, each item [word, picture]. opposites: pairs, each [word, picture, size]. rhymes: groups of words that rhyme. Add items here; no code changes needed.",
  "sets": [
   {
    "k": "animals",
@@ -1157,6 +1157,130 @@
    [
     "run",
     "🏃🏾"
+   ]
+  ]
+ ],
+ "opposites": [
+  [
+   [
+    "big",
+    "🐘",
+    1.25
+   ],
+   [
+    "little",
+    "🐭",
+    0.7
+   ]
+  ],
+  [
+   [
+    "hot",
+    "🔥"
+   ],
+   [
+    "cold",
+    "🧊"
+   ]
+  ],
+  [
+   [
+    "happy",
+    "😀"
+   ],
+   [
+    "sad",
+    "😢"
+   ]
+  ],
+  [
+   [
+    "day",
+    "☀️"
+   ],
+   [
+    "night",
+    "🌙"
+   ]
+  ],
+  [
+   [
+    "up",
+    "⬆️"
+   ],
+   [
+    "down",
+    "⬇️"
+   ]
+  ],
+  [
+   [
+    "fast",
+    "🐇"
+   ],
+   [
+    "slow",
+    "🐢"
+   ]
+  ],
+  [
+   [
+    "wet",
+    "💧"
+   ],
+   [
+    "dry",
+    "🏜️"
+   ]
+  ],
+  [
+   [
+    "loud",
+    "📢"
+   ],
+   [
+    "quiet",
+    "🤫"
+   ]
+  ],
+  [
+   [
+    "awake",
+    "😃"
+   ],
+   [
+    "asleep",
+    "😴"
+   ]
+  ],
+  [
+   [
+    "yes",
+    "👍🏾"
+   ],
+   [
+    "no",
+    "👎🏾"
+   ]
+  ],
+  [
+   [
+    "stop",
+    "🛑"
+   ],
+   [
+    "go",
+    "🟢"
+   ]
+  ],
+  [
+   [
+    "full",
+    "🥛"
+   ],
+   [
+    "empty",
+    "🫙"
    ]
   ]
  ]
