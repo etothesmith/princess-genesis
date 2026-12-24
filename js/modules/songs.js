@@ -20,6 +20,7 @@
     sports: { file: 'sprites_sports_3x3.png', cells: ['soccer', 'basketball', 'baseball', 'sneaker', 'goggles', 'trophy', 'whistle', 'foam_finger', 'high_five'] },
     ui: { file: 'sprites_ui_3x3.png', cells: ['play', 'pause', 'replay', 'next', 'note', 'mic', 'confetti', 'home', 'heart'] }
   };
+  const sheetsOf = id => SONG_SHEETS[id] || [];
   const SONG_SHEETS = { shapes: ['shapes'], numbers: ['numbers'], letters: ['letters'], phonics: ['phonics1', 'phonics2'], self_esteem: ['self_esteem'], sports: ['sports'] };
   const BG = { shapes: 'bg_shapes_playroom.jpg', numbers: 'bg_numbers_parade.jpg', letters: 'bg_letters_stage.jpg', phonics: 'bg_phonics_meadow.jpg', self_esteem: 'bg_self_esteem_rainbow.jpg', sports: 'bg_sports_field.jpg' };
   const COVER = { shapes: 'star', numbers: 'drum', letters: 'microphone', phonics: 'apple', self_esteem: 'heart', sports: 'soccer' };
@@ -107,13 +108,14 @@
     for (const k of sheets) { const u = sprite[k + ':' + name]; if (u) return `<img src="${u}" alt="" draggable="false">`; }
     if (SHAPE_SVG[name] && sheets[0] === 'shapes') return shapeSVG(name);
     if (PROPS[name]) return PG.prop(PROPS[name], EMOJI[name] || '✨');
-    return `<span class="sg-emoji">${EMOJI[name] || '✨'}</span>`;
+    return `<span class="sg-emoji">${EMOJI[name] || (/\p{Extended_Pictographic}/u.test(name || '') ? name : '✨')}</span>`;
   }
   const uiArt = (n) => sprite['ui:' + n] ? `<img src="${sprite['ui:' + n]}" alt="" draggable="false">` : `<span class="sg-emoji">${EMOJI[n]}</span>`;
 
   const bgOk = {};
   function probeBg(id) {
     if (id in bgOk) return Promise.resolve(bgOk[id]);
+    if (!BG[id]) return Promise.resolve(bgOk[id] = false);
     const stem = BASE + 'backgrounds/' + BG[id].replace(/\.(png|jpe?g)$/, ''), exts = ['.jpg', '.png', '.jpeg']; let e = 0;
     return new Promise(res => { const i = new Image(); i.onload = () => res(bgOk[id] = i.src); i.onerror = () => { if (++e < exts.length) i.src = stem + exts[e]; else res(bgOk[id] = false); }; i.src = stem + exts[0]; });
   }
@@ -169,7 +171,8 @@
   };
   const PHONICS = { apple: 'A', bear: 'B', cat: 'C', dog: 'D', egg: 'E', fish: 'F', goat: 'G', hat: 'H', igloo: 'I', jam: 'J', kite: 'K', lion: 'L' };
   function cueFx(song, line) {
-    const cue = line.cue || '', t = cue.split('_'), sheets = SONG_SHEETS[song.id];
+    const cue = line.cue || '', t = cue.split('_'), sheets = sheetsOf(song.id);
+    if (line.pics) return { items: line.pics, letters: null, numbers: null, anim: /spin|twirl/.test(cue) ? 'spin' : /pop|clap|jump/.test(cue) ? 'pop' : 'enter' };   // new songs: emoji pictures per line
     const names = new Set(sheets.flatMap(k => SHEETS[k].cells));
     let items = t.filter(x => names.has(x) && !/^(high|five)$/.test(x));
     if (/high_five/.test(cue)) items.push('high_five');
@@ -233,7 +236,7 @@
       </div>
       <div class="sg-grid">${SONGS.map((s, i) => `
         <button class="sg-card pop-in" data-i="${i}" style="--c:${s.themeColor};--a:${s.accentColor};animation-delay:${i * 60}ms" aria-label="${s.topic}: ${s.title}">
-          ${s.cover ? `<img class="sg-cover" src="${s.cover}" alt="" draggable="false" onerror="this.outerHTML='<span class=&quot;sg-card-art&quot; data-cover=&quot;${s.id}&quot;></span>'">` : `<span class="sg-card-art" data-cover="${s.id}">${art(SONG_SHEETS[s.id], COVER[s.id])}</span>`}
+          ${s.cover ? `<img class="sg-cover" src="${s.cover}" alt="" draggable="false" onerror="this.outerHTML='<span class=&quot;sg-card-art&quot; data-cover=&quot;${s.id}&quot;></span>'">` : `<span class="sg-card-art" data-cover="${s.id}">${(s.icon ? `<span class="sg-emoji">${s.icon}</span>` : art(sheetsOf(s.id), COVER[s.id]))}</span>`}
           ${done['song_' + s.id] ? '<span class="book-star">⭐</span>' : ''}
           <span class="sg-card-topic">${s.topic}</span>
           <span class="sg-card-title">${s.title}</span>
@@ -262,12 +265,12 @@
   async function play(root, song) {
     stopPlayer(); run++; const my = run;
     root.removeAttribute('style');
-    await Promise.all([probeBg(song.id), ...SONG_SHEETS[song.id].map(loadSheet)]);
+    await Promise.all([probeBg(song.id), ...sheetsOf(song.id).map(loadSheet)]);
     if (my !== run || !alive) return;
     const flat = [];
     song.sections.forEach((sec, si) => sec.lines.forEach((ln, li) => {
       const d = (sec.endSec - sec.startSec) / sec.lines.length;
-      flat.push({ ...ln, si, li, t0: sec.startSec + li * d, t1: sec.startSec + (li + 1) * d, sec });
+      flat.push({ ...ln, si, li, t0: ln.t0 != null ? ln.t0 : sec.startSec + li * d, t1: ln.t1 != null ? ln.t1 : sec.startSec + (li + 1) * d, sec });
     }));
     root.innerHTML = `
       <div class="sg-player ${bgOk[song.id] ? 'has-bg' : ''}" style="--c:${song.themeColor};--a:${song.accentColor};--beat:${(60 / song.bpm).toFixed(3)}s;${bgStyle(song)}">
@@ -329,6 +332,7 @@
     if (P.mode === 'track' && P.audio) { P.audio.currentTime = frac * (P.audio.duration || P.song.durationSec); P.finished = false; }
     else { const i = Math.min(P.flat.length - 1, Math.floor(frac * P.flat.length)); const was = P.playing; pause(P); P.resumeAt = i; showLine(P, i); if (was) start(P); }
   }
+  PG._sgState = () => player && { t: player.audio && player.audio.currentTime, dur: player.audio && player.audio.duration, playing: player.playing, idx: player.idx, mode: player.mode };
   PG._sgSeek = sec => player && seek(player, sec / (player.audio && player.audio.duration || player.song.durationSec));
 
   function setPlayIcon(P) { P.el.playBtn.innerHTML = uiArt(P.playing ? 'pause' : 'play'); P.el.playBtn.setAttribute('aria-label', P.playing ? 'Pause' : 'Play'); P.el.wrap.classList.toggle('is-playing', P.playing); }
@@ -431,12 +435,12 @@
   }
 
   function stage(P, ln, silent) {
-    const fx = cueFx(P.song, ln), sheets = SONG_SHEETS[P.song.id], show = P.el.show;
+    const fx = cueFx(P.song, ln), sheets = sheetsOf(P.song.id), show = P.el.show;
     const key = JSON.stringify([fx.items, fx.letters, fx.numbers]);
     let html = '';
     if (fx.letters) html += fx.letters.map((L, k) => `<button class="sg-item sg-letter" data-say="${L}" style="--k:${k};--h:${(L.charCodeAt(0) * 47) % 360}">${L}</button>`).join('');
     if (fx.numbers) html += fx.numbers.map((n, k) => `<button class="sg-item sg-num" data-say="${n}" style="--k:${k}">${n}</button>`).join('');
-    html += fx.items.map((n, k) => `<button class="sg-item sg-pic" data-n="${n}" data-say="${n.replace(/_/g, ' ')}" style="--k:${k + (fx.letters ? fx.letters.length : 0)}">${art(sheets, n)}</button>`).join('');
+    html += fx.items.map((n, k) => `<button class="sg-item sg-pic" data-n="${n}" data-say="${n.split(':')[0].replace(/_/g, ' ')}" style="--k:${k + (fx.letters ? fx.letters.length : 0)}">${art(sheets, n.includes(':') ? n.split(':')[1] : n)}</button>`).join('');
     if (show.dataset.key !== key) { show.innerHTML = html; show.dataset.key = key; show.classList.toggle('many', (fx.letters || []).length + (fx.numbers || []).length + fx.items.length > 4); }
     show.className = show.className.replace(/\banim-\w+/g, '').trim();
     void show.offsetWidth; show.classList.add('anim-' + fx.anim);

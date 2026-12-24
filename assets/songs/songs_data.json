@@ -1180,5 +1180,749 @@
   ],
   "trackSec": 127.1,
   "cover": "assets/songs/covers/sports.jpg"
+ },
+ {
+  "id": "animals",
+  "title": "Hello Animal Friends",
+  "subtitle": "Moo, Quack, Roar!",
+  "topic": "Animals",
+  "genre": "Kids pop",
+  "bpm": 104,
+  "durationSec": 130,
+  "audioFile": "assets/songs/audio/07_animals.mp3",
+  "themeColor": "#B6EBD3",
+  "accentColor": "#FFE08A",
+  "icon": "🐮",
+  "sections": [
+   {
+    "id": "S0",
+    "label": "Intro",
+    "startSec": 11.21,
+    "endSec": 18.03,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Let's say hello to our animal friends!",
+      "cue": "show_hello",
+      "pics": [
+       "hello:👋"
+      ],
+      "t0": 11.21,
+      "t1": 18.03
+     }
+    ]
+   },
+   {
+    "id": "S1",
+    "label": "Verse 1",
+    "startSec": 17.83,
+    "endSec": 45.99,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "The cow in the barn says moo, moo, moo",
+      "cue": "show_cow",
+      "pics": [
+       "cow:🐄"
+      ],
+      "t0": 17.83,
+      "t1": 22.65
+     },
+     {
+      "speaker": "leader",
+      "text": "The duck in the pond says quack, quack, quack",
+      "cue": "show_duck",
+      "pics": [
+       "duck:🦆"
+      ],
+      "t0": 22.45,
+      "t1": 27.23
+     },
+     {
+      "speaker": "leader",
+      "text": "The sheep on the hill says baa, baa, baa",
+      "cue": "show_sheep",
+      "pics": [
+       "sheep:🐑"
+      ],
+      "t0": 27.03,
+      "t1": 31.87
+     },
+     {
+      "speaker": "leader",
+      "text": "And the little pig says oink, oink, oink!",
+      "cue": "show_pig",
+      "pics": [
+       "pig:🐷"
+      ],
+      "t0": 31.67,
+      "t1": 45.99
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "label": "Chorus",
+    "startSec": 45.79,
+    "endSec": 73.43,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Hello, hello, animal friends",
+      "cue": "show_hello",
+      "pics": [
+       "hello:👋"
+      ],
+      "t0": 45.79,
+      "t1": 50.65
+     },
+     {
+      "speaker": "leader",
+      "text": "We can sing it again and again",
+      "cue": "show_sing",
+      "pics": [
+       "sing:🎵"
+      ],
+      "t0": 50.45,
+      "t1": 55.19
+     },
+     {
+      "speaker": "leader",
+      "text": "Clap your hands and say it too",
+      "cue": "show_clap",
+      "pics": [
+       "clap:👏"
+      ],
+      "t0": 54.99,
+      "t1": 59.89
+     },
+     {
+      "speaker": "leader",
+      "text": "Animal friends, we love you!",
+      "cue": "show_love",
+      "pics": [
+       "love:💜"
+      ],
+      "t0": 59.69,
+      "t1": 73.43
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "label": "Verse 2",
+    "startSec": 73.23,
+    "endSec": 96.77,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "The dog in the yard says woof, woof, woof",
+      "cue": "show_dog",
+      "pics": [
+       "dog:🐶"
+      ],
+      "t0": 73.23,
+      "t1": 78.01
+     },
+     {
+      "speaker": "leader",
+      "text": "The cat on the mat says meow, meow, meow",
+      "cue": "show_cat",
+      "pics": [
+       "cat:🐱"
+      ],
+      "t0": 77.81,
+      "t1": 82.61
+     },
+     {
+      "speaker": "leader",
+      "text": "The owl in the tree says hoo, hoo, hoo",
+      "cue": "show_owl",
+      "pics": [
+       "owl:🦉"
+      ],
+      "t0": 82.41,
+      "t1": 87.23
+     },
+     {
+      "speaker": "leader",
+      "text": "And the big lion says roar, roar, roar!",
+      "cue": "show_lion",
+      "pics": [
+       "lion:🦁"
+      ],
+      "t0": 87.03,
+      "t1": 96.77
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "label": "Chorus",
+    "startSec": 96.57,
+    "endSec": 119.85,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Hello, hello, animal friends",
+      "cue": "show_hello",
+      "pics": [
+       "hello:👋"
+      ],
+      "t0": 96.57,
+      "t1": 101.43
+     },
+     {
+      "speaker": "leader",
+      "text": "We can sing it again and again",
+      "cue": "show_sing",
+      "pics": [
+       "sing:🎵"
+      ],
+      "t0": 101.23,
+      "t1": 105.95
+     },
+     {
+      "speaker": "leader",
+      "text": "Clap your hands and say it too",
+      "cue": "show_clap",
+      "pics": [
+       "clap:👏"
+      ],
+      "t0": 105.75,
+      "t1": 110.69
+     },
+     {
+      "speaker": "leader",
+      "text": "Animal friends, we love you!",
+      "cue": "show_love",
+      "pics": [
+       "love:💜"
+      ],
+      "t0": 110.49,
+      "t1": 119.85
+     }
+    ]
+   },
+   {
+    "id": "S5",
+    "label": "Outro",
+    "startSec": 119.65,
+    "endSec": 125.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Bye-bye, animal friends!",
+      "cue": "show_bye",
+      "pics": [
+       "bye:👋"
+      ],
+      "t0": 119.65,
+      "t1": 125.0
+     }
+    ]
+   }
+  ],
+  "trackSec": 130.0,
+  "trackNumber": 7
+ },
+ {
+  "id": "weather",
+  "title": "Weather All Around",
+  "subtitle": "Sunny, Rainy, Windy Too",
+  "topic": "Weather",
+  "genre": "Kids pop",
+  "bpm": 100,
+  "durationSec": 90,
+  "audioFile": "assets/songs/audio/08_weather.mp3",
+  "themeColor": "#A9D6F5",
+  "accentColor": "#FFE08A",
+  "icon": "🌦️",
+  "sections": [
+   {
+    "id": "S0",
+    "label": "Intro",
+    "startSec": 8.95,
+    "endSec": 10.03,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "What's the weather? Let's look outside!",
+      "cue": "show_look",
+      "pics": [
+       "look:👀"
+      ],
+      "t0": 8.95,
+      "t1": 10.03
+     }
+    ]
+   },
+   {
+    "id": "S1",
+    "label": "Verse 1",
+    "startSec": 9.83,
+    "endSec": 32.21,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Sun, sun, shining bright, say hello to the light",
+      "cue": "show_sun",
+      "pics": [
+       "sun:☀️"
+      ],
+      "t0": 9.83,
+      "t1": 14.87
+     },
+     {
+      "speaker": "leader",
+      "text": "Rain, rain, pitter pat, put on your rain boots and hat",
+      "cue": "show_rain",
+      "pics": [
+       "rain:🌧️",
+       "boots:👢"
+      ],
+      "t0": 14.67,
+      "t1": 20.87
+     },
+     {
+      "speaker": "leader",
+      "text": "Wind, wind, whoosh, whoosh, whoosh, the leaves go dancing by",
+      "cue": "show_wind",
+      "pics": [
+       "wind:💨",
+       "leaf:🍃"
+      ],
+      "t0": 20.67,
+      "t1": 26.75
+     },
+     {
+      "speaker": "leader",
+      "text": "Clouds, clouds, soft and white, floating in the sky",
+      "cue": "show_cloud",
+      "pics": [
+       "cloud:☁️"
+      ],
+      "t0": 26.55,
+      "t1": 32.21
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "label": "Chorus",
+    "startSec": 32.01,
+    "endSec": 51.39,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Sunny, rainy, windy too",
+      "cue": "show_sunny",
+      "pics": [
+       "sunny:☀️",
+       "rainy:🌧️",
+       "windy:💨"
+      ],
+      "t0": 32.01,
+      "t1": 34.65
+     },
+     {
+      "speaker": "leader",
+      "text": "What's the weather? I can tell you!",
+      "cue": "show_weather",
+      "pics": [
+       "weather:🌦️"
+      ],
+      "t0": 34.45,
+      "t1": 37.03
+     },
+     {
+      "speaker": "leader",
+      "text": "Look up high and look around",
+      "cue": "show_look",
+      "pics": [
+       "look:👀"
+      ],
+      "t0": 36.83,
+      "t1": 39.47
+     },
+     {
+      "speaker": "leader",
+      "text": "Weather, weather, all around!",
+      "cue": "show_rainbow",
+      "pics": [
+       "rainbow:🌈"
+      ],
+      "t0": 39.27,
+      "t1": 51.39
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "label": "Verse 2",
+    "startSec": 51.19,
+    "endSec": 71.21,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Snow, snow, cold and white, build a snowman, hold on tight",
+      "cue": "show_snow",
+      "pics": [
+       "snow:❄️",
+       "snowman:⛄"
+      ],
+      "t0": 51.19,
+      "t1": 56.23
+     },
+     {
+      "speaker": "leader",
+      "text": "Thunder, boom, boom, boom, cuddle up inside your room",
+      "cue": "show_thunder",
+      "pics": [
+       "thunder:⛈️"
+      ],
+      "t0": 56.03,
+      "t1": 61.03
+     },
+     {
+      "speaker": "leader",
+      "text": "Rainbow, rainbow, colors bright, after rain comes rainbow light",
+      "cue": "show_rainbow",
+      "pics": [
+       "rainbow:🌈"
+      ],
+      "t0": 60.83,
+      "t1": 65.83
+     },
+     {
+      "speaker": "leader",
+      "text": "Sun is back, hip hooray, what a happy weather day!",
+      "cue": "show_sun",
+      "pics": [
+       "sun:☀️"
+      ],
+      "t0": 65.63,
+      "t1": 71.21
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "label": "Chorus",
+    "startSec": 71.01,
+    "endSec": 83.87,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Sunny, rainy, windy too",
+      "cue": "show_sunny",
+      "pics": [
+       "sunny:☀️",
+       "rainy:🌧️",
+       "windy:💨"
+      ],
+      "t0": 71.01,
+      "t1": 73.65
+     },
+     {
+      "speaker": "leader",
+      "text": "What's the weather? I can tell you!",
+      "cue": "show_weather",
+      "pics": [
+       "weather:🌦️"
+      ],
+      "t0": 73.45,
+      "t1": 76.65
+     },
+     {
+      "speaker": "leader",
+      "text": "Look up high and look around",
+      "cue": "show_look",
+      "pics": [
+       "look:👀"
+      ],
+      "t0": 76.45,
+      "t1": 79.07
+     },
+     {
+      "speaker": "leader",
+      "text": "Weather, weather, all around!",
+      "cue": "show_rainbow",
+      "pics": [
+       "rainbow:🌈"
+      ],
+      "t0": 78.87,
+      "t1": 83.87
+     }
+    ]
+   },
+   {
+    "id": "S5",
+    "label": "Outro",
+    "startSec": 83.67,
+    "endSec": 89.02,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "What a happy weather day!",
+      "cue": "show_happy",
+      "pics": [
+       "happy:😄"
+      ],
+      "t0": 83.67,
+      "t1": 89.02
+     }
+    ]
+   }
+  ],
+  "trackSec": 90.0,
+  "trackNumber": 8
+ },
+ {
+  "id": "cleanup",
+  "title": "Clean Up Time",
+  "subtitle": "Sweep, Sweep, Hooray!",
+  "topic": "Helping",
+  "genre": "Kids pop",
+  "bpm": 110,
+  "durationSec": 77,
+  "audioFile": "assets/songs/audio/09_cleanup.mp3",
+  "themeColor": "#F9C6D8",
+  "accentColor": "#B6EBD3",
+  "icon": "🧹",
+  "sections": [
+   {
+    "id": "S0",
+    "label": "Intro",
+    "startSec": 0,
+    "endSec": 4.25,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "It's clean up time! Let's go!",
+      "cue": "show_clean_up",
+      "pics": [
+       "clean up:🧹"
+      ],
+      "t0": 0,
+      "t1": 4.25
+     }
+    ]
+   },
+   {
+    "id": "S1",
+    "label": "Verse 1",
+    "startSec": 4.05,
+    "endSec": 21.65,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Toys on the floor, pick them up, pick them up",
+      "cue": "show_toys",
+      "pics": [
+       "toys:🧸"
+      ],
+      "t0": 4.05,
+      "t1": 8.6
+     },
+     {
+      "speaker": "leader",
+      "text": "Blocks in the box, stack them up, stack them up",
+      "cue": "show_blocks",
+      "pics": [
+       "blocks:🧱"
+      ],
+      "t0": 8.4,
+      "t1": 12.95
+     },
+     {
+      "speaker": "leader",
+      "text": "Books on the shelf, one, two, three",
+      "cue": "show_books",
+      "pics": [
+       "books:📚"
+      ],
+      "t0": 12.75,
+      "t1": 17.3
+     },
+     {
+      "speaker": "leader",
+      "text": "Clean up, clean up, help with me!",
+      "cue": "show_help",
+      "pics": [
+       "help:🤝"
+      ],
+      "t0": 17.1,
+      "t1": 21.65
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "label": "Chorus",
+    "startSec": 21.45,
+    "endSec": 39.15,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Clean up, clean up, everybody clean up",
+      "cue": "show_clean_up",
+      "pics": [
+       "clean up:🧹"
+      ],
+      "t0": 21.45,
+      "t1": 26.03
+     },
+     {
+      "speaker": "leader",
+      "text": "Clean up, clean up, we can do it together",
+      "cue": "show_together",
+      "pics": [
+       "together:🤝"
+      ],
+      "t0": 25.83,
+      "t1": 30.4
+     },
+     {
+      "speaker": "leader",
+      "text": "Sweep, sweep, wipe, wipe, put it all away",
+      "cue": "show_sweep",
+      "pics": [
+       "sweep:🧹",
+       "wipe:🧽"
+      ],
+      "t0": 30.2,
+      "t1": 34.77
+     },
+     {
+      "speaker": "leader",
+      "text": "We made it sparkle! Hip hip hooray!",
+      "cue": "show_sparkle",
+      "pics": [
+       "sparkle:✨"
+      ],
+      "t0": 34.57,
+      "t1": 39.15
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "label": "Verse 2",
+    "startSec": 38.95,
+    "endSec": 56.55,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Crayons in the cup, one by one, one by one",
+      "cue": "show_crayons",
+      "pics": [
+       "crayons:🖍️"
+      ],
+      "t0": 38.95,
+      "t1": 43.5
+     },
+     {
+      "speaker": "leader",
+      "text": "Teddy on the bed, now we're done, now we're done",
+      "cue": "show_teddy",
+      "pics": [
+       "teddy:🧸"
+      ],
+      "t0": 43.3,
+      "t1": 47.85
+     },
+     {
+      "speaker": "leader",
+      "text": "Shoes by the door, side by side",
+      "cue": "show_shoes",
+      "pics": [
+       "shoes:👟"
+      ],
+      "t0": 47.65,
+      "t1": 52.2
+     },
+     {
+      "speaker": "leader",
+      "text": "Look at our room, shining bright!",
+      "cue": "show_sparkle",
+      "pics": [
+       "sparkle:✨"
+      ],
+      "t0": 52.0,
+      "t1": 56.55
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "label": "Chorus",
+    "startSec": 56.35,
+    "endSec": 74.05,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Clean up, clean up, everybody clean up",
+      "cue": "show_clean_up",
+      "pics": [
+       "clean up:🧹"
+      ],
+      "t0": 56.35,
+      "t1": 60.93
+     },
+     {
+      "speaker": "leader",
+      "text": "Clean up, clean up, we can do it together",
+      "cue": "show_together",
+      "pics": [
+       "together:🤝"
+      ],
+      "t0": 60.73,
+      "t1": 65.3
+     },
+     {
+      "speaker": "leader",
+      "text": "Sweep, sweep, wipe, wipe, put it all away",
+      "cue": "show_sweep",
+      "pics": [
+       "sweep:🧹",
+       "wipe:🧽"
+      ],
+      "t0": 65.1,
+      "t1": 69.68
+     },
+     {
+      "speaker": "leader",
+      "text": "We made it sparkle! Hip hip hooray!",
+      "cue": "show_sparkle",
+      "pics": [
+       "sparkle:✨"
+      ],
+      "t0": 69.48,
+      "t1": 74.05
+     }
+    ]
+   },
+   {
+    "id": "S5",
+    "label": "Outro",
+    "startSec": 73.85,
+    "endSec": 77.0,
+    "lines": [
+     {
+      "speaker": "leader",
+      "text": "Hip hip hooray!",
+      "cue": "show_hooray",
+      "pics": [
+       "hooray:🎉"
+      ],
+      "t0": 73.85,
+      "t1": 77.0
+     }
+    ]
+   }
+  ],
+  "trackSec": 77.0,
+  "trackNumber": 9
  }
 ]
