@@ -5,8 +5,7 @@ name: Ace voice (made here)
 # "ace-voice" branch of this project. Super Ace copies them from there every day.
 # Gemini's free daily quota is shared with Genesis's narrator run, so Ace takes at most 100 clips a day.
 on:
-  schedule:
-    - cron: '17 9 * * *'
+  # run by hand only (Ace keeps his current voice)
   workflow_dispatch:
     inputs:
       mode:
