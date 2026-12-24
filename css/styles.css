@@ -1072,3 +1072,6 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .pat-snowflakes { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 8v24M9.6 14l20.8 12M9.6 26l20.8-12'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 11% 8.8%; }
 .pattern-btn .pat-zigzag, .pattern-btn .pat-spots, .pattern-btn .pat-bubbles, .pattern-btn .pat-butterflies, .pattern-btn .pat-candy, .pattern-btn .pat-snowflakes, .glam-pat.pat-zigzag, .glam-pat.pat-spots, .glam-pat.pat-bubbles, .glam-pat.pat-butterflies, .glam-pat.pat-candy, .glam-pat.pat-snowflakes { background-color: #C9B6F2; background-size: 34% 34%; }
 .pattern-btn .pat-candy, .glam-pat.pat-candy { background-size: auto; }
+
+/* front-page link to the parent guide */
+.parents-link{margin-top:14px;display:inline-block;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.92);color:#7b3fa0;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
