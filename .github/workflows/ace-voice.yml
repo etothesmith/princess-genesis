@@ -1,0 +1,79 @@
+name: Ace voice (made here)
+
+# Makes Super Ace's boy voice with THIS project's GEMINI_API_KEY (Ace's own key was rejected).
+# It reads Ace's lines from the public super-ace project and keeps the finished clips on the
+# "ace-voice" branch of this project. Super Ace copies them from there every day.
+# Gemini's free daily quota is shared with Genesis's narrator run, so Ace takes at most 100 clips a day.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "samples = audition voices, full = add the missing lines"
+        type: choice
+        options: [samples, full]
+        default: samples
+      voice:
+        description: "Gemini voice"
+        default: Puck
+      pitch:
+        description: "1.0 = natural; higher = younger"
+        default: "1.2"
+      limit:
+        description: "most new clips this run (0 = no limit)"
+        default: "100"
+
+permissions:
+  contents: write
+
+concurrency: ace-voice
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - name: Get Ace's app
+        uses: actions/checkout@v5
+        with:
+          repository: etothesmith/super-ace
+          path: ace
+      - name: Get clips made so far
+        run: |
+          git clone -q --depth 1 --branch ace-voice "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out \
+            || (mkdir out && cd out && git init -q -b ace-voice && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+          # carry on from the branch's pack when it already has more clips than Ace's app
+          if [ -f out/voice/index.json ] && [ $(wc -c < out/voice/index.json) -gt $(wc -c < ace/assets/voice/index.json) ]; then
+            cp out/voice/index.json out/voice/pack.mp3 ace/assets/voice/
+          fi
+      - name: Install ffmpeg (prebuilt, fast)
+        id: ff
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Install ffmpeg (fallback)
+        if: steps.ff.outcome == 'failure'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: List every line
+        working-directory: ace
+        run: node tools/voice_lines.js
+      - name: Make clips with Gemini
+        working-directory: ace
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 tools/gemini_voice.py --mode "${{ inputs.mode || 'full' }}" --voice "${{ inputs.voice || 'Puck' }}" \
+            --pitch "${{ inputs.pitch || '1.2' }}" --limit "${{ inputs.limit || '100' }}" --max-minutes 180
+      - name: Save to the ace-voice branch
+        if: always()
+        run: |
+          mkdir -p out/voice
+          cp ace/assets/voice/index.json ace/assets/voice/pack.mp3 out/voice/
+          [ -d ace/assets/voice/samples ] && rm -rf out/samples && cp -r ace/assets/voice/samples out/samples || true
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -qm "Ace voice: ${{ inputs.mode || 'full' }} (${{ inputs.voice || 'Puck' }})"
+          git push -q origin ace-voice
