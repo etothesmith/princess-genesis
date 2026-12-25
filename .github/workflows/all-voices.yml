@@ -1,0 +1,94 @@
+name: Finish all voices (Cloud TTS)
+
+# Makes every missing voice clip for Princess Genesis, Diva Cam and Super Ace in one go, with the same
+# Gemini voices as before, through Google Cloud Text-to-Speech (needs the GOOGLE_TTS_KEY secret; paid, no daily cap).
+#   Genesis: saved straight to this project.
+#   Cam: lines only Cam says go to this project's "cam-voice" branch; Diva Cam copies them (and the shared ones).
+#   Ace: saved to the "ace-voice" branch; Super Ace copies them every day.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  genesis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - run: node tools/build_voice_lines.js
+      - name: Make Genesis's missing lines (Leda)
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: python3 tools/gemini_voice.py --mode full --voice Leda --pitch 1.06 --workers 5 --max-minutes 320
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/voice
+          git diff --cached --quiet && exit 0
+          git commit -qm "Narrator voice: missing lines (Cloud TTS)"
+          git pull -q --rebase && git push -q
+
+  cam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: genesis }
+      - uses: actions/checkout@v5
+        with: { repository: etothesmith/princess-cam, path: cam }
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Lists of lines
+        run: (cd genesis && node tools/build_voice_lines.js) && (cd cam && node tools/build_voice_lines.js)
+      - name: Earlier Cam-only clips
+        run: |
+          git clone -q --depth 1 --branch cam-voice "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out \
+            || (mkdir -p out && cd out && git init -q -b cam-voice && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+          mkdir -p out/assets/audio/voice && cp -n out/assets/audio/voice/*.mp3 cam/assets/audio/voice/ 2>/dev/null || true
+          (cd cam && python3 tools/sync_shared_voice.py ../out)
+      - name: Make the lines only Cam says (Leda)
+        working-directory: cam
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: python3 tools/gemini_voice.py --mode full --voice Leda --pitch 1.06 --not-in ../genesis/assets/audio/voice/lines.json --workers 3 --max-minutes 320
+      - name: Save to the cam-voice branch
+        if: always()
+        run: |
+          for f in $(cd cam && git ls-files --others --exclude-standard assets/audio/voice | grep '\.mp3$'); do cp "cam/$f" "out/$f"; done
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -qm "Cam-only voice clips (Cloud TTS)"; git push -q origin cam-voice
+
+  ace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: etothesmith/super-ace, path: ace }
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Clips made so far
+        run: |
+          git clone -q --depth 1 --branch ace-voice "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out
+          if [ $(wc -c < out/voice/index.json) -gt $(wc -c < ace/assets/voice/index.json) ]; then cp out/voice/index.json out/voice/pack.mp3 ace/assets/voice/; fi
+      - working-directory: ace
+        run: node tools/voice_lines.js
+      - name: Make Ace's missing lines (Laomedeia, matched speed)
+        working-directory: ace
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: python3 tools/gemini_voice.py --mode full --voice Laomedeia --pitch 1.0 --tempo 1.35 --workers 2 --max-minutes 320
+      - name: Save to the ace-voice branch
+        if: always()
+        run: |
+          cp ace/assets/voice/index.json ace/assets/voice/pack.mp3 out/voice/
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -qm "Ace voice: missing lines (Cloud TTS)"; git push -q origin ace-voice
