@@ -3,7 +3,7 @@
    - Art, fonts, audio: saved copy first (fast, works in the car), fetched and saved the first time they're needed.
    Bump VERSION when you change code. Only this app's own caches (pg-*) are ever cleared,
    because every etothesmith.github.io project shares the same origin. */
-const VERSION = 'pg-v27';
+const VERSION = 'pg-v28';
 const SHELL = [
   './', './index.html', './parents.html', './manifest.json', './css/styles.css',
   './fonts/fredoka-latin-500-normal.woff2', './fonts/fredoka-latin-600-normal.woff2', './fonts/fredoka-latin-700-normal.woff2',
