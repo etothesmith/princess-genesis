@@ -23,7 +23,8 @@
       <div class="splash-sub">Sing &amp; Learn!</div>
       <div id="splashHero"></div>
       <button id="startBtn" class="start-btn" aria-label="Start playing">▶</button>
-      <a class="parents-link" href="parents.html">📖 For Parents: how the games work</a>
+      <a class="parents-link" id="parentsLink" href="parents.html">📖 For Parents: how the games work</a><script>/* For Parents shows on the start screen the first time only; after that it lives in the grown-up settings */
+(function(){var k='pg-parent-guide-seen',a=document.getElementById('parentsLink'),seen=function(){try{localStorage.setItem(k,'1')}catch(e){}};try{if(localStorage.getItem(k))a.remove()}catch(e){}document.getElementById('startBtn').addEventListener('click',seen);a.addEventListener('click',seen)})();</script>
     </div>
   </div>
 

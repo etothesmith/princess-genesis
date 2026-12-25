@@ -199,6 +199,7 @@
       const done = Object.entries(st.completed);
       root.innerHTML = `<div class="settings-panel">
         <h1>Grown-up Settings</h1>
+        <button class="adult-btn" id="sGuide">📖 Parent guide: how the games work</button>
         <label class="row"><span>Narrator voice</span><input type="checkbox" id="sVoice" ${s.voiceOn ? 'checked' : ''}></label>
         <button class="adult-btn voice-btn" id="sVoiceStudio">🎙️ Narrator voice and recording studio</button>
         <label class="row"><span>Ask "is this what you want?" (green ✔ / red ✖) before each game</span><input type="checkbox" id="sAsk" ${s.askFirst !== false ? 'checked' : ''}></label>
@@ -220,6 +221,7 @@
       </div>`;
       const save = () => { PG.store.save(); PG.audio.applyVolumes(); };
       $('#sVoice').onchange = e => { s.voiceOn = e.target.checked; save(); };
+      $('#sGuide').onclick = () => { location.href = 'parents.html'; };
       $('#sVoiceStudio').onclick = () => app.go('voice');
       $('#sTour').onchange = e => { s.tour = e.target.checked; save(); };
       $('#sAsk').onchange = e => { s.askFirst = e.target.checked; save(); };
