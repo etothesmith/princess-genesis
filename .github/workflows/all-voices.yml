@@ -17,7 +17,8 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v5
-      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - run: node tools/build_voice_lines.js
       - name: Make Genesis's missing lines (Leda)
         env:
@@ -41,7 +42,8 @@ jobs:
         with: { path: genesis }
       - uses: actions/checkout@v5
         with: { repository: etothesmith/princess-cam, path: cam }
-      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - name: Lists of lines
         run: (cd genesis && node tools/build_voice_lines.js) && (cd cam && node tools/build_voice_lines.js)
       - name: Earlier Cam-only clips
@@ -71,7 +73,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { repository: etothesmith/super-ace, path: ace }
-      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - name: Clips made so far
         run: |
           git clone -q --depth 1 --branch ace-voice "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out
