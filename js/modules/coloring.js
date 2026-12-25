@@ -1,7 +1,7 @@
 /* MODULE 6 — COLORING CASTLE: "Color with Genesis!"
-   10 line-art pages, tap-to-fill paint bucket (forgiving: fills under the lines, never leaks across them),
+   full-page scenes that fill the whole screen, tap-to-fill paint bucket (forgiving: fills under the lines, never leaks across them),
    big crayon palette, rainbow-magic crayon, undo, saved per page (only the taps are stored, so it's tiny).
-   Drop Gemini line art (black lines on white, 1024x1024 PNG) into assets/coloring/ to replace any page. */
+   Drop Gemini line art (black lines on white, portrait 900x1200 PNG) into assets/coloring/ to replace any page. */
 (function () {
   const { $, $$, pick } = PG.ui;
   const A = PG.audio;
@@ -113,18 +113,23 @@
   // pages with no built-in drawing appear only once their Gemini line art is in assets/coloring/
   const shown = () => PAGES.filter(p => p.art || PG.assetOk['coloring.' + p.id]);
 
+  const W = 900, H = 1200; // every page is a portrait sheet this big
   const PALETTE = ['#F26B6B', '#FFA552', '#FFE066', '#7ED67E', '#3FB89E', '#6CB8F0', '#A98BE6', '#F7A1C4', '#C9B6F2', '#FFC9A8', '#8A5532', '#4A3024', '#2E2E2E', '#FFFFFF'];
   const NAMES = { '#F26B6B': 'red', '#FFA552': 'orange', '#FFE066': 'yellow', '#7ED67E': 'green', '#3FB89E': 'teal', '#6CB8F0': 'blue', '#A98BE6': 'purple', '#F7A1C4': 'pink', '#C9B6F2': 'lavender', '#FFC9A8': 'peach', '#8A5532': 'brown', '#4A3024': 'dark brown', '#2E2E2E': 'black', '#FFFFFF': 'eraser' };
-  const SAVE = 'princessGenesis.coloring.v1';
+  const SAVE = 'princessGenesis.coloring.v2'; // v2: taps are stored for the full-page 900x1200 art
   const loadSaves = () => { try { return JSON.parse(localStorage.getItem(SAVE) || '{}'); } catch (e) { return {}; } };
   const saveOps = (id, ops) => { const all = loadSaves(); all[id] = ops; try { localStorage.setItem(SAVE, JSON.stringify(all)); } catch (e) {} };
 
   PG.modules.color = {
     render(root) { gallery(root); },
-    leave() {}
+    leave() { closePage(); }
   };
 
+  let onFit = null;
+  function closePage() { document.body.classList.remove('coloring'); if (onFit) removeEventListener('resize', onFit); onFit = null; }
+
   function gallery(root) {
+    closePage();
     const saves = loadSaves(), done = PG.store.get().completed;
     root.className = 'screen screen-color';
     root.innerHTML = `<div class="color-gallery">
@@ -143,30 +148,42 @@
   function page(root, p) {
     let color = PALETTE[5], rainbow = false;
     let ops = (loadSaves()[p.id] || []).slice();
+    closePage(); root.className = 'screen screen-color full'; document.body.classList.add('coloring');
     root.innerHTML = `<div class="color-page">
-      <div class="cp-canvas-wrap"><canvas class="cp-canvas" width="900" height="900"></canvas><div class="cp-loading">🖍️</div></div>
-      <div class="cp-tools">
-        <button class="cp-tool" data-t="undo" aria-label="Undo">↩️</button>
+      <div class="cp-canvas-wrap"><canvas class="cp-canvas" width="${W}" height="${H}"></canvas><div class="cp-loading">🖍️</div></div>
+      <div class="cp-tray">
+        ${PALETTE.map(c => `<button class="crayon ${c === color ? 'on' : ''} ${c === '#FFFFFF' ? 'eraser' : ''}" data-c="${c}" style="--c:${c}" aria-label="${NAMES[c]}">${c === '#FFFFFF' ? '🧽' : ''}</button>`).join('')}
         <button class="cp-tool rainbow" data-t="rainbow" aria-label="Rainbow magic crayon">🌈</button>
+        <button class="cp-tool" data-t="undo" aria-label="Undo">↩️</button>
         <button class="cp-tool" data-t="new" aria-label="Start over">✨</button>
         <button class="cp-tool done" data-t="done" aria-label="All done">✅</button>
       </div>
-      <div class="cp-palette">${PALETTE.map(c => `<button class="crayon ${c === color ? 'on' : ''} ${c === '#FFFFFF' ? 'eraser' : ''}" data-c="${c}" style="--c:${c}" aria-label="${NAMES[c]}">${c === '#FFFFFF' ? '🧽' : ''}</button>`).join('')}</div>
     </div>`;
     const cv = $('.cp-canvas', root), ctx = cv.getContext('2d', { willReadFrequently: true });
-    const N = cv.width;
+    /* The picture always fills the screen. Held upright, only the outer edges run off a little.
+       Held sideways, the picture is as wide as the screen and slides up and down with a finger. */
+    const wrap = $('.cp-canvas-wrap', root);
+    let slide = 0, room = 0;
+    const place = () => { slide = Math.max(0, Math.min(room, slide)); cv.style.transform = `translate(-50%, ${room > 0 ? -slide : (wrap.clientHeight - cv.offsetHeight) / 2}px)`; };
+    onFit = () => {
+      const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+      const sc = Math.min(Math.max(w / W, h / H), Math.min(w / W, h / H) * (h > w ? 1.4 : 2.6));
+      cv.style.width = Math.round(W * sc) + 'px'; cv.style.height = Math.round(H * sc) + 'px';
+      room = w > h ? Math.max(0, H * sc - h) : 0; place();
+    };
+    addEventListener('resize', onFit); onFit();
     let lines = null, wall = null, layer = null; // lines: luminance Uint8, layer: Uint32 colors
     let armedNew = false;
 
     const img = new Image();
     img.onload = () => {
-      const t = document.createElement('canvas'); t.width = t.height = N; const tc = t.getContext('2d');
-      tc.fillStyle = '#fff'; tc.fillRect(0, 0, N, N);
-      const sc = Math.min(N / img.width, N / img.height) * 0.94, w = img.width * sc, h = img.height * sc;
-      tc.drawImage(img, (N - w) / 2, (N - h) / 2, w, h);
-      const d = tc.getImageData(0, 0, N, N).data;
-      lines = new Uint8Array(N * N); wall = new Uint8Array(N * N);
-      for (let i = 0; i < N * N; i++) { const l = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) | 0; lines[i] = l; wall[i] = l < 150 ? 1 : 0; }
+      const t = document.createElement('canvas'); t.width = W; t.height = H; const tc = t.getContext('2d');
+      tc.fillStyle = '#fff'; tc.fillRect(0, 0, W, H);
+      const sc = Math.min(W / img.width, H / img.height), w = img.width * sc, h = img.height * sc;
+      tc.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      const d = tc.getImageData(0, 0, W, H).data;
+      lines = new Uint8Array(W * H); wall = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) { const l = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) | 0; lines[i] = l; wall[i] = l < 150 ? 1 : 0; }
       replay(); $('.cp-loading', root).remove();
     };
     const png = PG.assetOk['coloring.' + p.id];
@@ -174,47 +191,47 @@
 
     const WHITE = 0xFFFFFFFF;
     const hexToU32 = h => { const n = parseInt(h.slice(1), 16); return (0xFF << 24 | (n & 0xFF) << 16 | (n >> 8 & 0xFF) << 8 | n >> 16 & 0xFF) >>> 0; };
-    function replay() { layer = new Uint32Array(N * N).fill(WHITE); ops.forEach(o => fill(o[0], o[1], o[2], true)); draw(); }
+    function replay() { layer = new Uint32Array(W * H).fill(WHITE); ops.forEach(o => fill(o[0], o[1], o[2], true)); draw(); }
     function draw() {
-      const out = ctx.createImageData(N, N), o = out.data;
-      for (let i = 0; i < N * N; i++) {
+      const out = ctx.createImageData(W, H), o = out.data;
+      for (let i = 0; i < W * H; i++) {
         const c = layer[i], l = lines[i];
         o[i * 4] = ((c & 0xFF) * l / 255) | 0; o[i * 4 + 1] = ((c >> 8 & 0xFF) * l / 255) | 0; o[i * 4 + 2] = ((c >> 16 & 0xFF) * l / 255) | 0; o[i * 4 + 3] = 255;
       }
       ctx.putImageData(out, 0, 0);
     }
     function fill(nx, ny, hex, silent) {
-      let x = Math.round(nx * (N - 1)), y = Math.round(ny * (N - 1));
+      let x = Math.round(nx * (W - 1)), y = Math.round(ny * (H - 1));
       // tapped right on a line? hop to the nearest open spot
-      if (wall[y * N + x]) {
+      if (wall[y * W + x]) {
         let best = -1, bd = 1e9;
         for (let dy = -14; dy <= 14; dy++) for (let dx = -14; dx <= 14; dx++) {
-          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= N || yy >= N) continue;
-          if (!wall[yy * N + xx] && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = yy * N + xx; }
+          const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+          if (!wall[yy * W + xx] && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = yy * W + xx; }
         }
-        if (best < 0) return false; x = best % N; y = (best / N) | 0;
+        if (best < 0) return false; x = best % W; y = (best / W) | 0;
       }
-      const seed = y * N + x, target = layer[seed], col = hexToU32(hex);
+      const seed = y * W + x, target = layer[seed], col = hexToU32(hex);
       if (target === col) return false;
-      const region = new Uint8Array(N * N), stack = [seed]; region[seed] = 1;
+      const region = new Uint8Array(W * H), stack = [seed]; region[seed] = 1;
       let count = 0;
       while (stack.length) {
         const i = stack.pop(); count++;
-        const xx = i % N;
-        const nb = [xx > 0 ? i - 1 : -1, xx < N - 1 ? i + 1 : -1, i - N, i + N];
-        for (const j of nb) if (j >= 0 && j < N * N && !region[j] && !wall[j] && layer[j] === target) { region[j] = 1; stack.push(j); }
+        const xx = i % W;
+        const nb = [xx > 0 ? i - 1 : -1, xx < W - 1 ? i + 1 : -1, i - W, i + W];
+        for (const j of nb) if (j >= 0 && j < W * H && !region[j] && !wall[j] && layer[j] === target) { region[j] = 1; stack.push(j); }
       }
       // paint the region, then 3px under the surrounding line so no white halo is left
-      for (let i = 0; i < N * N; i++) if (region[i]) layer[i] = col;
+      for (let i = 0; i < W * H; i++) if (region[i]) layer[i] = col;
       for (let pass = 0; pass < 3; pass++) {
         const grow = [];
-        for (let i = 0; i < N * N; i++) {
+        for (let i = 0; i < W * H; i++) {
           if (layer[i] !== col || !(region[i] || pass)) continue;
-          const xx = i % N;
+          const xx = i % W;
           if (xx > 0 && wall[i - 1] && layer[i - 1] !== col) grow.push(i - 1);
-          if (xx < N - 1 && wall[i + 1] && layer[i + 1] !== col) grow.push(i + 1);
-          if (i >= N && wall[i - N] && layer[i - N] !== col) grow.push(i - N);
-          if (i < N * N - N && wall[i + N] && layer[i + N] !== col) grow.push(i + N);
+          if (xx < W - 1 && wall[i + 1] && layer[i + 1] !== col) grow.push(i + 1);
+          if (i >= W && wall[i - W] && layer[i - W] !== col) grow.push(i - W);
+          if (i < W * H - W && wall[i + W] && layer[i + W] !== col) grow.push(i + W);
         }
         grow.forEach(j => layer[j] = col);
       }
@@ -232,7 +249,11 @@
         s.style.setProperty('--dx', '0px'); s.style.setProperty('--dy', '-40px'); s.style.color = hex; document.body.appendChild(s); setTimeout(() => s.remove(), 900);
       }
     }
-    cv.addEventListener('pointerdown', tap);
+    let held = null;
+    cv.addEventListener('pointerdown', e => { if (room < 20) return tap(e); held = { x: e.clientX, y: e.clientY, at: slide, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener('pointermove', e => { if (!held) return; const d = e.clientY - held.y; if (Math.abs(d) > 18) held.moved = true; if (held.moved) { slide = held.at - d; place(); } });
+    cv.addEventListener('pointerup', e => { const h = held; held = null; if (h && !h.moved) tap(e); });
+    cv.addEventListener('pointercancel', () => { held = null; });
 
     $$('.crayon', root).forEach(b => b.onclick = () => {
       color = b.dataset.c; rainbow = false;

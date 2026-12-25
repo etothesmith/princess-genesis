@@ -92,20 +92,20 @@ Sticker extras (fox, whale, sun, ice cream) use their emoji. The four Princess G
 
 ## 4. Coloring pages — `assets/coloring/`
 
-Size: **1024 × 1024 px**, **pure black line art on pure white**, thick even lines, closed shapes, no gray or shading. Each page already has built-in line art, so these are optional upgrades.
+Size: **900 × 1200 px portrait, a full scene from edge to edge**, **pure black line art on pure white**, thick even lines, closed shapes, no gray or shading. Each page already has built-in line art, so these are optional upgrades.
 
 | ✓ | Filename | Subject |
 |---|---|---|
-| ✅ | `coloring_01_princess.png` | Princess Genesis waving |
-| ✅ | `coloring_02_castle.png` | Castle with towers and flags |
-| ✅ | `coloring_03_songbird.png` | Songbird on a branch with notes |
-| ✅ | `coloring_04_crown.png` | Royal crown with gems |
-| ✅ | `coloring_05_butterfly.png` | Butterfly and flowers |
-| ✅ | `coloring_06_cupcake.png` | Cupcake with hearts |
-| ✅ | `coloring_07_rainbow.png` | Rainbow, clouds and sun |
-| ✅ | `coloring_08_microphone.png` | Sparkle microphone with stars |
-| ✅ | `coloring_09_bunny.png` | Bunny with a carrot |
-| ✅ | `coloring_10_unicorn.png` | Unicorn face with stars |
+| ✅ | `full_princess.png` | Princess Genesis waving |
+| ✅ | `full_castle.png` | Castle with towers and flags |
+| ✅ | `full_songbird.png` | Songbird on a branch with notes |
+| ✅ | `full_crown.png` | Royal crown with gems |
+| ✅ | `full_butterfly.png` | Butterfly and flowers |
+| ✅ | `full_cupcake.png` | Cupcake with hearts |
+| ✅ | `full_rainbow.png` | Rainbow, clouds and sun |
+| ✅ | `full_microphone.png` | Sparkle microphone with stars |
+| ✅ | `full_bunny.png` | Bunny with a carrot |
+| ✅ | `full_unicorn.png` | Unicorn face with stars |
 
 ## 5. Audio — `assets/audio/`
 

@@ -137,26 +137,26 @@ PG.assetManifest = {
     cake: 'assets/props/cake_slice.png'
   },
 
-  // Coloring pages — assets/coloring/  (black line art on white, 1024x1024 PNG). Missing pages use built-in line art.
+  // Coloring pages — assets/coloring/  (full-page black line art on white, portrait 900x1200 PNG). Missing pages use built-in line art.
   coloring: {
-    page01: 'assets/coloring/coloring_01_princess.png',
-    page02: 'assets/coloring/coloring_02_castle.png',
-    page03: 'assets/coloring/coloring_03_songbird.png',
-    page04: 'assets/coloring/coloring_04_crown.png',
-    page05: 'assets/coloring/coloring_05_butterfly.png',
-    page06: 'assets/coloring/coloring_06_cupcake.png',
-    page07: 'assets/coloring/coloring_07_rainbow.png',
-    page08: 'assets/coloring/coloring_08_microphone.png',
-    page09: 'assets/coloring/coloring_09_bunny.png',
-    page10: 'assets/coloring/coloring_10_unicorn.png',
-    page11: 'assets/coloring/coloring_11_ollie.png',
-    page12: 'assets/coloring/coloring_12_pip.png',
-    page13: 'assets/coloring/coloring_13_benny.png',
-    page14: 'assets/coloring/coloring_14_daisy.png',
-    page15: 'assets/coloring/coloring_15_fifi.png',
-    page16: 'assets/coloring/coloring_16_leo.png',
-    page17: 'assets/coloring/coloring_17_ellie.png',
-    page18: 'assets/coloring/coloring_18_tico.png'
+    page01: 'assets/coloring/full_princess.png',
+    page02: 'assets/coloring/full_castle.png',
+    page03: 'assets/coloring/full_songbird.png',
+    page04: 'assets/coloring/full_crown.png',
+    page05: 'assets/coloring/full_butterfly.png',
+    page06: 'assets/coloring/full_cupcake.png',
+    page07: 'assets/coloring/full_rainbow.png',
+    page08: 'assets/coloring/full_microphone.png',
+    page09: 'assets/coloring/full_bunny.png',
+    page10: 'assets/coloring/full_unicorn.png',
+    page11: 'assets/coloring/full_ollie.png',
+    page12: 'assets/coloring/full_pip.png',
+    page13: 'assets/coloring/full_benny.png',
+    page14: 'assets/coloring/full_daisy.png',
+    page15: 'assets/coloring/full_fifi.png',
+    page16: 'assets/coloring/full_leo.png',
+    page17: 'assets/coloring/full_ellie.png',
+    page18: 'assets/coloring/full_tico.png'
   },
 
   // Music beds (optional) — assets/audio/music/
