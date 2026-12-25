@@ -5,7 +5,9 @@ name: Ace voice (made here)
 # "ace-voice" branch of this project. Super Ace copies them from there every day.
 # Gemini's free daily quota is shared with Genesis's narrator run, so Ace takes at most 100 clips a day.
 on:
-  # run by hand only (Ace keeps his current voice)
+  # every day until every line has a clip (stops making clips once all are done)
+  schedule:
+    - cron: '17 9 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -15,10 +17,13 @@ on:
         default: samples
       voice:
         description: "Gemini voice"
-        default: Puck
+        default: Laomedeia
       pitch:
         description: "1.0 = natural; higher = younger"
-        default: "1.2"
+        default: "1.0"
+      tempo:
+        description: "speed of each clip (1.35 matches Ace's first clips)"
+        default: "1.35"
       limit:
         description: "most new clips this run (0 = no limit)"
         default: "100"
@@ -61,8 +66,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python3 tools/gemini_voice.py --mode "${{ inputs.mode || 'full' }}" --voice "${{ inputs.voice || 'Puck' }}" \
-            --pitch "${{ inputs.pitch || '1.2' }}" --limit "${{ inputs.limit || '100' }}" --max-minutes 180
+          python3 tools/gemini_voice.py --mode "${{ inputs.mode || 'full' }}" --voice "${{ inputs.voice || 'Laomedeia' }}" \
+            --pitch "${{ inputs.pitch || '1.0' }}" --tempo "${{ inputs.tempo || '1.35' }}" --limit "${{ inputs.limit || '100' }}" --max-minutes 180
       - name: Save to the ace-voice branch
         if: always()
         run: |
@@ -74,5 +79,5 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && echo "nothing new" && exit 0
-          git commit -qm "Ace voice: ${{ inputs.mode || 'full' }} (${{ inputs.voice || 'Puck' }})"
+          git commit -qm "Ace voice: ${{ inputs.mode || 'full' }} (${{ inputs.voice || 'Laomedeia' }})"
           git push -q origin ace-voice
