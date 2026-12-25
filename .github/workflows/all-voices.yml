@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v5
         with: { path: genesis }
       - uses: actions/checkout@v5
-        with: { repository: etothesmith/princess-cam, path: cam }
+        with: { repository: etothesmith/diva-kam, path: cam }
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - name: Lists of lines
