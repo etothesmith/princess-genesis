@@ -23,7 +23,7 @@ jobs:
       - name: Make Genesis's missing lines (Leda)
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-        run: python3 tools/gemini_voice.py --mode full --voice Leda --pitch 1.06 --workers 5 --max-minutes 320
+        run: python3 tools/gemini_voice.py --mode full --voice Leda --pitch 1.06 --workers 3 --max-minutes 320
       - name: Save
         if: always()
         run: |
