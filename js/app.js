@@ -21,6 +21,7 @@
     { id: 'village', prop: 'f_fifi', subProp: 'f_pip', icon: '🦊', sub: '🐧', label: 'Friends Village', color: 'var(--mint)', say: "The Friends Village! Let's go play with our animal friends!" },
     { id: 'workout', prop: null, subProp: null, icon: '🤸', sub: '🎵', label: 'Move & Groove', color: 'var(--peach)', say: "Move and Groove! Let's dance and move our bodies!" },
     { id: 'chill', prop: null, subProp: null, icon: '🫧', sub: '🌙', label: 'Chill Castle', color: 'var(--lav)', say: "The Chill Castle! A calm and cozy place." },
+    { id: 'piano', prop: null, subProp: null, icon: '🎹', sub: '🌈', label: 'Piano Room', color: 'var(--sky)', say: "The Piano Room! Let's play the rainbow piano!" },
     { id: 'maker', prop: null, subProp: null, icon: '🎙️', sub: '🎶', label: 'My Song Studio', color: 'var(--pink)', wide: true, say: "My Song Studio! Let's make your very own song!" }
   ];
 
@@ -105,6 +106,7 @@
     { sel: '.world-btn[data-w=village]', id: 'tour_village', say: "Friends Village! Tap here to play games with our animal friends." },
     { sel: '.world-btn[data-w=workout]', id: 'tour_workout', say: "Move and Groove! Tap here to dance, jump, and do fun moves to music." },
     { sel: '.world-btn[data-w=chill]', id: 'tour_chill', say: "Chill Castle! Tap here when you want to feel calm, with soft lights and gentle sounds." },
+    { sel: '.world-btn[data-w=piano]', id: 'tour_piano', say: "Piano Room! Tap here to play the rainbow piano, learn chords, and play songs with the lights." },
     { sel: '.world-btn[data-w=maker]', id: 'tour_maker', say: "My Song Studio! Tap here to make your very own songs, sing them, and put on a concert!" },
     { sel: '.hub-pet', id: 'tour_pet', say: "This is your pet! Tap here to feed, hug, and play with your pet every day.",
       noPet: { id: 'tour_pet_new', say: "There is a surprise in this basket! Tap here to meet your very own pet." } },
