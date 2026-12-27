@@ -1,0 +1,82 @@
+name: Android tablet app
+
+# Builds the Princess Genesis Android app (.apk) and puts it on this project's Releases page:
+#   https://github.com/etothesmith/princess-genesis/releases/latest/download/PrincessGenesis.apk
+# The app opens the live Princess Genesis site full screen, so every update to the site reaches the
+# tablet by itself (no reinstalling). Inside the app, js/offline.js saves every voice, song and sound
+# on the tablet in the background, and the service worker keeps the pictures and pages, so it works
+# with no internet after the first time it is opened on Wi-Fi.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Make the app project (Capacitor)
+        run: |
+          mkdir -p app/www && cd app
+          npm init -y >/dev/null
+          npm i -s @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          # shown only if the tablet has never opened the app on Wi-Fi yet
+          cat > www/index.html <<'HTML'
+          <!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:22px system-ui;text-align:center;padding:40px;background:#F3E9FF;color:#5b3a78">
+          <h1>👑 Princess Genesis</h1><p>Connect to Wi-Fi the first time you open the app. After that it works anywhere!</p>
+          <p><button onclick="location.href='https://etothesmith.github.io/princess-genesis/index.html'" style="font:22px system-ui;padding:14px 26px;border-radius:30px;border:0;background:#b197fc;color:#fff">Try again</button></p>
+          HTML
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.etothesmith.princessgenesis",
+            "appName": "Princess Genesis",
+            "webDir": "www",
+            "appendUserAgent": "GenesisTablet",
+            "backgroundColor": "#F3E9FF",
+            "server": { "url": "https://etothesmith.github.io/princess-genesis/index.html", "errorPath": "index.html" },
+            "android": { "allowMixedContent": false }
+          }
+          JSON
+          npx cap add android
+      - name: Microphone (Song Studio), full screen, version, icon
+        run: |
+          cd app/android
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />#' app/src/main/AndroidManifest.xml
+          grep -q RECORD_AUDIO app/src/main/AndroidManifest.xml
+          # hide the status bar so the whole screen is the castle
+          sed -i 's#<style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">#<style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">\n        <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>#' app/src/main/res/values/styles.xml
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" app/build.gradle
+          # app icon from the site icon
+          rm -rf app/src/main/res/mipmap-anydpi-v26
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; s=${d##*:}; mkdir -p app/src/main/res/mipmap-$n
+            convert ../../icons/icon-512.png -resize ${s}x${s} app/src/main/res/mipmap-$n/ic_launcher.png
+            cp app/src/main/res/mipmap-$n/ic_launcher.png app/src/main/res/mipmap-$n/ic_launcher_round.png
+            rm -f app/src/main/res/mipmap-$n/ic_launcher_foreground.png
+          done
+      - name: Build
+        run: cd app/android && ./gradlew --no-daemon assembleRelease
+      - name: Sign
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          P=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore /tmp/k.jks -alias genesis -keyalg RSA -keysize 2048 -validity 10000 -storepass "$P" -keypass "$P" -dname "CN=Princess Genesis" >/dev/null 2>&1
+          IN=$(ls app/android/app/build/outputs/apk/release/*.apk | head -1)
+          $BT/zipalign -f -p 4 "$IN" /tmp/aligned.apk
+          $BT/apksigner sign --ks /tmp/k.jks --ks-pass "pass:$P" --out PrincessGenesis.apk /tmp/aligned.apk
+          $BT/apksigner verify PrincessGenesis.apk && ls -la PrincessGenesis.apk
+          rm -f /tmp/k.jks
+      - name: Put it on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-${{ github.run_number }}" PrincessGenesis.apk --latest \
+            --title "Princess Genesis tablet app (${{ github.run_number }})" \
+            --notes "Download PrincessGenesis.apk on the Android tablet and open it to install. The app keeps itself up to date from the website, so you only install it once."

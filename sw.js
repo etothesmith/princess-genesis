@@ -3,11 +3,11 @@
    - Art, fonts, audio: saved copy first (fast, works in the car), fetched and saved the first time they're needed.
    Bump VERSION when you change code. Only this app's own caches (pg-*) are ever cleared,
    because every etothesmith.github.io project shares the same origin. */
-const VERSION = 'pg-v29';
+const VERSION = 'pg-v30';
 const SHELL = [
   './', './index.html', './parents.html', './manifest.json', './css/styles.css',
   './fonts/fredoka-latin-500-normal.woff2', './fonts/fredoka-latin-600-normal.woff2', './fonts/fredoka-latin-700-normal.woff2',
-  './js/assetManifest.js', './js/store.js', './js/audio.js', './js/genesis.js', './js/ui.js', './js/app.js',
+  './js/assetManifest.js', './js/store.js', './js/audio.js', './js/genesis.js', './js/ui.js', './js/app.js', './js/offline.js',
   './js/modules/story.js', './js/modules/stage.js', './js/modules/songs.js', './js/content.js', './js/guide.js', './data/guide.json', './js/modules/glam.js', './data/glam.json', './assets/glam/genesis_face.png', './assets/glam/lipstick.png', './assets/glam/blush.png', './assets/glam/palette.png', './assets/glam/polish.png', './assets/glam/brush.png', './assets/glam/mirror.png', './assets/glam/wand.png', './assets/glam/gem.png', './assets/glam/glasses.png', './data/stories.json', './data/games.json', './data/pets.json', './data/friends.json', './data/heroes.json', './data/studio.json', './data/music.json', './data/coloring.json', './js/modules/village.js', './js/modules/workout.js', './js/modules/chill.js', './js/modules/maker.js', './js/modules/piano.js', './data/maker.json', './data/workout.json', './js/modules/pet.js', './assets/songs/songs_data.json', './js/modules/abc.js', './js/modules/games2.js', './js/modules/count.js', './js/modules/learn.js', './data/learn.json', './js/sprites.js', './js/looks.js', './js/modules/studio.js', './js/modules/coloring.js', './js/modules/voice.js', './assets/audio/voice/lines.json',
   './assets/genesis/poses.js', './icons/icon-192.png', './icons/icon-512.png',
   // all Gemini art (auto-listed)
@@ -189,14 +189,16 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pg-') && k !== VERSION && k !== 'pg-songs').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pg-') && k !== VERSION && k !== 'pg-songs' && k !== 'pg-media').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const isCode = url => /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.endsWith('/');
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET' || req.headers.has('range')) return;
   if (/\/assets\/songs\/audio\//.test(req.url)) return; // song tracks: the app keeps its own full copy (pg-songs)
   const url = new URL(req.url); if (url.origin !== location.origin) return;
-  const save = res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; };
+  // voices and sounds go in pg-media, which new versions keep, so they are downloaded only once
+  const box = /\/assets\/audio\//.test(url.pathname) ? 'pg-media' : VERSION;
+  const save = res => { if (res.ok) { const copy = res.clone(); caches.open(box).then(c => c.put(req, copy)); } return res; };
   if (isCode(url) || req.mode === 'navigate') {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then(save).catch(() => caches.match(req, { ignoreSearch: true })));
   } else {
